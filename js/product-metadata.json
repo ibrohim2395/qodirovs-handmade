@@ -1,0 +1,668 @@
+{
+  "tovarlar/Parfyumeriya/Niqob_50000.jpg": {
+    "description": "Terini chuqur tozalaydi, o'lik hujayralar va yuzadagi kirlarni olib tashlashga yordam beradi, qora nuqtalarni kamaytiradi, terini tortadi va mayda ajinlar ko'rinishini yaxshilaydi.",
+    "sizes": [
+      "120 g"
+    ]
+  },
+  "tovarlar/Parfyumeriya/Dezdarant_30000.jpg": {
+    "description": "Shirin, qulupnayli-atirgul hidini yaxshi ko'radiganlar uchun - Mousuf Wardi. Hidi uzoq turadi, o'zi yumshoq.\"",
+    "sizes": [
+      "75 ml"
+    ]
+  },
+  "tovarlar/Bijuteriya/5_tali_kamplekt_qisqichlar_2_30000.jpg": {
+    "description": "Kichik bir detal bilan ham ko'rinishingizni o'zgartirmoqchimisiz?\n\nBu — 5 ta yoqimli kichik zakolka to'plami: \n\nNimaga ishlatiladi?\nYon sochni, portlashni ushlab turish va sochga yoqimli urg'u berish uchun. Kundalik, maktab, ish va sayr uchun juda qulay.",
+    "images": [
+      "tovarlar/Bijuteriya/5_tali_kamplekt_qisqichlar_2_30000.jpg",
+      "tovarlar/Bijuteriya/5_tali_kamplekt_qisqichlar_2_30000_2.jpg"
+    ]
+  },
+  "tovarlar/Bijuteriya/5tali_kamplekt_qisqichlar_1_30000.jpg": {
+    "description": "Kichik bir detal bilan ham ko'rinishingizni o'zgartirmoqchimisiz?\n\nBu — 5 ta yoqimli kichik zakolka to'plami: tabassumli ayiqcha, tabassumli yuz, 2 ta yulduzcha, ayiqcha va qulupnay.\n\nNimaga ishlatiladi?\nYon sochni, portlashni ushlab turish va sochga yoqimli urg'u berish uchun. Kundalik, maktab, ish va sayr uchun juda qulay.",
+    "images": [
+      "tovarlar/Bijuteriya/5tali_kamplekt_qisqichlar_1_30000.jpg",
+      "tovarlar/Bijuteriya/5tali_kamplekt_qisqichlar_1_30000_2.jpg"
+    ]
+  },
+  "tovarlar/Bijuteriya/Braslet_1_12000.jpg": {
+    "description": "✨ Qo'lingizga yarashadigan nafislik ✨\n\nQodirov's Handmade dan yangi tennis-brasletlar keldi!\n\n💛 Oltin rangli — 3 qatorli, toshlari quyoshda yanada chiroyli tovlanadi\n🤍 Kumush rangli — 3 qatorli, har qanday libosga mos tushadi\n\nHar biri qo'lda yig'ilgan, qulfi mustahkam, kundalikda ham, to'yda ham bemalol taqsa bo'ladi.",
+    "variants": [
+      {
+        "color": "Oq",
+        "image": "tovarlar/Bijuteriya/Braslet_1_12000_Oq.jpg"
+      },
+      {
+        "color": "Sariq",
+        "image": "tovarlar/Bijuteriya/Braslet_1_12000_Sariq.jpg"
+      }
+    ]
+  },
+  "tovarlar/Bijuteriya/Braslet_2_12000.jpg": {
+    "description": "✨ Qo'lingizga yarashadigan nafislik ✨",
+    "variants": [
+      {
+        "color": "Oq",
+        "image": "tovarlar/Bijuteriya/Braslet_2_12000_Oq.jpg"
+      },
+      {
+        "color": "Havorang",
+        "image": "tovarlar/Bijuteriya/Braslet_2_12000_Havorang.jpg"
+      },
+      {
+        "color": "Qizil",
+        "image": "tovarlar/Bijuteriya/Braslet_2_12000_Qizil.jpg"
+      }
+    ]
+  },
+  "tovarlar/Bijuteriya/Braslet_3_12000.jpg": {
+    "description": "✨ Qo'lingizga yarashadigan nafislik ✨",
+    "variants": [
+      {
+        "color": "Oq",
+        "image": "tovarlar/Bijuteriya/Braslet_3_12000_Oq.jpg"
+      },
+      {
+        "color": "Sariq",
+        "image": "tovarlar/Bijuteriya/Braslet_3_12000_Sariq.jpg"
+      }
+    ]
+  },
+  "tovarlar/Bijuteriya/Braslet_4_12000.jpg": {
+    "description": "✨ Qo'lingizga yarashadigan nafislik ✨"
+  },
+  "tovarlar/Bijuteriya/Nabor_zanjir_braslet_35000.jpg": {
+    "description": "✨ Bõyningizga va qõlingizda  yarashadigan nafislik ✨"
+  },
+  "tovarlar/Bijuteriya/Qizil_3tali_qisqich_30000.jpg": {
+    "description": "Sochingizni 2 soniyada tartibga solmoqchimisiz?\n\nBu — bordo rangli 3 ta krab-zakolka to'plami. Ichida 1 ta katta va 2 ta kichik zakolka bor.\n\nNimaga ishlatiladi?\nSochni tez yig'ish va tartibli ko'rinish berish uchun. Katta zakolka — butun sochni yig'ish uchun. Kichiklari — yon sochni yoki portlashni ushlab turish uchun."
+  },
+  "tovarlar/Bijuteriya/Sirkonli_braslet_12000.jpg": {
+    "description": "✨ Qo'lingizga yarashadigan nafislik ✨\n\nQodirov's Handmade dan yangi tennis-brasletlar keldi!\n\n💎 Baguette kesimli — oq va och pushti rangda, juda nozik va olijanob ko'rinadi\n\nHar biri qo'lda yig'ilgan, qulfi mustahkam, kundalikda ham, to'yda ham bemalol taqsa bo'ladi.",
+    "variants": [
+      {
+        "color": "Pushti",
+        "image": "tovarlar/Bijuteriya/Sirkonli_braslet_12000_Pushti.jpg"
+      },
+      {
+        "color": "Oq",
+        "image": "tovarlar/Bijuteriya/Sirkonli_braslet_12000_Oq.jpg"
+      }
+    ]
+  },
+  "tovarlar/Bijuteriya/Zanjir_1_10000.jpg": {
+    "description": "✨ Bõyningizga  yarashadigan nafislik ✨"
+  },
+  "tovarlar/Bijuteriya/Zanjir_2_20000.jpg": {
+    "description": "✨ Bõyningizga  yarashadigan nafislik ✨",
+    "variants": [
+      {
+        "color": "Tillarang",
+        "image": "tovarlar/Bijuteriya/Zanjir_2_20000_Tillarang.jpg"
+      },
+      {
+        "color": "Kulrang",
+        "image": "tovarlar/Bijuteriya/Zanjir_2_20000_Kulrang.jpg"
+      },
+      {
+        "color": "Taqilgan holat",
+        "image": "tovarlar/Bijuteriya/Zanjir_2_20000_Taqilgan_holat.jpg"
+      }
+    ]
+  },
+  "tovarlar/Bijuteriya/Zanjir_Alloh_99_ism_yozilgan_20000.jpg": {
+    "description": "✨ Bõyningizga  yarashadigan nafislik ✨",
+    "variants": [
+      {
+        "color": "Taqilgan holati",
+        "image": "tovarlar/Bijuteriya/Zanjir_Alloh_99_ism_yozilgan_20000_Taqilgan_holati.jpg"
+      }
+    ]
+  },
+  "tovarlar/Bijuteriya/Zanjir__10000.jpg": {
+    "description": "✨ Bõyningizga  yarashadigan nafislik ✨",
+    "variants": [
+      {
+        "color": "Qizil",
+        "image": "tovarlar/Bijuteriya/Zanjir__10000_Qizil.jpg"
+      },
+      {
+        "color": "Pushti",
+        "image": "tovarlar/Bijuteriya/Zanjir__10000_Pushti.jpg"
+      },
+      {
+        "color": "Taqilgan holati",
+        "image": "tovarlar/Bijuteriya/Zanjir__10000_Taqilgan_holati.jpg"
+      }
+    ]
+  },
+  "tovarlar/Bijuteriya/ZRAKLAR_1_15000.jpg": {
+    "description": "💎 SIFATLI ZIRAK — O‘RTA DARAJA\n\n✨ Chiroyli, yaltiroq, qimmat ko‘rinadi\n\nArzon bazar bijuteriyasi emas.\nHomashyosi sifatli, shuning uchun uzoq taqiladi.\n\n✅ Terini qoraytirmaydi\n✅ Allergiya bermaydi\n✅ Quloqni og‘ritmaydi\n✅ Rangi tez o‘chmaydi"
+  },
+  "tovarlar/Bijuteriya/ZRAKLAR_2_15000.jpg": {
+    "description": "💎 SIFATLI ZIRAK — O‘RTA DARAJA\n\n✨ Chiroyli, yaltiroq, qimmat ko‘rinadi\n\nArzon bazar bijuteriyasi emas.\nHomashyosi sifatli, shuning uchun uzoq taqiladi.\n\n✅ Terini qoraytirmaydi\n✅ Allergiya bermaydi\n✅ Quloqni og‘ritmaydi\n✅ Rangi tez o‘chmaydi",
+    "variants": [
+      {
+        "color": "Qora",
+        "image": "tovarlar/Bijuteriya/ZRAKLAR_2_15000_Qora.jpg"
+      },
+      {
+        "color": "Oq",
+        "image": "tovarlar/Bijuteriya/ZRAKLAR_2_15000_Oq.jpg"
+      }
+    ]
+  },
+  "tovarlar/Bijuteriya/ZRAKLAR_3_10000.jpg": {
+    "description": "✨ Chiroyli, yaltiroq, qimmat ko‘rinadi",
+    "variants": [
+      {
+        "color": "Pushti",
+        "image": "tovarlar/Bijuteriya/ZRAKLAR_3_10000_Pushti.jpg"
+      },
+      {
+        "color": "Oq",
+        "image": "tovarlar/Bijuteriya/ZRAKLAR_3_10000_Oq.jpg"
+      },
+      {
+        "color": "Binafsha",
+        "image": "tovarlar/Bijuteriya/ZRAKLAR_3_10000_Binafsha.jpg"
+      },
+      {
+        "color": "Qora",
+        "image": "tovarlar/Bijuteriya/ZRAKLAR_3_10000_Qora.jpg"
+      }
+    ]
+  },
+  "tovarlar/Bijuteriya/ZRAKLAR_4_30000.jpg": {
+    "description": "💎 SIFATLI ZIRAK — O‘RTA DARAJA\n\n✨ Chiroyli, yaltiroq, qimmat ko‘rinadi\n\nArzon bazar bijuteriyasi emas.\nHomashyosi sifatli, shuning uchun uzoq taqiladi."
+  },
+  "tovarlar/Bijuteriya/ZRAKLAR_5_30000.jpg": {
+    "description": "💎 SIFATLI ZIRAK — O‘RTA DARAJA\n\n✨ Chiroyli, yaltiroq, qimmat ko‘rinadi\n\nArzon bazar bijuteriyasi emas.\nHomashyosi sifatli, shuning uchun uzoq taqiladi."
+  },
+  "tovarlar/Bijuteriya/ZRAKLAR_6_25000.jpg": {
+    "description": "💎 SIFATLI ZIRAK — O‘RTA DARAJA\n\n✨ Chiroyli, yaltiroq, qimmat ko‘rinadi\n\nArzon bazar bijuteriyasi emas.\nHomashyosi sifatli, shuning uchun uzoq taqiladi."
+  },
+  "tovarlar/Bijuteriya/ZRAKLAR_7_25000.jpg": {
+    "description": "💎 SIFATLI ZIRAK — O‘RTA DARAJA\n\n✨ Chiroyli, yaltiroq, qimmat ko‘rinadi\n\nArzon bazar bijuteriyasi emas.\nHomashyosi sifatli, shuning uchun uzoq taqiladi.",
+    "variants": [
+      {
+        "color": "Qora",
+        "image": "tovarlar/Bijuteriya/ZRAKLAR_7_25000_Qora.jpg"
+      },
+      {
+        "color": "Tillarang",
+        "image": "tovarlar/Bijuteriya/ZRAKLAR_7_25000_Tillarang.jpg"
+      }
+    ]
+  },
+  "tovarlar/Bijuteriya/PREMIUM_NABOR_1_65000.jpg": {
+    "description": "💎 PREMIUM NABOR \nTo'liq komplekt:\n💍 Uzuk + 💎 Zirak\n\nOltin + sirkon, briliantdek yaltiraydi ✨\n,\"Bu zavodning SF 925 (Silver Filled — 925 probali kumush qoplama) muhri. Ya'ni, taqinchoqning ichki qatlamiga 925 probali kumush qoplangan, ustidan esa haqiqiy tilla suvi yugurtirilgan. Shu ikki qavatli qoplama hisobiga u terini qoraytirmaydi, allergiya bermaydi va rangi haqiqiy tilladek uzoq vaqt yaltirab turadi.\" \n📏 Uzuk razmerini aytishni unutmang!"
+  },
+  "tovarlar/Bijuteriya/PREMIUM_NABOR_2_65000.jpg": {
+    "description": "💎 PREMIUM NABOR\n💍 Uzuk + 💎 Zirak\n\n✨ Oltin + Sirkon, briliantdek yaltiraydi\n\nIchida FJ zavod muhri bor — zavod sifati.\nUsti haqiqiy tilla suvi, ichi temir emas.\n\n✅ Magnit olmaydi\n✅ Terini qoraytirmaydi\n✅ Allergiya bermaydi\n\n📏 Uzuk razmerini ayting!"
+  },
+  "tovarlar/Bijuteriya/PREMIUM_NABOR_3_50000.jpg": {
+    "description": "💎 PREMIUM NABOR\n💍 Uzuk + 💎 Zirak\n\n✨ Oltin + Sirkon, briliantdek yaltiraydi\n\nIchida FJ zavod muhri bor — zavod sifati.\nUsti haqiqiy tilla suvi, ichi temir emas.\n\n✅ Magnit olmaydi\n✅ Terini qoraytirmaydi\n✅ Allergiya bermaydi\n\n📏 Uzuk razmerini ayting!"
+  },
+  "tovarlar/Bijuteriya/PREMIUM_NABOR_4_45000.jpg": {
+    "description": "💎 PREMIUM NABOR\n💍 Uzuk + 💎 Zirak\n\n✨ Oltin + Sirkon, briliantdek yaltiraydi\n\nIchida FJ zavod muhri bor — zavod sifati.\nUsti haqiqiy tilla suvi, ichi temir emas.\n\n✅ Magnit olmaydi\n✅ Terini qoraytirmaydi\n✅ Allergiya bermaydi\n\n📏 Uzuk razmerini ayting!"
+  },
+  "tovarlar/Bijuteriya/PREMIUM_ZIRAK_Sirkon_toshli_1_35000.jpg": {
+    "description": "💎 PREMIUM ZIRAK — Sirkon toshli\n✨ Briliantdek yaltiraydi\n\nHomashyosi sifatli, arzon bijuteriya emas.\nSirkon toshning o‘zi allergiya bermaydi.\n✅ Terini qoraytirmaydi\n✅ Quloqni og‘ritmaydi"
+  },
+  "tovarlar/Bijuteriya/PREMIUM_ZIRAK_Sirkon_toshli_2_35000.jpg": {
+    "description": "💎 PREMIUM ZIRAK — Sirkon toshli\n✨ Briliantdek yaltiraydi\n\nHomashyosi sifatli, arzon bijuteriya emas.\nSirkon toshning o‘zi allergiya bermaydi.\n✅ Terini qoraytirmaydi\n✅ Quloqni og‘ritmaydi"
+  },
+  "tovarlar/Bijuteriya/PREMIUM_ZIRAK_Sirkon_toshli_3_35000.jpg": {
+    "description": "💎 PREMIUM ZIRAK — Sirkon toshli\n✨ Briliantdek yaltiraydi\n\nHomashyosi sifatli, arzon bijuteriya emas.\nSirkon toshning o‘zi allergiya bermaydi.\n✅ Terini qoraytirmaydi\n✅ Quloqni og‘ritmaydi"
+  },
+  "tovarlar/Bijuteriya/PREMIUM_ZIRAK_Sirkon_toshli_4_40000.jpg": {
+    "description": "💎 PREMIUM ZIRAK — Sirkon toshli\n✨ Briliantdek yaltiraydi\n\nHomashyosi sifatli, arzon bijuteriya emas.\nSirkon toshning o‘zi allergiya bermaydi.\n✅ Terini qoraytirmaydi\n✅ Quloqni og‘ritmaydi"
+  },
+  "tovarlar/Bijuteriya/PREMIUM_ZIRAK_Sirkon_toshli_5_40000.jpg": {
+    "description": "💎 PREMIUM ZIRAK — Sirkon toshli\n✨ Briliantdek yaltiraydi\n\nHomashyosi sifatli, arzon bijuteriya emas.\nSirkon toshning o‘zi allergiya bermaydi.\n✅ Terini qoraytirmaydi\n✅ Quloqni og‘ritmaydi"
+  },
+  "tovarlar/Bijuteriya/PREMIUM_ZIRAK_Sirkon_toshli_6_40000.jpg": {
+    "description": "💎 PREMIUM ZIRAK — Sirkon toshli\n✨ Briliantdek yaltiraydi\n\nHomashyosi sifatli, arzon bijuteriya emas.\nSirkon toshning o‘zi allergiya bermaydi.\n✅ Terini qoraytirmaydi\n✅ Quloqni og‘ritmaydi"
+  },
+  "tovarlar/Bijuteriya/PREMIUM_ZRAKLAR_2_30000.jpg": {
+    "description": "💎 PREMIUM ZIRAK\n\n✨ Oltin + Sirkon, briliantdek yaltiraydi\n\nZavod sifati — premium bijuteriya.\nUsti haqiqiy tilla suvi, ichi temir emas.\n\n✅ Magnit olmaydi\n✅ Terini qoraytirmaydi\n✅ Allergiya bermaydi\n✅ Toshleri mustahkam o‘rnatilgan"
+  },
+  "tovarlar/Bijuteriya/PREMIUM_ZRAKLAR_3_25000.jpg": {
+    "description": "💎 PREMIUM ZIRAK\n\nZavod sifati — premium bijuteriya.\n ichi temir emas.\n\n✅ Magnit olmaydi\n✅ Terini qoraytirmaydi\n✅ Allergiya bermaydi"
+  },
+  "tovarlar/Bijuteriya/PREMIUM_ZRAKLAR_25000.jpg": {
+    "description": "💎 PREMIUM ZIRAK\n\n✨ Oltin + Sirkon, briliantdek yaltiraydi\n\nIchida FJ zavod muhri bor — zavod sifati.\nAsosi temir emas, usti haqiqiy tilla suvi.\n\n✅ Magnit olmaydi\n✅ Terini qoraytirmaydi\n✅ Allergiya bermaydi"
+  },
+  "tovarlar/Ich_kiyim/Tursik_1_15000.jpg": {
+    "description": "Beligacha chiqadi, qorinni chiroyli qilib tortib turadi!\nKo'ylak ostidan bilinmaydi, kiyganda juda qulay 💕\n\n✔️ Baland bel — qorinni yopadi\n✔️ Tana shaklini chiroyli ko'rsatadi",
+    "sizes": [
+      "Standart"
+    ],
+    "variants": [
+      {
+        "color": "Bej (Qaymoqrang)",
+        "image": "tovarlar/Ich_kiyim/Tursik_1_15000_Bej_Qaymoqrang.jpg"
+      },
+      {
+        "color": "Qora",
+        "image": "tovarlar/Ich_kiyim/Tursik_1_15000_Qora.jpg"
+      }
+    ]
+  },
+  "tovarlar/Ich_kiyim/Tursik_2_15000.jpg": {
+    "description": "Beligacha chiqadi, qorinni chiroyli qilib tortib turadi!\nKo'ylak ostidan bilinmaydi, kiyganda juda qulay 💕\n\n✔️ Baland bel — qorinni yopadi\n✔️ Tana shaklini chiroyli ko'rsatadi",
+    "sizes": [
+      "Standart"
+    ],
+    "variants": [
+      {
+        "color": "Tigirli",
+        "image": "tovarlar/Ich_kiyim/Tursik_2_15000_Tigirli.jpg"
+      },
+      {
+        "color": "Bej (Qaymoqrang)",
+        "image": "tovarlar/Ich_kiyim/Tursik_2_15000_Bej_Qaymoqrang.jpg"
+      }
+    ]
+  },
+  "tovarlar/Ich_kiyim/Tursik_3_15000.jpg": {
+    "sizes": [
+      "Standart"
+    ],
+    "variants": [
+      {
+        "color": "Sariq",
+        "image": "tovarlar/Ich_kiyim/Tursik_3_15000_Sariq.jpg"
+      },
+      {
+        "color": "Pushti",
+        "image": "tovarlar/Ich_kiyim/Tursik_3_15000_Pushti.jpg"
+      },
+      {
+        "color": "Oq",
+        "image": "tovarlar/Ich_kiyim/Tursik_3_15000_Oq.jpg"
+      },
+      {
+        "color": "Kulrang",
+        "image": "tovarlar/Ich_kiyim/Tursik_3_15000_Kulrang.jpg"
+      },
+      {
+        "color": "Och yalpiz yashil",
+        "image": "tovarlar/Ich_kiyim/Tursik_3_15000_Och_yalpiz_yashil.jpg"
+      },
+      {
+        "color": "Toq yashil",
+        "image": "tovarlar/Ich_kiyim/Tursik_3_15000_Toq_yashil.jpg"
+      }
+    ]
+  },
+  "tovarlar/Koylaklar/Qishki_koylak_100000.jpg": {
+    "description": "Qishki qalin materal",
+    "sizes": [
+      "56"
+    ]
+  },
+  "tovarlar/Parfyumeriya/Feramonli_atir_50000.jpg": {
+    "description": "Hidi bilan esda qoladigan atir izlayapsizmi?\n\nBu — FOR WOMEN Original Parfum. Ayollar uchun nozik va chiroyli hidli atir.\n\nBu nima?\nQizil shishali, qutisi bilan keladigan original parfum. Kundalik va bayram uchun ham mos keladi.\n\nNimaga ishlatiladi?\nKun bo'yi yoqimli hid berish va ko'rinishingizni to'ldirish uchun. Sovg'a uchun ham juda qulay tanlov.\n\nQanaqa ishlatiladi?\n1. Atirni toza teriga seping. 2. Bilak, bo'yin va quloq ortiga 1-2 marta sepish yetarli. 3. Kiyimga to'g'ridan-to'g'ri sepmang, dog' tushishi mumkin. 4. Hid uzoqroq turishi uchun teringiz namlangan bo'lishi yaxshi. 5. Bir-biriga ishqalamang, hid o'z-o'zidan o'tirsin.",
+    "sizes": [
+      "30 ml"
+    ]
+  },
+  "tovarlar/Parfyumeriya/GABRINI_Brow_Fixing_Gel_Soap_Effect_15000.jpg": {
+    "description": "Qoshingiz kun o'rtasida buzilib ketyaptimi?\n\nBu — GABRINI Brow Fixing Gel & Soap Effect. Qoshni shaklda ushlab turadigan tiniq gel.\n\nNimaga ishlatiladi?\nQoshni yuqoriga qarab tarab, kun bo'yi joyida turishi uchun. Sovun effekti bilan qosh yanada tartibli va qalin ko'rinadi.\n\nQanaqa ishlatiladi?\n1. Qoshingizni avval qosh kukuni yoki qalam bilan to'ldiring. 2. Keyin gel cho'tkasi bilan qoshni yuqoriga qarab tarang. 3. Shaklni yoqtirganingizcha to'g'rilang va qurishini kuting. 4. Kun davomida qayta surtishingiz shart emas."
+  },
+  "tovarlar/Parfyumeriya/Guruch_nabor_30000.jpg": {
+    "description": "Yuzingizni bir nabor bilan toza, namlangan va yorqin qilib ko'rsatmoqchimisiz?\n\nBu — BIOAQUA Rice Raw Pulp 5 ta mahsulotli nabori. Guruch ekstrakti bilan.\n\nNaborning ichida nima bor?\n1. Cleanser — yuzni yuvish uchun 2. Toner — yuzni tozalagandan keyin tetiklash uchun 3. Lotion — namlash uchun 4. Serum — yuzni chuqurroq parvarish qilish uchun 5. Face Cream — namlikni qulflash va yuzni yumshoq qilish uchun",
+    "sizes": [
+      "30 ml"
+    ]
+  },
+  "tovarlar/Parfyumeriya/Huram_gilinasi_30000.jpg": {
+    "description": "Ustara va og'riqsiz, uyda oson tozalashni xohlaysizmi?\n\nBu — PRENSES Hamam Otu, tuk to'kuvchi kukun.\n\nBu nima?\nSuv bilan aralashtirib ishlatiladigan kukun. Tukni ildizidan emas, teri yuzasidan yumshatib tozalashga yordam beradi.\n\nNimaga ishlatiladi?\nQo'l, oyoq va tana uchun. Ustara ishlatmoqchi bo'lmaganingizda, tez va silliq ko'rinish istaganingizda ishlatiladi.\n\nQanaqa ishlatiladi?\n1. Avval kichik joyda sinab ko'ring. Teriga mos kelmasa, ishlatmang. 2. Kerakli miqdorda kukunni ozgina suv bilan quyuq bo'tqa holiga kelguncha aralashtiring. 3. Tukli joyga yupqa qilib surting. 4. Qadoqdagi ko'rsatmadagi vaqtdan oshirmang, terini kuzating. 5. Vaqt tugagach, iliq suv bilan yaxshilab yuvib tashlang va terini namlang. 6. Yuzga, shikastlangan va qizarib turgan teriga surtmang."
+  },
+  "tovarlar/Parfyumeriya/Makyaj_sprey_2_60000.jpg": {
+    "description": "Makiyajingiz soat 12 da ham ertalabdagidek turishini xohlaysizmi?\n\nBu — AIR BRUSH Setting Spray. Makiyajni qulflaydigan sprey. Ikkita turi bor. Farqini bilib olib, o'zingizga mosini tanlang.\n\nDEWY / KLASSIK — tiniq shishalisi\nKimga mos? Quruq va normal teri uchun.\nNima beradi? Yuzga namli va yorqin ko'rinish beradi, makiyajni quruq va qotib qolgan ko'rsatmaydi.\nQachon oling? Kundalik makiyajda, yuzingiz tabiiy va yorqin ko'rinishini istasangiz.",
+    "sizes": [
+      "120ml"
+    ]
+  },
+  "tovarlar/Parfyumeriya/Makyaj_sprey_60000.jpg": {
+    "description": "Makiyajingiz soat 12 da ham ertalabdagidek turishini xohlaysizmi?\n\nBu — AIR BRUSH Setting Spray. Makiyajni qulflaydigan sprey. Ikkita turi bor. Farqini bilib olib, o'zingizga mosini tanlang.\n\n1. MATTE BLUR — binafsha qutilisi\nKimga mos? Yog'li va aralash teri uchun.\nNima beradi? Yuzdagi porlashni yo'qotadi, mat ko'rinish beradi, teshikchalarni xiralashtirib ko'rsatadi.\nQachon oling? Issiq kunda, uzoq tadbirda, yuzingiz tez porlab ketadigan bo'lsa.",
+    "sizes": [
+      "120ml"
+    ]
+  },
+  "tovarlar/Parfyumeriya/Qosh_teni_15000.jpg": {
+    "description": "Qoshingiz bo'sh va shaklsiz ko'rinadimi? Bitta paletka bilan hammasini to'g'rilang.\n\nBu — 3 rangli qosh kukuni paletkasi. Ichida cho'tkasi ham bor.\n\nNimaga ishlatiladi?\nQoshdagi bo'sh joylarni to'ldirish va qoshga chiroyli shakl berish uchun. 3 ta rangi bor — qoshingiz rangiga mos kelganini tanlab ishlatasiz.",
+    "variants": [
+      {
+        "color": "Bej (Qaymoqrang)",
+        "image": "tovarlar/Parfyumeriya/Qosh_teni_15000_Bej_Qaymoqrang.jpg"
+      },
+      {
+        "color": "Jigarrang",
+        "image": "tovarlar/Parfyumeriya/Qosh_teni_15000_Jigarrang.jpg"
+      }
+    ]
+  },
+  "tovarlar/Parfyumeriya/Qosh_va_koz_geli_20000.jpg": {
+    "description": "Ko'zingizni bir chiziq bilan ham chiroyli, ham ifodali qilib ko'rsatmoqchimisiz?\n\nBu — OADSO Eye Studio 24 soatlik gel ko'z qalam to'plami.\n\nBu nima?\nQutida 2 ta gel ko'z qalam bor: qora va jigarrang. Yonida 2 ta maxsus cho'tka ham bor.\n\nNimaga ishlatiladi?\nKo'zning yuqori qovoq chizig'ini chizish uchun. Qora rangi — tiniq va kechki ko'rinish uchun. Jigarrang rangi — yumshoq va kundalik ko'rinish uchun."
+  },
+  "tovarlar/Parfyumeriya/3_in_1_PALETKA_Bitta_paletkada_to_liq_makiyaj__40000.jpg": {
+    "description": "✨ 3 in 1 PALETKA ✨\nBitta paletkada to'liq makiyaj! 💄\n\n1-qator: 👁️ 9 rangli TEN — mat + blestkali\n2-qator: 🌸 HAYLAYTER + RUMYANA — yuzga jilo beradi\n3-qator: 🧸 PUDRA — yuzni tekislaydi, makiyajni mustahkamlaydi\n\nAlohida-alohida sotib olish shart emas!\nSumkaga solib yurishga juda qulay, sayohatga ham zo'r!"
+  },
+  "tovarlar/Parfyumeriya/ZARA_BLOOM_ORCHID__100000.jpg": {
+    "description": "🌸 ZARA BLOOM ORCHID 🌸\n\nNoziklikni sevuvchilar uchun! 💕\nGullarning yoqimli, shirin va juda ayollarona hidi — kun bo'yi siz bilan.\n\n✨ Original upakovka\n✨ Juda yoqimli, yumshoq hid\n✨ Sovg'a uchun ideal variant",
+    "sizes": [
+      "90 ml"
+    ]
+  },
+  "tovarlar/Parfyumeriya/YUM_YUM_OLIVE_DORRIS__100000.jpg": {
+    "description": "🍬 YUM YUM — OLIVE DORRIS 🍬\n\nShirinlikni sevuvchilar uchun eng zo'r hid! 💕\nYumshoq, shirin va juda jozibali — hidi uzoqdan seziladi!\n\n✨ 100 ml — Eau de Parfum\n✨ Uzoq saqlanadigan hid\n✨ Sovg'a uchun ideal",
+    "sizes": [
+      "100 ml"
+    ],
+    "images": [
+      "tovarlar/Parfyumeriya/YUM_YUM_OLIVE_DORRIS__100000.jpg",
+      "tovarlar/Parfyumeriya/YUM_YUM_OLIVE_DORRIS__100000_2.jpg"
+    ]
+  },
+  "tovarlar/Pastel/Aloe_Vera_Yashil_Yostiq_160000.jpg": {
+    "description": "Yostiq — 2 ta to'plamda. Yumshoq, qulay, 50x70. Qodirov's Handmade."
+  },
+  "tovarlar/Pastel/Deep_Sleep_Ko_k__140000.jpg": {
+    "description": "Yostiq — 2 ta to'plamda. Yumshoq, qulay, 50x70. Qodirov's Handmade."
+  },
+  "tovarlar/Pastel/Fashion_Pillow_Tovus_patli__140000.jpg": {
+    "description": "Yostiq — 2 ta to'plamda. Yumshoq, qulay, 50x70. Qodirov's Handmade."
+  },
+  "tovarlar/Penuar/Bodiy_1_50000.jpg": {
+    "description": "O'zingizga bo'lgan ishonchni his eting ✨\n\nYumshoq mato\nQulay bichim\nNafis dizayn\nSovg'a uchun ham zo'r tanlov 🎁",
+    "sizes": [
+      "Standart"
+    ]
+  },
+  "tovarlar/Penuar/Bodiy_2_50000.jpg": {
+    "description": "O'zingizga bo'lgan ishonchni his eting ✨\n\nYumshoq mato\nQulay bichim\nNafis dizayn\nSovg'a uchun ham zo'r tanlov 🎁",
+    "sizes": [
+      "Standart"
+    ]
+  },
+  "tovarlar/Penuar/Bodiy_3_50000.jpg": {
+    "description": "O'zingizga bo'lgan ishonchni his eting ✨\n\nYumshoq mato\nQulay bichim\nNafis dizayn\nSovg'a uchun ham zo'r tanlov 🎁",
+    "sizes": [
+      "Standart"
+    ],
+    "images": [
+      "tovarlar/Penuar/Bodiy_3_50000.jpg",
+      "tovarlar/Penuar/Bodiy_3_50000_2.jpg"
+    ]
+  },
+  "tovarlar/Penuar/Bodiy_4_50000.jpg": {
+    "description": "O'zingizga bo'lgan ishonchni his eting ✨\n\nYumshoq mato\nQulay bichim\nNafis dizayn\nSovg'a uchun ham zo'r tanlov 🎁",
+    "sizes": [
+      "Standart"
+    ]
+  },
+  "tovarlar/Penuar/Orqa_qismi_zanjirli_penuar_99000.jpg": {
+    "description": "• Rang: Qora 🖤\n • Dizayn: Orqa qismi ochiq, oltin zanjirli \n• Mato: Yumshoq, qulay\n • Bichim: Uzun, tanaga mos • O'lcham: S, M, L, XL\n • Brend: Qodirov's Handmade"
+  },
+  "tovarlar/Penuar/Penuar_1_80000.jpg": {
+    "description": "Mahsus kecha uchun",
+    "sizes": [
+      "Standart"
+    ],
+    "images": [
+      "tovarlar/Penuar/Penuar_1_80000.jpg",
+      "tovarlar/Penuar/Penuar_1_80000_2.jpg"
+    ]
+  },
+  "tovarlar/Penuar/Penuar_2_80000.jpg": {
+    "description": "O'zingizga bo'lgan ishonchni his eting ✨\n\nYumshoq mato\nQulay bichim\nNafis dizayn\nSovg'a uchun ham zo'r tanlov 🎁",
+    "sizes": [
+      "Standart"
+    ],
+    "images": [
+      "tovarlar/Penuar/Penuar_2_80000.jpg",
+      "tovarlar/Penuar/Penuar_2_80000_2.jpg"
+    ]
+  },
+  "tovarlar/Penuar/Penuar_3_80000.jpg": {
+    "description": "O'zingizga bo'lgan ishonchni his eting ✨\n\nYumshoq mato\nQulay bichim\nNafis dizayn\nSovg'a uchun ham zo'r tanlov 🎁",
+    "sizes": [
+      "Standart"
+    ]
+  },
+  "tovarlar/Pijama/3tali_pijama_99000.jpg": {
+    "description": "Maykasi\n Şortigi\n iştoni boladi \n100%hb yumshoq",
+    "sizes": [
+      "Standart (42-48)"
+    ],
+    "variants": [
+      {
+        "color": "Qora",
+        "image": "tovarlar/Pijama/3tali_pijama_99000_Qora.jpg"
+      },
+      {
+        "color": "Pushti",
+        "image": "tovarlar/Pijama/3tali_pijama_99000_Pushti.jpg"
+      },
+      {
+        "color": "Qizil",
+        "image": "tovarlar/Pijama/3tali_pijama_99000_Qizil.jpg"
+      }
+    ]
+  },
+  "tovarlar/Pijama/Love_3tali_pijama_99000.jpg": {
+    "description": "100% hb yumshoq\nIştoni,şortigi,futbolkasi boladi",
+    "sizes": [
+      "Standart 42-50"
+    ]
+  },
+  "tovarlar/Pijama/Momiq_bantili_99000.jpg": {
+    "description": "Premium pijama kolleksiyasi\n\nYumshoq va qulay mato\nYengil va nafis\nPremium sifat\nChiroyli dizayn\nHar kun uchun qulay",
+    "sizes": [
+      "Standart 44-54"
+    ],
+    "variants": [
+      {
+        "color": "Pushti",
+        "image": "tovarlar/Pijama/Momiq_bantili_99000_Pushti.jpg"
+      },
+      {
+        "color": "Qora",
+        "image": "tovarlar/Pijama/Momiq_bantili_99000_Qora.jpg"
+      },
+      {
+        "color": "Jigarrang",
+        "image": "tovarlar/Pijama/Momiq_bantili_99000_Jigarrang.jpg"
+      },
+      {
+        "color": "Kulrang",
+        "image": "tovarlar/Pijama/Momiq_bantili_99000_Kulrang.jpg"
+      },
+      {
+        "color": "Bardoviy",
+        "image": "tovarlar/Pijama/Momiq_bantili_99000_Bardoviy.jpg"
+      }
+    ]
+  },
+  "tovarlar/Pijama/Pijama_yengi_uzun_1_99000.jpg": {
+    "description": "Hb yumshoq",
+    "sizes": [
+      "2XL (50)"
+    ]
+  },
+  "tovarlar/Pijama/Velvet_pijama_Premium_Collection__99000.jpg": {
+    "description": "Velvet pijama — Premium Collection ✨\n\nYumshoq va qulay mato\nYengil va nafis\nPremium sifat\nChiroyli dizayn\nHar kun uchun qulay",
+    "sizes": [
+      "Standart 44-52"
+    ],
+    "variants": [
+      {
+        "color": "Malinviy",
+        "image": "tovarlar/Pijama/Velvet_pijama_Premium_Collection__99000_Malinviy.jpg"
+      },
+      {
+        "color": "Qora",
+        "image": "tovarlar/Pijama/Velvet_pijama_Premium_Collection__99000_Qora.jpg"
+      },
+      {
+        "color": "Qizil",
+        "image": "tovarlar/Pijama/Velvet_pijama_Premium_Collection__99000_Qizil.jpg"
+      }
+    ]
+  },
+  "tovarlar/Pijama/Yengi_kalta_pijama_2_99000.jpg": {
+    "description": "Hb yumshoq",
+    "sizes": [
+      "2XL (50)"
+    ],
+    "variants": [
+      {
+        "color": "Bej (Qaymoqrang)",
+        "image": "tovarlar/Pijama/Yengi_kalta_pijama_2_99000_Bej_Qaymoqrang.jpg"
+      },
+      {
+        "color": "Qizil",
+        "image": "tovarlar/Pijama/Yengi_kalta_pijama_2_99000_Qizil.jpg"
+      }
+    ]
+  },
+  "tovarlar/Pijama/Yengi_kalta_pijama_60000.jpg": {
+    "description": "100%hb yumshoq",
+    "sizes": [
+      "Standart (42-48)"
+    ],
+    "variants": [
+      {
+        "color": "Qizil",
+        "image": "tovarlar/Pijama/Yengi_kalta_pijama_60000_Qizil.jpg"
+      },
+      {
+        "color": "To'q sariq",
+        "image": "tovarlar/Pijama/Yengi_kalta_pijama_60000_To_q_sariq.jpg"
+      },
+      {
+        "color": "Bardoviy",
+        "image": "tovarlar/Pijama/Yengi_kalta_pijama_60000_Bardoviy.jpg"
+      }
+    ]
+  },
+  "tovarlar/Pijama/Yengi_uzun_pijama_2_99000.jpg": {
+    "description": "Hb yumshoq\n oldi tugmali",
+    "sizes": [
+      "2XL (50)"
+    ]
+  },
+  "tovarlar/Pijama/Yengi_uzun_pijama_99000.jpg": {
+    "description": "Hb yumshoq \nOldi tugmali",
+    "sizes": [
+      "2XL (50)"
+    ]
+  },
+  "tovarlar/Bijuteriya/Atlasli_toplam__bantli_rezinka_krab_kichik_zakolkalar_30000.jpg": {
+    "description": "atlasli to'plam: bantli rezinka + krab + kichik zakolkalar\nBitta to'plam bilan butun hafta har xil ko'rinishda yurmoqchimisiz?\n\nBu — atlasli 6 ta zakolka to'plami: bantli atlas rezinka, 2 ta och kulrang bosma zakolka, 1 ta tiniq katta krab-zakolka, 2 ta tiniq kichik krab-zakolka.",
+    "variants": [
+      {
+        "color": "Ko'k",
+        "image": "tovarlar/Bijuteriya/Atlasli_toplam__bantli_rezinka_krab_kichik_zakolkalar_30000_Ko_k.jpg"
+      },
+      {
+        "color": "Pushti",
+        "image": "tovarlar/Bijuteriya/Atlasli_toplam__bantli_rezinka_krab_kichik_zakolkalar_30000_Pushti.jpg"
+      }
+    ]
+  },
+  "tovarlar/Bijuteriya/Gilosli_zakolka_baxmal_bantiklar_30000.jpg": {
+    "description": "Tavsif: Qizil rangni yoqtirsangiz, bu to'plam aynan Siz uchun.\n\nBu — 2 ta gilosli zakolka va 2 ta katta baxmal bant to'plami.\n\nNimaga ishlatiladi?\nBayram va chiroyli ko'rinish uchun. Gilosli zakolkalar — yon sochni ushlash uchun. Baxmal bantlar — sochni orqadan yig'ib, ko'rinishga bayram kayfiyati berish uchun."
+  },
+  "tovarlar/Bijuteriya/Qizil_oq_bayram_to_plami_30000.jpg": {
+    "description": "Bir to'plam bilan 6 xil ko'rinish yasamoqchimisiz?\n\nBu — qizil-oq 6 ta zakolka to'plami: 2 ta qizil bosma zakolka, oq yurakli zakolka, oq qizil nuqtali zakolka, 2 ta baxmal bant.\n\nNimaga ishlatiladi?\nHar kuni har xil ko'rinish uchun. Qizil zakolkalar — yon sochni tez ushlash uchun. Yurakli va nuqtali zakolkalar — yoqimli urg'u uchun. Baxmal bantlar — bayram va chiroyli ko'rinish uchun."
+  },
+  "tovarlar/Parfyumeriya/Kitobli_tenlar_35000_1795943371404686700.jpg": {
+    "description": "Bitta quti bilan ham ko'z, ham yuz, ham lab makiyajini qilmoqchimisiz?\n\nBu — Tutu Time Lucky Vibes paletkasi. Oqqushli moviy qutida keladigan katta makiyaj to'plami.\n\nIchida nima bor?\nOynak, 18 ta ko'z soyasi, 3 ta lab bo'yog'i, 2 ta haylayter, 2 ta qosh soyasi, 2 ta rumyana. Jami bitta qutida to'liq makiyaj.\n\nNimaga ishlatiladi?\nKundalikdan to'y makiyajigacha. Ko'z soyasi — ko'zga chuqurlik va yorqinlik berish uchun. Haylayter — yuzga yorqinlik berish uchun. Rumyana — yuzga jonli ko'rinish berish uchun. Lab bo'yog'i — ko'rinishni to'ldirish uchun.",
+    "images": [
+      "tovarlar/Parfyumeriya/Kitobli_tenlar_35000_1795943371404686700.jpg",
+      "tovarlar/Parfyumeriya/Kitobli_tenlar_35000_1795943371404686700_2.jpg"
+    ]
+  },
+  "tovarlar/Parfyumeriya/Kitobli_ten__rtancha_40000.jpg": {
+    "description": "Bitta paletka bilan butun makiyajni tugatmoqchimisiz?\n\nBu — Mocallure Butterfly Beauty Makeup Kit. Kapalakli pushti qutida keladigan to'liq makiyaj to'plami.\n\nIchida nima bor?\nOynak, 2 ta rumyana, 3 ta ko'z soyasi, 4 ta lab bo'yog'i — jami bitta paletkada.\n\nNimaga ishlatiladi?\nKundalik va bayram makiyaji uchun. Ko'z soyasi — ko'zga rang berish uchun. Rumyana — yuzga tetiklik berish uchun. Lab bo'yog'i — labga rang berish uchun. Hamma narsa bitta joyda, sumkada olib yurishga juda qulay."
+  },
+  "tovarlar/Penuar/Qora_Mayda_guli_80000.jpg": {
+    "description": "Mahsus kechalar uchun",
+    "sizes": [
+      "S (42)",
+      "M (44)",
+      "L (46)",
+      "XL (48)",
+      "2XL (50)"
+    ]
+  },
+  "tovarlar/Koylaklar/Keng_koylak_99000.jpg": {
+    "description": "Shifon sharf va keng koylak lion materal",
+    "sizes": [
+      "Standart (42-48)"
+    ],
+    "variants": [
+      {
+        "color": "Zaytun rang",
+        "image": "tovarlar/Koylaklar/Keng_koylak_99000_Zaytun_rang.jpg"
+      }
+    ]
+  },
+  "tovarlar/Koylaklar/Hudiy_va_yubka_199000.jpg": {
+    "description": "Bu — sportivniy dvoyka. Kundalik, sayr va sport uchun eng qulay tanlov.\n\nMaterial: 3-2 ip dvuxnitka, kapishonkali\nYumshoq, issiq va qulay. Sovuq kunda ham bemalol kiyishingiz mumkin.",
+    "sizes": [
+      "Standart 44-50"
+    ],
+    "variants": [
+      {
+        "color": "Jigarrang",
+        "image": "tovarlar/Koylaklar/Hudiy_va_yubka_199000_Jigarrang.jpg"
+      },
+      {
+        "color": "Ko'k",
+        "image": "tovarlar/Koylaklar/Hudiy_va_yubka_199000_Ko_k.jpg"
+      }
+    ]
+  },
+  "tovarlar/Parfyumeriya/Amber_s_Secret_60000.jpg": {
+    "description": "Amber's Secret Kiss Me, 10 ml\nIliq va esda qoladigan hidni yoqtirasizmi?\n\nBu — Amber's Secret Kiss Me moyli atiri. 10 ml lik konsentrlangan moyli atir.\n\nBu nima?\nMoy asosidagi atir. Oddiy sprey atirdan farqi — moyli bo'lgani uchun terida uzoqroq turadi va hidi sekin-asta ochiladi.\n\nNimaga ishlatiladi?\nKundalik va bayram uchun yoqimli hid berish uchun. Kichik shishasi sumkada olib yurishga juda qulay.\n\nQanaqa ishlatiladi?\n1. 1 tomchi moydan bilagingizga tomizing. 2. Bilaklarni bir-biriga ishqalamang. 3. Quloq ortiga ham juda ozgina surtishingiz mumkin. 4. Kiyimga to'g'ridan-to'g'ri surtmang.",
+    "sizes": [
+      "10ml"
+    ],
+    "variants": [
+      {
+        "color": "Pushti",
+        "image": "tovarlar/Parfyumeriya/Amber_s_Secret_60000_Pushti.jpg"
+      },
+      {
+        "color": "Qora",
+        "image": "tovarlar/Parfyumeriya/Amber_s_Secret_60000_Qora.jpg"
+      },
+      {
+        "color": "Oq",
+        "image": "tovarlar/Parfyumeriya/Amber_s_Secret_60000_Oq.jpg"
+      }
+    ]
+  },
+  "tovarlar/Parfyumeriya/Yara_feramonli_atir_50000.jpg": {
+    "description": "Toza va shirin hidni sevuvchilar uchun — 2 ta eng yoqimli moyli atir keldi!\nBu nima?\nBu — Musk Al Tahara moyli atirlari. 20 ml lik konsentrlangan moyli atir. Oddiy sprey atirdan farqi — moy asosida bo'lgani uchun terida uzoqroq turadi, hidi sekin-asta ochiladi.\n\n1. Musk Tahara WHITE\nHidi: toza, yengil, yumshoq.\nKundalik uchun eng mos variant. O'tkir emas, hech kimni bezovta qilmaydi. Toza hidni yoqtiradiganlar uchun.\n\n2. Musk Tahara YARA\nHidi: shirin, iliq, nozik.\nBayram va kechki ko'rinish uchun ham, kundalik uchun ham juda mos keladi. Esda qoladigan, chiroyli hidni istasangiz, bu Siz uchun.\n\nQanaqa ishlatiladi?\n1. Shishani yengil silkiting. 2. 1-2 tomchi moydan bilagingizga tomizing. 3. Bilaklarni bir-biriga ishqalamang, hid o'z-o'zidan o'tirsin. 4. Quloq ortiga va bo'yinga ham juda ozgina surtishingiz mumkin. 5. Kiyimga to'g'ridan-to'g'ri surtmang, dog' tushishi mumkin. \nHar safar juda ozgina kerak bo'ladi, shuning uchun kichik shisha uzoqqa yetadi. Avval kichik joyda sinab ko'ring.",
+    "sizes": [
+      "20ml"
+    ],
+    "variants": [
+      {
+        "color": "Oq",
+        "image": "tovarlar/Parfyumeriya/Yara_feramonli_atir_50000_Oq.jpg"
+      },
+      {
+        "color": "Sariq",
+        "image": "tovarlar/Parfyumeriya/Yara_feramonli_atir_50000_Sariq.jpg"
+      }
+    ]
+  }
+}
