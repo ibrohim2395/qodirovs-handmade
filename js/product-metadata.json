@@ -368,46 +368,6 @@
       "tovarlar/Parfyumeriya/YUM_YUM_OLIVE_DORRIS__100000_2.jpg"
     ]
   },
-  "tovarlar/Pastel/Aloe_Vera_Yashil_Yostiq_160000.jpg": {
-    "description": "Yostiq — 2 ta to'plamda. Yumshoq, qulay, 50x70. Qodirov's Handmade."
-  },
-  "tovarlar/Pastel/Deep_Sleep_Ko_k__140000.jpg": {
-    "description": "Yostiq — 2 ta to'plamda. Yumshoq, qulay, 50x70. Qodirov's Handmade."
-  },
-  "tovarlar/Pastel/Fashion_Pillow_Tovus_patli__140000.jpg": {
-    "description": "Yostiq — 2 ta to'plamda. Yumshoq, qulay, 50x70. Qodirov's Handmade."
-  },
-  "tovarlar/Penuar/Bodiy_1_50000.jpg": {
-    "description": "O'zingizga bo'lgan ishonchni his eting ✨\n\nYumshoq mato\nQulay bichim\nNafis dizayn\nSovg'a uchun ham zo'r tanlov 🎁",
-    "sizes": [
-      "Standart"
-    ]
-  },
-  "tovarlar/Penuar/Bodiy_2_50000.jpg": {
-    "description": "O'zingizga bo'lgan ishonchni his eting ✨\n\nYumshoq mato\nQulay bichim\nNafis dizayn\nSovg'a uchun ham zo'r tanlov 🎁",
-    "sizes": [
-      "Standart"
-    ]
-  },
-  "tovarlar/Penuar/Bodiy_3_50000.jpg": {
-    "description": "O'zingizga bo'lgan ishonchni his eting ✨\n\nYumshoq mato\nQulay bichim\nNafis dizayn\nSovg'a uchun ham zo'r tanlov 🎁",
-    "sizes": [
-      "Standart"
-    ],
-    "images": [
-      "tovarlar/Penuar/Bodiy_3_50000.jpg",
-      "tovarlar/Penuar/Bodiy_3_50000_2.jpg"
-    ]
-  },
-  "tovarlar/Penuar/Bodiy_4_50000.jpg": {
-    "description": "O'zingizga bo'lgan ishonchni his eting ✨\n\nYumshoq mato\nQulay bichim\nNafis dizayn\nSovg'a uchun ham zo'r tanlov 🎁",
-    "sizes": [
-      "Standart"
-    ]
-  },
-  "tovarlar/Penuar/Orqa_qismi_zanjirli_penuar_99000.jpg": {
-    "description": "• Rang: Qora 🖤\n • Dizayn: Orqa qismi ochiq, oltin zanjirli \n• Mato: Yumshoq, qulay\n • Bichim: Uzun, tanaga mos • O'lcham: S, M, L, XL\n • Brend: Qodirov's Handmade"
-  },
   "tovarlar/Penuar/Penuar_1_80000.jpg": {
     "description": "Mahsus kecha uchun",
     "sizes": [
@@ -432,26 +392,6 @@
     "description": "O'zingizga bo'lgan ishonchni his eting ✨\n\nYumshoq mato\nQulay bichim\nNafis dizayn\nSovg'a uchun ham zo'r tanlov 🎁",
     "sizes": [
       "Standart"
-    ]
-  },
-  "tovarlar/Pijama/3tali_pijama_99000.jpg": {
-    "description": "Maykasi\n Şortigi\n iştoni boladi \n100%hb yumshoq",
-    "sizes": [
-      "Standart (42-48)"
-    ],
-    "variants": [
-      {
-        "color": "Qora",
-        "image": "tovarlar/Pijama/3tali_pijama_99000_Qora.jpg"
-      },
-      {
-        "color": "Pushti",
-        "image": "tovarlar/Pijama/3tali_pijama_99000_Pushti.jpg"
-      },
-      {
-        "color": "Qizil",
-        "image": "tovarlar/Pijama/3tali_pijama_99000_Qizil.jpg"
-      }
     ]
   },
   "tovarlar/Pijama/Love_3tali_pijama_99000.jpg": {
@@ -591,16 +531,6 @@
   "tovarlar/Parfyumeriya/Kitobli_ten__rtancha_40000.jpg": {
     "description": "Bitta paletka bilan butun makiyajni tugatmoqchimisiz?\n\nBu — Mocallure Butterfly Beauty Makeup Kit. Kapalakli pushti qutida keladigan to'liq makiyaj to'plami.\n\nIchida nima bor?\nOynak, 2 ta rumyana, 3 ta ko'z soyasi, 4 ta lab bo'yog'i — jami bitta paletkada.\n\nNimaga ishlatiladi?\nKundalik va bayram makiyaji uchun. Ko'z soyasi — ko'zga rang berish uchun. Rumyana — yuzga tetiklik berish uchun. Lab bo'yog'i — labga rang berish uchun. Hamma narsa bitta joyda, sumkada olib yurishga juda qulay."
   },
-  "tovarlar/Penuar/Qora_Mayda_guli_80000.jpg": {
-    "description": "Mahsus kechalar uchun",
-    "sizes": [
-      "S (42)",
-      "M (44)",
-      "L (46)",
-      "XL (48)",
-      "2XL (50)"
-    ]
-  },
   "tovarlar/Koylaklar/Keng_koylak_99000.jpg": {
     "description": "Shifon sharf va keng koylak lion materal",
     "sizes": [
@@ -664,5 +594,293 @@
         "image": "tovarlar/Parfyumeriya/Yara_feramonli_atir_50000_Sariq.jpg"
       }
     ]
+  },
+  "tovarlar/Parfyumeriya/Dear_Body_75000.jpg": {
+    "description": "Yengil va yoqimli hidni yoqtirasizmi?\n\nBu — My Dear Body atirlari. 90 ml. Hidi og'ir emas, kundalikka juda mos keladi.\n\nHidlari bor:\nKo'k — toza va tetik\nTo'q sariq — iliq va shirin\nPushti — yumshoq va nozik\n\nBir marta sepsangiz, kun bo'yi yoqimli hid Siz bilan bo'ladi.",
+    "sizes": [
+      "90ml"
+    ],
+    "variants": [
+      {
+        "color": "Pushti",
+        "image": "tovarlar/Parfyumeriya/Dear_Body_75000_Pushti.jpg"
+      },
+      {
+        "color": "To'q sariq",
+        "image": "tovarlar/Parfyumeriya/Dear_Body_75000_To_q_sariq.jpg"
+      },
+      {
+        "color": "Sariq",
+        "image": "tovarlar/Parfyumeriya/Dear_Body_75000_Sariq.jpg"
+      },
+      {
+        "color": "Havorang",
+        "image": "tovarlar/Parfyumeriya/Dear_Body_75000_Havorang.jpg"
+      },
+      {
+        "color": "Malinviy",
+        "image": "tovarlar/Parfyumeriya/Dear_Body_75000_Malinviy.jpg"
+      },
+      {
+        "color": "Bardoviy",
+        "image": "tovarlar/Parfyumeriya/Dear_Body_75000_Bardoviy.jpg"
+      }
+    ]
+  },
+  "tovarlar/To_plam/Nabor_1_99000_1795969502273431800.jpg": {
+    "description": "2 kishilik pastel to'plam. Material — Xitoy palant, yumshoq va silliq.\n\nTo'plamda: penuvar + mers tursik.\n\nSovg'a sifatida feromon atir qo'shib beriladi.",
+    "sizes": [
+      "Standart 44-52"
+    ]
+  },
+  "tovarlar/To_plam/Nabor_2_99000.jpg": {
+    "description": "2 kishilik pastel to'plam. Material — Xitoy palant, yumshoq va silliq.\n\nTo'plamda: penuvar + mers tursik.\n (Yoki bodiy )\nSovg'a sifatida feromon atir qo'shib beriladi.",
+    "sizes": [
+      "Standart 44-54"
+    ]
+  },
+  "tovarlar/To_plam/Nabor_3_99000.jpg": {
+    "description": "2 kishilik pastel to'plam. Material — Xitoy palant, yumshoq va silliq.\n\nTo'plamda: penuvar + mers tursik.\nYoki bodiy\n\nSovg'a sifatida feromon atir qo'shib beriladi.",
+    "sizes": [
+      "Standart 44-54"
+    ]
+  },
+  "tovarlar/To_plam/Nabor_4_99000.jpg": {
+    "description": "2 kishilik pastel to'plam. Material — Xitoy palant, yumshoq va silliq.\n\nTo'plamda:hb pijama yoki penuvar + mers tursik yoki bodiy\n\n\nSovg'a sifatida feromon atir 1ta qo'shib beriladi.",
+    "sizes": [
+      "Standart 44-54"
+    ]
+  },
+  "tovarlar/To_plam/Nabor_5_99000.jpg": {
+    "description": "2 kishilik pastel to'plam. Material — Xitoy palant, yumshoq va silliq.\n\nTo'plamda: penuvar + mers tursik.\nYoki bodiy \n\nSovg'a sifatida feromon atir qo'shib beriladi.",
+    "sizes": [
+      "Standart 44-54"
+    ]
+  },
+  "tovarlar/To_plam/Nabor_6_99000.jpg": {
+    "description": "2 kishilik pastel to'plam. Material — Xitoy palant, yumshoq va silliq.\n\nTo'plamda: penuvar + mers tursik.\nYoki bodiy \n\nSovg'a sifatida feromon atir 1ta qo'shib beriladi.",
+    "sizes": [
+      "Standart 44-54"
+    ]
+  },
+  "tovarlar/Penuar/Penuar_4_60000.jpg": {
+    "description": "Unutilmas kechalar uchun",
+    "sizes": [
+      "S (42)",
+      "M (44)",
+      "L (46)",
+      "XL (48)",
+      "2XL (50)"
+    ],
+    "variants": [
+      {
+        "color": "Qora",
+        "image": "tovarlar/Penuar/Penuar_4_60000_Qora.jpg"
+      }
+    ]
+  },
+  "tovarlar/To_plam/Nabor_7_99000.jpg": {
+    "description": "2 kishilik pastel to'plam. Material — Xitoy palant, yumshoq va silliq.\n\nTo'plamda: hb pijama yoki penuvar + mers tursik yoki bodiy \n\nSovg'a sifatida feromon atir 1ta qo'shib beriladi.",
+    "sizes": [
+      "Standart 44-54"
+    ]
+  },
+  "tovarlar/Penuar/Penuar_5_60000.jpg": {
+    "description": "Muhim kechalar uchun",
+    "variants": [
+      {
+        "color": "Oq",
+        "image": "tovarlar/Penuar/Penuar_5_60000_Oq.jpg"
+      }
+    ],
+    "sold_out_sizes": [
+      "Standart (42-48)"
+    ],
+    "sizes": [
+      "Standart (44-54)"
+    ]
+  },
+  "tovarlar/To_plam/Nabor_8_99000.jpg": {
+    "description": "2 kishilik pastel to'plam. Material — Xitoy palant, yumshoq va silliq.\n\nTo'plamda:hb pijama yoki penuvar + mers tursik yoki bodiy\n\nSovg'a sifatida feromon atir 1ta qo'shib beriladi.",
+    "sizes": [
+      "Standart 44-54"
+    ]
+  },
+  "tovarlar/Penuar/Penuar_6__oldi_zanjirli__60000.jpg": {
+    "description": "Unutilmas kecha uchun",
+    "sizes": [
+      "Standart (42-48)"
+    ],
+    "variants": [
+      {
+        "color": "Qora",
+        "image": "tovarlar/Penuar/Penuar_6__oldi_zanjirli__60000_Qora.jpg"
+      }
+    ]
+  },
+  "tovarlar/To_plam/Nabor_9_99000.jpg": {
+    "description": "2 kishilik pastel to'plam. Material — Xitoy palant, yumshoq va silliq.\n\nTo'plamda: mayka shortik yoki penuar + mers tursik yoki body \n\nSovg'a sifatida feromon atir 1ta qo'shib beriladi.",
+    "sizes": [
+      "Standart 42-54"
+    ]
+  },
+  "tovarlar/Penuar/Penuar_7___mayda_gulli_80000.jpg": {
+    "description": "Mahsus kechalar uchun",
+    "sold_out_sizes": [
+      "L (46)",
+      "XL (48)",
+      "M (44)",
+      "2XL (50)",
+      "S (42)"
+    ],
+    "sizes": [
+      "Standart(44-54)"
+    ]
+  },
+  "tovarlar/Penuar/Body_1_50000.jpg": {
+    "description": "O'zingizga bo'lgan ishonchni his eting ✨\n\nYumshoq mato\nQulay bichim\nNafis dizayn\nSovg'a uchun ham zo'r tanlov 🎁",
+    "sizes": [
+      "Standart"
+    ]
+  },
+  "tovarlar/Penuar/Body_2_50000.jpg": {
+    "description": "O'zingizga bo'lgan ishonchni his eting ✨\n\nYumshoq mato\nQulay bichim\nNafis dizayn\nSovg'a uchun ham zo'r tanlov 🎁",
+    "sizes": [
+      "Standart"
+    ]
+  },
+  "tovarlar/Parfyumeriya/Peeling_geli_1_32000.jpg": {
+    "description": "Peeling Gel, ya'ni yuz va tana uchun yumshoq eksfoliatsiya geli. Skrab emas, qattiq zarrachalari yo'q. Teriga surtganda dumaloq bo'lib o'raladi va o'lik teri, chang, yog'ni o'zi bilan olib ketadi.\n\nPeeling gellar odatda sellyuloza yoki karbomer kabi polimerlardan iborat bo'lib, teridagi yog' bilan birikib mayda o'ramlarga aylanadi va shu orqali o'lik hujayralarni yumshoq qilib tozalaydi.  \n\n1. Peach Hydrating Peeling Gel — shaftoli, namlantiruvchi\n• Quruq, xira, tortishib turadigan teri uchun • Shaftoli ekstrakti vitaminlar va antioksidantlarga boy, terini oziqlantirib, ohangini tekislaydi   • Asosiy vazifasi: o'lik terini olish + namlikni saqlash, yaltiroqlik berish • Yumshoq eksfoliatsiya qiladi, dag'al va xira teksturani tekislaydi, yorqinlikni oshiradi",
+    "sizes": [
+      "150 ml"
+    ]
+  },
+  "tovarlar/Parfyumeriya/Peeling_geli_2_32000.jpg": {
+    "description": "Avocado Moisten Peeling Gel — avokado, yanada ko'proq namlantiruvchi\n• Quruq, sezgir, qizarishga moyil teri uchun eng zo'ri • Avokado teri to'sig'ini himoya qiladi va peeling paytida ishqalanishni kamaytiradi   • Avokado vitamin, mineral va antioksidantlarga boy bo'lgani uchun namlantiruvchi mahsulotlarda ko'p ishlatiladi   • Teri peelingdan keyin ham quruq bo'lib qolmaydi, yumshoq va elastik bo'ladi",
+    "sizes": [
+      "150 ml"
+    ]
+  },
+  "tovarlar/Pastel/Yostiq___Aloe_Vera_Yashil_160000.jpg": {
+    "description": "Yostiq — 2 ta to'plamda. Yumshoq, qulay, 50x70. Qodirov's Handmade."
+  },
+  "tovarlar/Parfyumeriya/Peeling_geli_3_32000.jpg": {
+    "description": "Peach Exfoliate / Peach Peeling Gel — shaftoli, tozalashga urg'u bergan\n• Yog'li, aralash, qora nuqtali, teksturasi notekis teri uchun • Meva kislotalari va shaftoli ekstrakti o'lik terini yumshoq tozalaydi, poralarni tozalaydi, ohangni ochadi   • Doimiy ishlatilsa teri silliq, yorqin va toza ko'rinadi, keyingi kremlar yaxshiroq singadi  \nQanday ishlatiladi? 1. Yuzni yuvib, yaxshilab quriting. Peeling gel aynan quruq terida yaxshi ishlaydi. 2. No'xatdek miqdorni yuzga, bo'yin va kerak bo'lsa tana sohalariga surting. Ko'z va lab atrofidan qoching. 3. 1-2 daqiqa aylanma harakatlar bilan yumshoq massaj qiling. Gel dumaloq bo'lib o'rala boshlaydi. 4. Iliq suv bilan yaxshilab yuving. 5. Keyin toner + serum + namlantiruvchi krem surting.",
+    "sizes": [
+      "150 ml"
+    ]
+  },
+  "tovarlar/Pastel/Yostiq___Fashion_Pillow_Tovus_patli_140000.jpg": {
+    "description": "Yostiq — 2 ta to'plamda. Yumshoq, qulay, 50x70. Qodirov's Handmade."
+  },
+  "tovarlar/Pastel/Yostiq___Deep_Sleep_Kok_140000.jpg": {
+    "description": "Yostiq — 2 ta to'plamda. Yumshoq, qulay, 50x70. Qodirov's Handmade."
+  },
+  "tovarlar/Penuar/Body_3_50000.jpg": {
+    "description": "O'zingizga bo'lgan ishonchni his eting ✨\n\nYumshoq mato\nQulay bichim\nNafis dizayn\nSovg'a uchun ham zo'r tanlov 🎁",
+    "sizes": [
+      "Standart"
+    ],
+    "images": [
+      "tovarlar/Penuar/Body_3_50000.jpg",
+      "tovarlar/Penuar/Body_3_50000_2.jpg"
+    ]
+  },
+  "tovarlar/Penuar/Body_4_50000.jpg": {
+    "description": "O'zingizga bo'lgan ishonchni his eting ✨\n\nYumshoq mato\nQulay bichim\nNafis dizayn\nSovg'a uchun ham zo'r tanlov 🎁",
+    "sizes": [
+      "Standart"
+    ]
+  },
+  "tovarlar/Parfyumeriya/Lamsa_lasion_30000.jpg": {
+    "description": "Lamsa - Body Lasion + Aqua Parfum\nNima u: Naseem Lamsa to'plami - alkogolsiz aqua parfyum + namlantiruvchi body lotion. Atirgul, vanil va sof sandal yog'i hidi bilan uzoq yangilik beradi. Lotion tarkibida yengil suyuq parafin va suv bor, kun bo'yi yumshoqlik beradi.\nQanday ishlatiladi: Dushdan keyin lotionni tanaga surting, keyin aqua parfyumni seping. Hidi yanada uzoq turadi.  \n\n \"Lamsa - 2 tasi 1 da! Body lasion terini yumshatadi, Aqua Parfum esa alkogolsiz, yumshoq hid beradi. Sezgir teriga ham mos.\"",
+    "sizes": [
+      "100 ml"
+    ]
+  },
+  "tovarlar/Pijama/Pijama_1___3_tali_99000.jpg": {
+    "description": "Maykasi\n Şortigi\n iştoni boladi \n100%hb yumshoq",
+    "sizes": [
+      "Standart (42-48)"
+    ],
+    "variants": [
+      {
+        "color": "Qora",
+        "image": "tovarlar/Pijama/Pijama_1___3_tali_99000_Qora.jpg"
+      },
+      {
+        "color": "Pushti",
+        "image": "tovarlar/Pijama/Pijama_1___3_tali_99000_Pushti.jpg"
+      },
+      {
+        "color": "Qizil",
+        "image": "tovarlar/Pijama/Pijama_1___3_tali_99000_Qizil.jpg"
+      }
+    ]
+  },
+  "tovarlar/Pijama/Pijama_3___Balshimerka_120000.jpg": {
+    "description": "Material: Muslin\nYumshoq, yengil va nafas oladigan mato. Terlatmaydi, tanaga yopishmaydi. Uyda kun bo'yi kiyib yurishga juda qulay. Yozda salqin, qishda ham yoqimli turadi.\n\nRazmer: 60, 62, 64 ga bemalol to'g'ri keladi\nBichiq keng va qulay. O'tirib-turishda tortmaydi, harakatga xalaqit bermaydi. Qaysi razmer Sizga mos kelishini bilmasangiz, directga bo'y va vazningizni yozing, Sizga mosini tanlab beramiz.",
+    "sizes": [
+      "58-64"
+    ],
+    "variants": [
+      {
+        "color": "Qizil",
+        "image": "tovarlar/Pijama/Pijama_3___Balshimerka_120000_Qizil.jpg"
+      },
+      {
+        "color": "Kulrang",
+        "image": "tovarlar/Pijama/Pijama_3___Balshimerka_120000_Kulrang.jpg"
+      },
+      {
+        "color": "Oq",
+        "image": "tovarlar/Pijama/Pijama_3___Balshimerka_120000_Oq.jpg"
+      }
+    ]
+  },
+  "tovarlar/Parfyumeriya/Kapsula_1_kok_60_dona_30000.jpg": {
+    "description": "🫧 Kir yuvish kapsulasi —  🫧\n\n8X tozalash kuchi! Dog'ni ketkazadi, rangni ochartiradi, hidi uzoq saqlanadi!\n\n✔️ Dog' ketkazuvchi\n✔️ Rangni himoya qiladi\n✔️ Uzoq saqlanadigan tozalik hidi\n✔️ Ishlatishi oson — 1 ta kapsula yetarli"
+  },
+  "tovarlar/Parfyumeriya/Kapsula_2__pushti_60_dona_30000.jpg": {
+    "description": "5 IN 1 — Atirgul hidi kapsula \n\nKirlaringiz endi atirguldek hidlanadi! \n5 ta vazifani bitta kapsula bajaradi!\n\n✔️ Tozalaydi\n✔️ Yumshatadi\n✔️ Hid beradi\n✔️ Dog' ketkazadi\n✔️ Rangni saqlaydi"
+  },
+  "tovarlar/Penuar/Penuar_8___orqasi_zanjirli_99000.jpg": {
+    "description": "• Rang: Qora 🖤\n • Dizayn: Orqa qismi ochiq, oltin zanjirli \n• Mato: Yumshoq, qulay\n • Bichim: Uzun, tanaga mos • O'lcham: S, M, L, XL\n • Brend: Qodirov's Handmade"
+  },
+  "tovarlar/Penuar/Penuar_9_60000.jpg": {
+    "description": "Unutilmas kechalar uchun",
+    "sizes": [
+      "Standart (42-50)"
+    ],
+    "variants": [
+      {
+        "color": "Bardoviy",
+        "image": "tovarlar/Penuar/Penuar_9_60000_Bardoviy.jpg"
+      }
+    ]
+  },
+  "tovarlar/Parfyumeriya/Feramon_atir_10ml_19000.jpg": {
+    "description": "Mini rolikli atirlar — 5 xil hid\nSumkaga solib yurishga qulay, hidi yoqimli\nDonasi 10 000 som dan\nPochkada 5 tasi 40 000 som",
+    "sizes": [
+      "10 ml"
+    ]
+  },
+  "tovarlar/Parfyumeriya/M_Tanalka_20000.jpg": {
+    "description": "MEIDIAN Tonalniy — 30g\nYuzni tekislaydi, dog'larni yopadi, tabiiy ko'rinadi!"
+  },
+  "tovarlar/Parfyumeriya/SPF___50_50000.jpg": {
+    "description": "SPF 50+ PA+++\nFlower-Art Moisture Foundation + Hyaluronic Sun Gel\nHam tonalniy, ham quyoshdan himoya — 2 in 1!"
+  },
+  "tovarlar/Parfyumeriya/Tush_1___Bejviy_rangli_15000.jpg": {
+    "description": "Tabiiy ko'rinishni yoqtiradiganlar uchun! Kipriklarni birma-bir ajratib, yengil hajm beradi. Kundalik makiyaj uchun ideal. To'kilmaydi, yopishmaydi."
+  },
+  "tovarlar/Parfyumeriya/Tush_3___kulrang_20000.jpg": {
+    "description": "Uzaytiruvchi effekt! Prossone Rose — kipriklarni cho'zib, uzun va chiroyli ko'rsatadi. Kun bo'yi turadi, to'kilmaydi."
+  },
+  "tovarlar/Parfyumeriya/Tush_4___Tilarang_20000.jpg": {
+    "description": "Qop-qora, dramatik ko'rinish! Sheglam Snail — kipriklarni qalinlashtirib, super qora rang beradi. Kechki makiyaj va hajmni sevuvchilar uchun top tanlov."
+  },
+  "tovarlar/Parfyumeriya/Tush_2___Sky__Pushti_15000.jpg": {
+    "description": "Trenddagi Sky High! Kipriklarni ildizidan ko'tarib, osmonga qaratgandek uzun ko'rsatadi. Yengil tekstura, maksimal uzunlik. Hamma qidirayotgan tush!"
   }
 }
