@@ -67,6 +67,27 @@
         wishlist = new Set();
     }
 
+    const productViews = {};
+    try {
+        Object.assign(productViews, JSON.parse(localStorage.getItem("qodirovs-product-views") || "{}"));
+    } catch (_) {}
+
+    function getProductViews(productId) {
+        const idStr = String(productId);
+        if (!productViews[idStr]) {
+            productViews[idStr] = Math.floor(Math.random() * 31) + 15;
+            localStorage.setItem("qodirovs-product-views", JSON.stringify(productViews));
+        }
+        return productViews[idStr];
+    }
+
+    function incrementProductViews(productId) {
+        const idStr = String(productId);
+        getProductViews(idStr);
+        productViews[idStr] += 1;
+        localStorage.setItem("qodirovs-product-views", JSON.stringify(productViews));
+    }
+
     const formatPrice = amount => `${Number(amount || 0).toLocaleString("uz-UZ")} so'm`;
     const imageUrl = value => encodeURI(String(value || ""));
     const YANDEX_MAP_URL = "https://yandex.ru/maps/org/139309372609?si=ayhuqggr96uc7zv9c2k5mguq2c";
@@ -275,6 +296,7 @@
                             <img class="product-image" src="${escapeHTML(imageUrl(productImage))}" alt="${escapeHTML(product.name)}"
                                 loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/480x600/f6f1ef/a34f5f?text=Rasm+yo%27q'">
                         </button>
+                        <span style="position: absolute; bottom: 8px; left: 8px; background: rgba(0,0,0,0.65); color: #fff; font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 10px; z-index: 2;">👁 ${getProductViews(product.id)}</span>
                         ${hasDiscount ? `<span class="sale-badge">-${discount}%</span>` : ""}
                         ${product.top ? `<span class="top-badge">🔥 Top</span>` : (Number(product.id) >= newestProductThreshold ? `<span class="new-badge">Yangi</span>` : "")}
                         <button class="wishlist-button${isWishlisted ? " is-active" : ""}" type="button"
@@ -458,6 +480,9 @@
     function showQuickView(productId) {
         const product = products.find(item => Number(item.id) === Number(productId));
         if (!product) return;
+        incrementProductViews(product.id);
+        const quickViewViews = document.getElementById("quick-view-views");
+        if (quickViewViews) quickViewViews.textContent = `👁 ${getProductViews(product.id)}`;
         quickViewProductId = product.id;
         activeVariants = productVariants(product);
         selectedVariant = activeVariants[0] || null;
@@ -673,7 +698,7 @@
     quickViewShare.addEventListener("click", async () => {
         const product = products.find(item => Number(item.id) === Number(quickViewProductId));
         if (!product) return;
-        const url = `${window.location.origin}${window.location.pathname}?product=${encodeURIComponent(product.id)}`;
+        const url = `${window.location.origin}${window.location.pathname}?id=${encodeURIComponent(product.id)}`;
         const shareData = { title: product.name, text: product.name, url };
         if (navigator.share) {
             try {
@@ -741,6 +766,7 @@
     renderCategories();
     renderProducts();
     updateCart();
-    const sharedProductId = new URLSearchParams(window.location.search).get("product");
+    const urlParams = new URLSearchParams(window.location.search);
+    const sharedProductId = urlParams.get("id") || urlParams.get("product");
     if (sharedProductId) showQuickView(sharedProductId);
 })();

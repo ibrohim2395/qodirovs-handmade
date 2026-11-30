@@ -1663,6 +1663,21 @@ const PRODUCTS_DATA = [
     {
         "id": 102,
         "category": "Pijamalar",
+        "name": "Momiq pijama 1",
+        "price": 99000,
+        "img": "tovarlar/Pijama/Momiq_pijama_1_99000.jpg",
+        "image": "tovarlar/Pijama/Momiq_pijama_1_99000.jpg",
+        "description": "Issiq, yumshoq, momiq pijama,",
+        "sizes": [
+            "Standart 42-50"
+        ],
+        "images": [
+            "tovarlar/Pijama/Momiq_pijama_1_99000.jpg"
+        ]
+    },
+    {
+        "id": 103,
+        "category": "Pijamalar",
         "name": "Pijama 1 - 3 tali",
         "price": 99000,
         "img": "tovarlar/Pijama/Pijama_1___3_tali_99000.jpg",
@@ -1690,7 +1705,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 103,
+        "id": 104,
         "category": "Pijamalar",
         "name": "Pijama 3 - Balshimerka",
         "price": 120000,
@@ -1719,7 +1734,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 104,
+        "id": 105,
         "category": "Pijamalar",
         "name": "Pijama yengi uzun 1",
         "price": 99000,
@@ -1734,7 +1749,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 105,
+        "id": 106,
         "category": "Pijamalar",
         "name": "Velvet pijama Premium Collection",
         "price": 99000,
@@ -1763,7 +1778,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 106,
+        "id": 107,
         "category": "Pijamalar",
         "name": "Yengi kalta pijama 2",
         "price": 99000,
@@ -1788,7 +1803,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 107,
+        "id": 108,
         "category": "Pijamalar",
         "name": "Yengi kalta pijama",
         "price": 60000,
@@ -1817,7 +1832,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 108,
+        "id": 109,
         "category": "Pijamalar",
         "name": "Yengi uzun pijama 2",
         "price": 99000,
@@ -1832,7 +1847,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 109,
+        "id": 110,
         "category": "Pijamalar",
         "name": "Yengi uzun pijama",
         "price": 99000,

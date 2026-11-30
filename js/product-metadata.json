@@ -882,5 +882,11 @@
   },
   "tovarlar/Parfyumeriya/Tush_2___Sky__Pushti_15000.jpg": {
     "description": "Trenddagi Sky High! Kipriklarni ildizidan ko'tarib, osmonga qaratgandek uzun ko'rsatadi. Yengil tekstura, maksimal uzunlik. Hamma qidirayotgan tush!"
+  },
+  "tovarlar/Pijama/Momiq_pijama_1_99000.jpg": {
+    "description": "Issiq, yumshoq, momiq pijama,",
+    "sizes": [
+      "Standart 42-50"
+    ]
   }
 }

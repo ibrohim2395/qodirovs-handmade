@@ -11,7 +11,15 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="css/style.css">
-    <!-- Yandex.Metrika counter -->
+    <!-- Microsoft Clarity counter -->
+    <script type="text/javascript">
+        (function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+        })(window, document, "clarity", "script", "zlt7qxgic2");
+    </script>
+    <!-- /Microsoft Clarity counter -->
     <script type="text/javascript">
         (function(m,e,t,r,i,k,a){
             m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
@@ -44,6 +52,7 @@
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4 4.6 18.2 19.7c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L5.6 13.2.7 11.7c-1.1-.4-1.1-1.1.2-1.6l19-7.3c.9-.3 1.7.2 1.5 1.8Z"></path></svg>
                     </a>
                 </div>
+                <button id="open-bonus-btn" class="quiz-launch-button" type="button">🎁 Bonus</button>
                 <button id="open-quiz-btn" class="quiz-launch-button" type="button">🧠 Viktorina</button>
                 <button id="open-wishlist-btn" class="icon-button wishlist-icon-button" type="button" aria-label="Sevimlilarni ko'rish">
                     <i class="fa-solid fa-heart" aria-hidden="true"></i>
@@ -156,6 +165,15 @@
 
     <div id="modal-overlay" class="modal-overlay" hidden></div>
 
+    <section id="bonus-panel" class="modal-panel quiz-panel" role="dialog" aria-modal="true" aria-labelledby="bonus-title" aria-hidden="true">
+        <div class="panel-handle" aria-hidden="true"></div>
+        <header class="panel-header">
+            <h2 id="bonus-title">🎁 Do'stingni taklif qil & Bonus</h2>
+            <button id="close-bonus-btn" class="close-button" type="button" aria-label="Yopish">&times;</button>
+        </header>
+        <div id="bonus-content" class="quiz-content" aria-live="polite"></div>
+    </section>
+
     <section id="quiz-panel" class="modal-panel quiz-panel" role="dialog" aria-modal="true" aria-labelledby="quiz-title" aria-hidden="true">
         <div class="panel-handle" aria-hidden="true"></div>
         <header class="panel-header">
@@ -175,10 +193,20 @@
         </header>
         <div id="cart-items" class="cart-items"></div>
         <div class="checkout-area">
-            <div class="cart-total-row">
-                <span>Jami summa</span>
-                <strong id="cart-total">0 so'm</strong>
-            </div>
+                <div id="referral-discount-row" class="cart-total-row" style="color: var(--brand-rose); display: none;">
+                    <span>Referral chegirma (2.5%)</span>
+                    <strong id="referral-discount-amount">0 so'm</strong>
+                </div>
+                <div id="balance-payment-row" class="cart-total-row" style="display: none;">
+                    <span>Balansdan ishlatish (<span id="available-balance-span">0</span> so'm)</span>
+                    <label style="display:inline-flex; align-items:center; gap:6px;">
+                        <input type="checkbox" id="use-balance-checkbox"> Ishlatish
+                    </label>
+                </div>
+                <div class="cart-total-row">
+                    <span>Jami summa</span>
+                    <strong id="cart-total">0 so'm</strong>
+                </div>
             <form id="checkout-form" class="checkout-form">
                 <label>Ismingiz
                     <input type="text" id="c-name" placeholder="Ismingiz" autocomplete="name" required>
@@ -248,7 +276,10 @@
             <div id="quick-view-gallery-thumbnails" class="quick-view-gallery-thumbnails" hidden></div>
         </div>
         <div class="quick-view-info">
-            <p id="quick-view-category" class="product-category"></p>
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
+                <p id="quick-view-category" class="product-category" style="margin: 0;"></p>
+                <span id="quick-view-views" style="font-size: 13px; color: #888; background: #f6f1ef; padding: 2px 8px; border-radius: 12px;">👁 15</span>
+            </div>
             <h2 id="quick-view-title"></h2>
             <div class="quick-view-pricing">
                 <p id="quick-view-price" class="quick-view-price"></p>
