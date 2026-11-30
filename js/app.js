@@ -769,4 +769,401 @@
     const urlParams = new URLSearchParams(window.location.search);
     const sharedProductId = urlParams.get("id") || urlParams.get("product");
     if (sharedProductId) showQuickView(sharedProductId);
+
+    const openQuizBtn = document.getElementById("open-quiz-btn");
+    const closeQuizBtn = document.getElementById("close-quiz-btn");
+    const quizPanel = document.getElementById("quiz-panel");
+    const quizContent = document.getElementById("quiz-content");
+    let quizCategory = "islomiy";
+    let quizDataCache = null;
+    let quizPlayerName = localStorage.getItem("qodirovs_quiz_name") || "";
+    let quizPlayerId = localStorage.getItem("qodirovs_quiz_id") || "";
+    if (!quizPlayerId) {
+        quizPlayerId = "user_" + Math.random().toString(36).substring(2, 9);
+        localStorage.setItem("qodirovs_quiz_id", quizPlayerId);
+    }
+
+    const openTopReytingBtn = document.getElementById("open-top-reyting-btn");
+    if (openTopReytingBtn && quizPanel) {
+        openTopReytingBtn.addEventListener("click", () => {
+            renderTopReytingView();
+            openPanel(quizPanel);
+        });
+    }
+
+    if (openQuizBtn && quizPanel) {
+        openQuizBtn.addEventListener("click", () => {
+            renderQuizModes();
+            openPanel(quizPanel);
+        });
+    }
+    if (closeQuizBtn) {
+        closeQuizBtn.addEventListener("click", closePanel);
+    }
+
+    document.addEventListener("click", event => {
+        const quizTrigger = event.target.closest("#open-quiz-btn");
+        if (quizTrigger && quizPanel) {
+            renderQuizModes();
+            openPanel(quizPanel);
+        }
+    });
+
+    function getTopReytingList() {
+        try {
+            const list = JSON.parse(localStorage.getItem("qodirovs_quiz_leaderboard") || "[]");
+            return Array.isArray(list) ? list : [];
+        } catch (_) {
+            return [];
+        }
+    }
+
+    function saveQuizResultToLeaderboard(name, score, total) {
+        const percentage = Math.round((score / total) * 100);
+        const list = getTopReytingList();
+        const existingIndex = list.findIndex(item => item.id === quizPlayerId);
+        const entry = {
+            id: quizPlayerId,
+            name: name || "Mehmon",
+            score: score,
+            total: total,
+            percentage: percentage,
+            date: new Date().toISOString()
+        };
+        if (existingIndex !== -1) {
+            if (score >= list[existingIndex].score) {
+                list[existingIndex] = entry;
+            }
+        } else {
+            list.push(entry);
+        }
+        list.sort((a, b) => b.score - a.score || b.percentage - a.percentage);
+        localStorage.setItem("qodirovs_quiz_leaderboard", JSON.stringify(list.slice(0, 50)));
+    }
+
+    function getPlayerRank(score, total) {
+        const list = getTopReytingList();
+        // sort descending
+        const sorted = [...list].sort((a, b) => b.score - a.score || b.percentage - a.percentage);
+        let rank = sorted.findIndex(item => item.id === quizPlayerId);
+        if (rank === -1) {
+            return sorted.length + 1;
+        }
+        return rank + 1;
+    }
+
+    function renderTopReytingView() {
+        if (!quizContent) return;
+        const list = getTopReytingList();
+        const sorted = [...list].sort((a, b) => b.score - a.score || b.percentage - a.percentage).slice(0, 10);
+
+        const rowsHtml = sorted.length ? sorted.map((item, idx) => `
+            <tr style="border-bottom: 1px solid #f0e6e2; background: ${item.id === quizPlayerId ? '#fdf2f0' : 'transparent'};">
+                <td style="padding: 10px 8px; font-weight: 700; color: ${idx === 0 ? '#d4af37' : (idx === 1 ? '#c0c0c0' : (idx === 2 ? '#cd7f32' : 'var(--brand-dark)'))};">#${idx + 1}</td>
+                <td style="padding: 10px 8px; font-weight: 600; color: var(--brand-dark);">${escapeHTML(item.name)}</td>
+                <td style="padding: 10px 8px; font-size: 12px; color: #888; font-family: monospace;">${escapeHTML(item.id)}</td>
+                <td style="padding: 10px 8px; font-weight: 700; color: var(--brand-rose);">${item.score}/${item.total}</td>
+                <td style="padding: 10px 8px; font-weight: 600;">${item.percentage}%</td>
+            </tr>
+        `).join("") : `
+            <tr>
+                <td colspan="5" style="padding: 20px; text-align: center; color: var(--muted);">Hozircha natijalar mavjud emas. Viktorinani boshlang!</td>
+            </tr>
+        `;
+
+        quizContent.innerHTML = `
+            <div style="text-align: center; padding: 15px 5px;">
+                <h3 style="font-size: 20px; color: var(--brand-dark); margin-bottom: 12px;">🏆 Top-10 Reyting</h3>
+                <div style="overflow-x: auto; margin-bottom: 16px;">
+                    <table style="width: 100%; border-collapse: collapse; font-size: 13px; text-align: left;">
+                        <thead>
+                            <tr style="border-bottom: 2px solid var(--brand-rose); color: var(--brand-dark);">
+                                <th style="padding: 8px;">O'rin</th>
+                                <th style="padding: 8px;">Ism</th>
+                                <th style="padding: 8px;">ID</th>
+                                <th style="padding: 8px;">Ball</th>
+                                <th style="padding: 8px;">Foiz</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${rowsHtml}
+                        </tbody>
+                    </table>
+                </div>
+                <button id="back-to-quiz-modes-btn" style="padding: 10px 20px; background: var(--brand-rose); color: #fff; border: 0; border-radius: 10px; font-weight: 700; cursor: pointer;">Viktorinaga qaytish</button>
+            </div>
+        `;
+
+        document.getElementById("back-to-quiz-modes-btn").addEventListener("click", renderQuizModes);
+    }
+
+
+    if (openQuizBtn && quizPanel) {
+        openQuizBtn.addEventListener("click", () => {
+            renderQuizModes();
+            openPanel(quizPanel);
+        });
+    }
+    if (closeQuizBtn) {
+        closeQuizBtn.addEventListener("click", closePanel);
+    }
+
+    function closeQuizModal() {
+        closePanel();
+    }
+
+    function renderQuizModes() {
+        if (!quizContent) return;
+        const currentName = localStorage.getItem("qodirovs_quiz_name") || "";
+        const hasSavedName = currentName.length > 0;
+        quizContent.innerHTML = `
+            <div style="text-align: center; padding: 20px 10px;">
+                <h3 style="font-size: 20px; color: var(--brand-dark); margin-bottom: 8px;">🧠 Bilimingizni sinab ko'ring!</h3>
+                
+                <div style="margin-bottom: 16px; background: var(--brand-light); padding: 12px; border-radius: 10px; border: 1px solid var(--brand-rose);">
+                    ${hasSavedName ? `
+                        <div id="quiz-name-display-wrap" style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+                            <span style="font-size: 14px; font-weight: 700; color: var(--brand-dark);">👤 Ism: ${escapeHTML(currentName)}</span>
+                            <button id="quiz-edit-name-btn" type="button" style="padding: 4px 10px; background: #fff; color: var(--brand-rose); border: 1px solid var(--brand-rose); border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer;">✏️ O'zgartirish</button>
+                        </div>
+                        <div id="quiz-name-input-wrap" style="display: none; margin-top: 8px;">
+                            <label for="quiz-name-input" style="display: block; font-size: 13px; font-weight: 700; color: var(--brand-dark); margin-bottom: 6px;">Ismingizni kiriting:</label>
+                            <input type="text" id="quiz-name-input" value="${escapeHTML(currentName)}" placeholder="Ismingiz..." style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 8px; font-size: 14px; text-align: center; outline: none; box-sizing: border-box;">
+                        </div>
+                    ` : `
+                        <div id="quiz-name-input-wrap">
+                            <label for="quiz-name-input" style="display: block; font-size: 13px; font-weight: 700; color: var(--brand-dark); margin-bottom: 6px;">Ismingizni kiriting:</label>
+                            <input type="text" id="quiz-name-input" value="" placeholder="Ismingiz..." style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 8px; font-size: 14px; text-align: center; outline: none; box-sizing: border-box;">
+                        </div>
+                    `}
+                    <div id="quiz-name-error" style="color: #842029; font-size: 12px; margin-top: 6px; display: none;">Iltimos, avval ismingizni kiriting!</div>
+                </div>
+
+                <div style="margin-bottom: 16px;">
+                    <p style="font-size: 13px; font-weight: 600; color: var(--brand-dark); margin-bottom: 8px;">Yo'nalish:</p>
+                    <div style="display: flex; gap: 6px; justify-content: center; flex-wrap: wrap;">
+                        <button class="quiz-cat-btn${quizCategory === 'islomiy' ? ' is-active' : ''}" data-cat="islomiy" style="padding: 8px 12px; background: ${quizCategory === 'islomiy' ? 'var(--brand-rose)' : 'var(--brand-light)'}; color: ${quizCategory === 'islomiy' ? '#fff' : 'var(--brand-dark)'}; border: 1px solid var(--brand-rose); border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer;">🕌 Islomiy</button>
+                        <button class="quiz-cat-btn${quizCategory === 'dunyoviy' ? ' is-active' : ''}" data-cat="dunyoviy" style="padding: 8px 12px; background: ${quizCategory === 'dunyoviy' ? 'var(--brand-rose)' : 'var(--brand-light)'}; color: ${quizCategory === 'dunyoviy' ? '#fff' : 'var(--brand-dark)'}; border: 1px solid var(--brand-rose); border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer;">🌍 Dunyoviy</button>
+                        <button class="quiz-cat-btn${quizCategory === 'aralash' ? ' is-active' : ''}" data-cat="aralash" style="padding: 8px 12px; background: ${quizCategory === 'aralash' ? 'var(--brand-rose)' : 'var(--brand-light)'}; color: ${quizCategory === 'aralash' ? '#fff' : 'var(--brand-dark)'}; border: 1px solid var(--brand-rose); border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer;">🎲 Aralash</button>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <p style="font-size: 13px; font-weight: 600; color: var(--brand-dark); margin-bottom: 8px;">Savollar soni:</p>
+                    <div style="display: flex; gap: 8px; justify-content: center;">
+                        <button class="quiz-mode-btn" data-count="20" style="padding: 10px 16px; background: var(--brand-light); color: var(--brand-dark); border: 1px solid var(--brand-rose); border-radius: 8px; font-weight: 700; cursor: pointer;">20 ta</button>
+                        <button class="quiz-mode-btn" data-count="50" style="padding: 10px 16px; background: var(--brand-light); color: var(--brand-dark); border: 1px solid var(--brand-rose); border-radius: 8px; font-weight: 700; cursor: pointer;">50 ta</button>
+                        <button class="quiz-mode-btn" data-count="100" style="padding: 10px 16px; background: var(--brand-light); color: var(--brand-dark); border: 1px solid var(--brand-rose); border-radius: 8px; font-weight: 700; cursor: pointer;">100 ta</button>
+                    </div>
+                </div>
+            </div>
+        `;
+        const editBtn = document.getElementById("quiz-edit-name-btn");
+        if (editBtn) {
+            editBtn.addEventListener("click", () => {
+                const displayWrap = document.getElementById("quiz-name-display-wrap");
+                const inputWrap = document.getElementById("quiz-name-input-wrap");
+                if (displayWrap) displayWrap.style.display = "none";
+                if (inputWrap) {
+                    inputWrap.style.display = "block";
+                    const nameInput = document.getElementById("quiz-name-input");
+                    if (nameInput) {
+                        nameInput.focus();
+                        nameInput.setSelectionRange(nameInput.value.length, nameInput.value.length);
+                    }
+                }
+            });
+        }
+
+        quizContent.querySelectorAll(".quiz-cat-btn").forEach(btn => {
+            btn.addEventListener("click", (e) => {
+                quizCategory = e.currentTarget.getAttribute("data-cat");
+                const nameInput = document.getElementById("quiz-name-input");
+                if (nameInput && nameInput.offsetParent !== null) {
+                    const val = nameInput.value.trim();
+                    if (val) {
+                        localStorage.setItem("qodirovs_quiz_name", val);
+                    }
+                }
+                renderQuizModes();
+            });
+        });
+        quizContent.querySelectorAll(".quiz-mode-btn").forEach(btn => {
+            btn.addEventListener("click", (e) => {
+                const nameInput = document.getElementById("quiz-name-input");
+                const nameError = document.getElementById("quiz-name-error");
+                const enteredName = nameInput && nameInput.offsetParent !== null ? nameInput.value.trim() : currentName;
+                if (!enteredName) {
+                    if (nameError) nameError.style.display = "block";
+                    if (nameInput) nameInput.focus();
+                    return;
+                }
+                localStorage.setItem("qodirovs_quiz_name", enteredName);
+                const count = parseInt(e.currentTarget.getAttribute("data-count"), 10);
+                startQuizGame(count);
+            });
+        });
+    }
+
+    function loadQuizQuestions() {
+        if (quizDataCache) return quizDataCache;
+        if (typeof window.QUIZ_DATA !== "undefined" && Array.isArray(window.QUIZ_DATA)) {
+            quizDataCache = window.QUIZ_DATA;
+            return quizDataCache;
+        }
+        console.error("Viktorina ma'lumotlari (window.QUIZ_DATA) topilmadi.");
+        return [];
+    }
+
+    function renderQuizResult(finalScore, totalCount) {
+        const playerName = localStorage.getItem("qodirovs_quiz_name") || "Mehmon";
+        saveQuizResultToLeaderboard(playerName, finalScore, totalCount);
+        const rank = getPlayerRank(finalScore, totalCount);
+        const percentage = Math.round((finalScore / totalCount) * 100);
+
+        const list = getTopReytingList();
+        const sorted = [...list].sort((a, b) => b.score - a.score || b.percentage - a.percentage).slice(0, 10);
+
+        const rowsHtml = sorted.length ? sorted.map((item, idx) => `
+            <tr style="border-bottom: 1px solid #f0e6e2; background: ${item.id === quizPlayerId ? '#fdf2f0' : 'transparent'};">
+                <td style="padding: 8px; font-weight: 700; color: ${idx === 0 ? '#d4af37' : (idx === 1 ? '#c0c0c0' : (idx === 2 ? '#cd7f32' : 'var(--brand-dark)'))};">#${idx + 1}</td>
+                <td style="padding: 8px; font-weight: 600; color: var(--brand-dark);">${escapeHTML(item.name)}</td>
+                <td style="padding: 8px; font-size: 11px; color: #888; font-family: monospace;">${escapeHTML(item.id)}</td>
+                <td style="padding: 8px; font-weight: 700; color: var(--brand-rose);">${item.score}/${item.total}</td>
+                <td style="padding: 8px; font-weight: 600;">${item.percentage}%</td>
+            </tr>
+        `).join("") : "";
+
+        quizContent.innerHTML = `
+            <div style="text-align: center; padding: 15px 5px;">
+                <h3 style="font-size: 20px; color: var(--brand-dark); margin-bottom: 6px;">🎉 Viktorina yakunlandi!</h3>
+                <p style="font-size: 14px; margin-bottom: 6px; color: var(--ink);"><strong>${escapeHTML(playerName)}</strong>, siz <strong>${totalCount}</strong> ta savoldan <strong>${finalScore}</strong> ta to'g'ri javob topdingiz (${percentage}%).</p>
+                <p style="font-size: 15px; font-weight: 700; color: var(--brand-rose); margin-bottom: 12px;">Sizning o'rningiz: #${rank}-o'rin</p>
+                
+                <div style="text-align: left; margin-bottom: 14px;">
+                    <h4 style="font-size: 14px; color: var(--brand-dark); margin-bottom: 8px; text-align: center;">🏆 Top-10 Reyting</h4>
+                    <div style="overflow-x: auto;">
+                        <table style="width: 100%; border-collapse: collapse; font-size: 12px; text-align: left;">
+                            <thead>
+                                <tr style="border-bottom: 2px solid var(--brand-rose); color: var(--brand-dark);">
+                                    <th style="padding: 6px;">O'rin</th>
+                                    <th style="padding: 6px;">Ism</th>
+                                    <th style="padding: 6px;">ID</th>
+                                    <th style="padding: 6px;">Ball</th>
+                                    <th style="padding: 6px;">Foiz</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${rowsHtml}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 8px; justify-content: center;">
+                    <button id="restart-quiz-btn" style="padding: 8px 14px; background: var(--brand-light); color: var(--brand-dark); border: 1px solid var(--brand-rose); border-radius: 8px; font-weight: 700; font-size: 13px; cursor: pointer;">Qaytadan boshlash</button>
+                    <button id="close-quiz-result-btn" style="padding: 8px 14px; background: var(--brand-rose); color: #fff; border: 0; border-radius: 8px; font-weight: 700; font-size: 13px; cursor: pointer;">Yopish</button>
+                </div>
+            </div>
+        `;
+        document.getElementById("restart-quiz-btn").addEventListener("click", renderQuizModes);
+        document.getElementById("close-quiz-result-btn").addEventListener("click", closeQuizModal);
+    }
+
+    
+    
+
+    function startQuizGame(totalCount) {
+        const allQuestions = loadQuizQuestions();
+        let filteredQuestions = allQuestions;
+        if (quizCategory !== "aralash") {
+            filteredQuestions = allQuestions.filter(q => q.category === quizCategory);
+        }
+        if (!filteredQuestions.length) {
+            filteredQuestions = allQuestions;
+        }
+        const questions = [...filteredQuestions].sort(() => Math.random() - 0.5).slice(0, totalCount);
+        if (!questions.length) {
+            quizContent.innerHTML = `<div style="text-align: center; padding: 20px;"><p>Savollar topilmadi.</p><button id="restart-quiz-btn" style="margin-top: 10px; padding: 8px 16px; background: var(--brand-rose); color: #fff; border: 0; border-radius: 8px; cursor: pointer;">Qaytadan</button></div>`;
+            document.getElementById("restart-quiz-btn").addEventListener("click", renderQuizModes);
+            return;
+        }
+
+        let currentIndex = 0;
+        let score = 0;
+        let answered = false;
+
+        function renderQuestion() {
+            if (currentIndex >= questions.length) {
+                renderQuizResult(score, questions.length);
+                return;
+            }
+            answered = false;
+            const qObj = questions[currentIndex];
+            const optionsHtml = qObj.options.map((opt, idx) => `
+                <button class="quiz-option-btn" data-opt-index="${idx}" style="display: block; width: 100%; text-align: left; padding: 12px 14px; margin-bottom: 8px; background: var(--brand-light); color: var(--brand-dark); border: 1px solid var(--brand-rose); border-radius: 10px; font-size: 14px; font-weight: 500; cursor: pointer; transition: all 0.2s;">
+                    ${escapeHTML(opt)}
+                </button>
+            `).join("");
+
+            quizContent.innerHTML = `
+                <div style="padding: 10px 5px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 13px; color: var(--muted);">
+                        <span>Savol ${currentIndex + 1} / ${questions.length}</span>
+                        <span>To'g'ri: ${score}</span>
+                    </div>
+                    <h4 style="font-size: 16px; color: var(--brand-dark); margin-bottom: 14px; line-height: 1.4;">${escapeHTML(qObj.q)}</h4>
+                    <div class="quiz-options-list" style="margin-bottom: 14px;">
+                        ${optionsHtml}
+                    </div>
+                    <div id="quiz-info-box" style="display: none; padding: 10px; background: #f6f1ef; border-radius: 8px; font-size: 13px; color: var(--brand-dark); margin-bottom: 14px; line-height: 1.4;"></div>
+                    <button id="quiz-next-btn" style="display: none; width: 100%; padding: 12px; background: var(--brand-rose); color: #fff; border: 0; border-radius: 10px; font-weight: 700; cursor: pointer;">Keyingi savol →</button>
+                </div>
+            `;
+
+            quizContent.querySelectorAll(".quiz-option-btn").forEach(btn => {
+                btn.addEventListener("click", (e) => {
+                    if (answered) return;
+                    answered = true;
+                    const selectedOpt = parseInt(e.currentTarget.getAttribute("data-opt-index"), 10);
+                    const correctOpt = qObj.ans;
+
+                    quizContent.querySelectorAll(".quiz-option-btn").forEach((b, idx) => {
+                        b.disabled = true;
+                        if (idx === correctOpt) {
+                            b.style.background = "#d1e7dd";
+                            b.style.borderColor = "#badbcc";
+                            b.style.color = "#0f5132";
+                        } else if (idx === selectedOpt) {
+                            b.style.background = "#f8d7da";
+                            b.style.borderColor = "#f5c2c7";
+                            b.style.color = "#842029";
+                        }
+                    });
+
+                    if (selectedOpt === correctOpt) {
+                        score += 1;
+                    }
+
+                    if (qObj.info) {
+                        const infoBox = document.getElementById("quiz-info-box");
+                        infoBox.textContent = qObj.info;
+                        infoBox.style.display = "block";
+                    }
+
+                    const nextBtn = document.getElementById("quiz-next-btn");
+                    nextBtn.style.display = "block";
+                    nextBtn.addEventListener("click", () => {
+                        currentIndex += 1;
+                        renderQuestion();
+                    });
+                });
+            });
+        }
+
+        renderQuestion();
+    }
+
+    window.startQuizGame = startQuizGame;
+    window.renderQuizModes = renderQuizModes;
 })();
