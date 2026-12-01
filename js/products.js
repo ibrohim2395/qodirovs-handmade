@@ -494,17 +494,6 @@ const PRODUCTS_DATA = [
     {
         "id": 35,
         "category": "Bijuteriya",
-        "name": "temp 2456102",
-        "price": 2,
-        "img": "tovarlar/Bijuteriya/temp_2456102_2.jpg",
-        "image": "tovarlar/Bijuteriya/temp_2456102_2.jpg",
-        "images": [
-            "tovarlar/Bijuteriya/temp_2456102_2.jpg"
-        ]
-    },
-    {
-        "id": 36,
-        "category": "Bijuteriya",
         "name": "Uzuk",
         "price": 10000,
         "img": "tovarlar/Bijuteriya/Uzuk_10000.jpg",
@@ -514,7 +503,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 37,
+        "id": 36,
         "category": "Bijuteriya",
         "name": "Zanjir 1",
         "price": 10000,
@@ -526,7 +515,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 38,
+        "id": 37,
         "category": "Bijuteriya",
         "name": "Zanjir 2",
         "price": 20000,
@@ -552,7 +541,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 39,
+        "id": 38,
         "category": "Bijuteriya",
         "name": "Zanjir",
         "price": 10000,
@@ -578,7 +567,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 40,
+        "id": 39,
         "category": "Bijuteriya",
         "name": "Zanjir Alloh 99 ism yozilgan",
         "price": 20000,
@@ -596,7 +585,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 41,
+        "id": 40,
         "category": "Bijuteriya",
         "name": "ZRAKLAR 1",
         "price": 15000,
@@ -608,7 +597,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 42,
+        "id": 41,
         "category": "Bijuteriya",
         "name": "ZRAKLAR 2",
         "price": 15000,
@@ -630,7 +619,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 43,
+        "id": 42,
         "category": "Bijuteriya",
         "name": "ZRAKLAR 3",
         "price": 10000,
@@ -660,7 +649,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 44,
+        "id": 43,
         "category": "Bijuteriya",
         "name": "ZRAKLAR 4",
         "price": 30000,
@@ -672,7 +661,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 45,
+        "id": 44,
         "category": "Bijuteriya",
         "name": "ZRAKLAR 5",
         "price": 30000,
@@ -684,7 +673,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 46,
+        "id": 45,
         "category": "Bijuteriya",
         "name": "ZRAKLAR 6",
         "price": 25000,
@@ -696,7 +685,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 47,
+        "id": 46,
         "category": "Bijuteriya",
         "name": "ZRAKLAR 7",
         "price": 25000,
@@ -718,7 +707,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 48,
+        "id": 47,
         "category": "Ich kiyim",
         "name": "Tursik 1",
         "price": 15000,
@@ -743,7 +732,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 49,
+        "id": 48,
         "category": "Ich kiyim",
         "name": "Tursik 2",
         "price": 15000,
@@ -768,7 +757,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 50,
+        "id": 49,
         "category": "Ich kiyim",
         "name": "Tursik 3",
         "price": 15000,
@@ -808,7 +797,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 51,
+        "id": 50,
         "category": "Ko'ylaklar",
         "name": "Hudiy va yubka",
         "price": 199000,
@@ -833,7 +822,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 52,
+        "id": 51,
         "category": "Ko'ylaklar",
         "name": "Keng ko'ylak",
         "price": 99000,
@@ -850,6 +839,31 @@ const PRODUCTS_DATA = [
             {
                 "color": "Zaytun rang",
                 "image": "tovarlar/Koylaklar/Keng_koylak_99000_Zaytun_rang.jpg"
+            }
+        ]
+    },
+    {
+        "id": 52,
+        "category": "Ko'ylaklar",
+        "name": "Nmcha qishkiy",
+        "price": 80000,
+        "img": "tovarlar/Koylaklar/Nmcha_qishkiy_80000.jpg",
+        "image": "tovarlar/Koylaklar/Nmcha_qishkiy_80000.jpg",
+        "description": "STEJGKA JILET — 2 ta rangda! ✨\n\nKuz-qish uchun eng qulay, eng zamonaviy tanlov 😍\n\nRanglari:\n🤎 Zaytun — bej bilan judayam chiroyli turadi\n🖤 Qora — hamma narsaga mos keladi\n\nAfzalliklari:\n✔️ Qalin, issiq, lekin og'ir emas\n✔️ V-yoqa — bo'yni uzun ko'rsatadi\n✔️ Pinobkali — yechib-kiyish oson\n✔️ 2 ta katta cho'ntak — telefon ham sig'adi\n✔️ Ichiga vodolazka, ko'ylak, xudi — hammasiga yarashadi\n\nUyda ham, ko'chada ham, ishga ham — har kuni kiyishga zo'r!\nRasmda qanday ko'rinsa, jonli ham shunaqa chiroyli 💯",
+        "sizes": [
+            "4XL (54)"
+        ],
+        "images": [
+            "tovarlar/Koylaklar/Nmcha_qishkiy_80000.jpg"
+        ],
+        "variants": [
+            {
+                "color": "Qora",
+                "image": "tovarlar/Koylaklar/Nmcha_qishkiy_80000_Qora.jpg"
+            },
+            {
+                "color": "Zaytun rang",
+                "image": "tovarlar/Koylaklar/Nmcha_qishkiy_80000_Zaytun_rang.jpg"
             }
         ]
     },
@@ -1426,6 +1440,96 @@ const PRODUCTS_DATA = [
     {
         "id": 90,
         "category": "Pastel",
+        "name": "Pastel 1 - Bambuk",
+        "price": 60000,
+        "img": "tovarlar/Pastel/Pastel_1___Bambuk_60000.jpg",
+        "image": "tovarlar/Pastel/Pastel_1___Bambuk_60000.jpg",
+        "description": "2 tal yostiq navichka va Pastel\n\nO'zingizga ham, sovg'aga ham olsangiz bo'ladi — ochib ko'rsangiz uyat bo'lmaydi!",
+        "sizes": [
+            "2-kishilik (200x220)"
+        ],
+        "images": [
+            "tovarlar/Pastel/Pastel_1___Bambuk_60000.jpg",
+            "tovarlar/Pastel/Pastel_1___Bambuk_60000_2.jpg",
+            "tovarlar/Pastel/Pastel_1___Bambuk_60000_3.jpg",
+            "tovarlar/Pastel/Pastel_1___Bambuk_60000_4.jpg"
+        ]
+    },
+    {
+        "id": 91,
+        "category": "Pastel",
+        "name": "Pastel 2 - Bambuk",
+        "price": 60000,
+        "img": "tovarlar/Pastel/Pastel_2___Bambuk_60000.jpg",
+        "image": "tovarlar/Pastel/Pastel_2___Bambuk_60000.jpg",
+        "description": "2 tal yostiq navichka va Pastel\n\nO'zingizga ham, sovg'aga ham olsangiz bo'ladi — ochib ko'rsangiz uyat bo'lmaydi!",
+        "sizes": [
+            "2-kishilik (200x220)"
+        ],
+        "images": [
+            "tovarlar/Pastel/Pastel_2___Bambuk_60000.jpg",
+            "tovarlar/Pastel/Pastel_2___Bambuk_60000_2.jpg",
+            "tovarlar/Pastel/Pastel_2___Bambuk_60000_3.jpg",
+            "tovarlar/Pastel/Pastel_2___Bambuk_60000_4.jpg"
+        ]
+    },
+    {
+        "id": 92,
+        "category": "Pastel",
+        "name": "Pastel 3 - Bambuk",
+        "price": 60000,
+        "img": "tovarlar/Pastel/Pastel_3___Bambuk_60000.jpg",
+        "image": "tovarlar/Pastel/Pastel_3___Bambuk_60000.jpg",
+        "description": "2 tal yostiq navichka va Pastel\n\nO'zingizga ham, sovg'aga ham olsangiz bo'ladi — ochib ko'rsangiz uyat bo'lmaydi!",
+        "sizes": [
+            "2-kishilik (200x220)"
+        ],
+        "images": [
+            "tovarlar/Pastel/Pastel_3___Bambuk_60000.jpg",
+            "tovarlar/Pastel/Pastel_3___Bambuk_60000_2.jpg",
+            "tovarlar/Pastel/Pastel_3___Bambuk_60000_3.jpg",
+            "tovarlar/Pastel/Pastel_3___Bambuk_60000_4.jpg"
+        ]
+    },
+    {
+        "id": 93,
+        "category": "Pastel",
+        "name": "Pastel 4 - Bambuk",
+        "price": 60000,
+        "img": "tovarlar/Pastel/Pastel_4___Bambuk_60000.jpg",
+        "image": "tovarlar/Pastel/Pastel_4___Bambuk_60000.jpg",
+        "description": "2 tal yostiq navichka va Pastel\n\nO'zingizga ham, sovg'aga ham olsangiz bo'ladi — ochib ko'rsangiz uyat bo'lmaydi!",
+        "sizes": [
+            "2-kishilik (200x220)"
+        ],
+        "images": [
+            "tovarlar/Pastel/Pastel_4___Bambuk_60000.jpg",
+            "tovarlar/Pastel/Pastel_4___Bambuk_60000_2.jpg",
+            "tovarlar/Pastel/Pastel_4___Bambuk_60000_3.jpg",
+            "tovarlar/Pastel/Pastel_4___Bambuk_60000_4.jpg"
+        ]
+    },
+    {
+        "id": 94,
+        "category": "Pastel",
+        "name": "Pastel 5 - Bambuk",
+        "price": 60000,
+        "img": "tovarlar/Pastel/Pastel_5___Bambuk_60000.jpg",
+        "image": "tovarlar/Pastel/Pastel_5___Bambuk_60000.jpg",
+        "description": "2 tal yostiq navichka va Pastel\n\nO'zingizga ham, sovg'aga ham olsangiz bo'ladi — ochib ko'rsangiz uyat bo'lmaydi!",
+        "sizes": [
+            "2-kishilik (200x220)"
+        ],
+        "images": [
+            "tovarlar/Pastel/Pastel_5___Bambuk_60000.jpg",
+            "tovarlar/Pastel/Pastel_5___Bambuk_60000_2.jpg",
+            "tovarlar/Pastel/Pastel_5___Bambuk_60000_3.jpg",
+            "tovarlar/Pastel/Pastel_5___Bambuk_60000_4.jpg"
+        ]
+    },
+    {
+        "id": 95,
+        "category": "Pastel",
         "name": "Yostiq - Aloe Vera Yashil",
         "price": 160000,
         "img": "tovarlar/Pastel/Yostiq___Aloe_Vera_Yashil_160000.jpg",
@@ -1436,7 +1540,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 91,
+        "id": 96,
         "category": "Pastel",
         "name": "Yostiq - Deep Sleep Kok",
         "price": 140000,
@@ -1448,7 +1552,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 92,
+        "id": 97,
         "category": "Pastel",
         "name": "Yostiq - Fashion Pillow Tovus patli",
         "price": 140000,
@@ -1460,7 +1564,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 93,
+        "id": 98,
         "category": "Penuar",
         "name": "Body 1",
         "price": 50000,
@@ -1475,7 +1579,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 94,
+        "id": 99,
         "category": "Penuar",
         "name": "Body 2",
         "price": 50000,
@@ -1490,7 +1594,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 95,
+        "id": 100,
         "category": "Penuar",
         "name": "Body 3",
         "price": 50000,
@@ -1506,7 +1610,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 96,
+        "id": 101,
         "category": "Penuar",
         "name": "Body 4",
         "price": 50000,
@@ -1521,7 +1625,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 97,
+        "id": 102,
         "category": "Penuar",
         "name": "Penuar 1",
         "price": 80000,
@@ -1537,7 +1641,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 98,
+        "id": 103,
         "category": "Penuar",
         "name": "Penuar 2",
         "price": 80000,
@@ -1553,7 +1657,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 99,
+        "id": 104,
         "category": "Penuar",
         "name": "Penuar 3",
         "price": 80000,
@@ -1568,7 +1672,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 100,
+        "id": 105,
         "category": "Penuar",
         "name": "Penuar 4",
         "price": 60000,
@@ -1593,7 +1697,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 101,
+        "id": 106,
         "category": "Penuar",
         "name": "Penuar 5",
         "price": 60000,
@@ -1617,7 +1721,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 102,
+        "id": 107,
         "category": "Penuar",
         "name": "Penuar 6 - oldi zanjirli",
         "price": 60000,
@@ -1638,7 +1742,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 103,
+        "id": 108,
         "category": "Penuar",
         "name": "Penuar 7 - mayda gulli",
         "price": 80000,
@@ -1660,7 +1764,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 104,
+        "id": 109,
         "category": "Penuar",
         "name": "Penuar 8 - orqasi zanjirli",
         "price": 99000,
@@ -1672,7 +1776,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 105,
+        "id": 110,
         "category": "Penuar",
         "name": "Penuar 9",
         "price": 60000,
@@ -1693,7 +1797,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 106,
+        "id": 111,
         "category": "Pijamalar",
         "name": "Love 3tali pijama",
         "price": 99000,
@@ -1708,7 +1812,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 107,
+        "id": 112,
         "category": "Pijamalar",
         "name": "Momiq bantili",
         "price": 99000,
@@ -1745,7 +1849,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 108,
+        "id": 113,
         "category": "Pijamalar",
         "name": "Momiq pijama 1",
         "price": 99000,
@@ -1760,7 +1864,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 109,
+        "id": 114,
         "category": "Pijamalar",
         "name": "Pijama 1 - 3 tali",
         "price": 99000,
@@ -1789,7 +1893,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 110,
+        "id": 115,
         "category": "Pijamalar",
         "name": "Pijama 3 - Balshimerka",
         "price": 120000,
@@ -1818,7 +1922,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 111,
+        "id": 116,
         "category": "Pijamalar",
         "name": "Pijama yengi uzun 1",
         "price": 99000,
@@ -1833,7 +1937,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 112,
+        "id": 117,
         "category": "Pijamalar",
         "name": "Velvet pijama Premium Collection",
         "price": 99000,
@@ -1862,7 +1966,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 113,
+        "id": 118,
         "category": "Pijamalar",
         "name": "Yengi kalta pijama 2",
         "price": 99000,
@@ -1887,7 +1991,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 114,
+        "id": 119,
         "category": "Pijamalar",
         "name": "Yengi kalta pijama",
         "price": 60000,
@@ -1916,7 +2020,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 115,
+        "id": 120,
         "category": "Pijamalar",
         "name": "Yengi uzun pijama 2",
         "price": 99000,
@@ -1931,7 +2035,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 116,
+        "id": 121,
         "category": "Pijamalar",
         "name": "Yengi uzun pijama",
         "price": 99000,

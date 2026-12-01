@@ -74,12 +74,13 @@
 
     function getProductViews(productId) {
         const idStr = String(productId);
-        if (!productViews[idStr]) {
-            productViews[idStr] = Math.floor(Math.random() * 31) + 15;
+        if (productViews[idStr] === undefined) {
+            productViews[idStr] = 0;
             localStorage.setItem("qodirovs-product-views", JSON.stringify(productViews));
         }
         return productViews[idStr];
     }
+
 
     function incrementProductViews(productId) {
         const idStr = String(productId);
