@@ -72,14 +72,31 @@
         Object.assign(productViews, JSON.parse(localStorage.getItem("qodirovs-product-views") || "{}"));
     } catch (_) {}
 
+    // Fetch live views from stats.json or local stats file
+    Promise.race([
+        fetch('/api/track').then(res => res.json()),
+        fetch('stats.json').then(res => res.json())
+    ])
+        .then(data => {
+            const views = data && data.stats ? data.stats.views : (data && data.views ? data.views : null);
+            if (views) {
+                Object.assign(productViews, views);
+                localStorage.setItem("qodirovs-product-views", JSON.stringify(productViews));
+                renderProducts();
+            }
+        })
+        .catch(() => {});
+
+
     function getProductViews(productId) {
         const idStr = String(productId);
-        if (productViews[idStr] === undefined) {
+        if (productViews[idStr] === undefined || productViews[idStr] < 0) {
             productViews[idStr] = 0;
             localStorage.setItem("qodirovs-product-views", JSON.stringify(productViews));
         }
-        return productViews[idStr];
+        return Number(productViews[idStr]) || 0;
     }
+
 
 
     function incrementProductViews(productId) {
