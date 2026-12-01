@@ -253,11 +253,18 @@
         `;
     }
 
+    function normalizeSearchText(text) {
+        if (!text) return "";
+        return String(text)
+            .toLowerCase()
+            .replace(/[‘’ʻʼ`]/g, "'");
+    }
+
     function renderProducts() {
-        const query = searchInput.value.trim().toLocaleLowerCase("uz");
+        const query = normalizeSearchText(searchInput.value.trim());
         let filtered = products.filter(product => {
             const matchesCategory = activeCategory === CATEGORIES[0] || product.category === activeCategory;
-            const matchesSearch = !query || `${product.name} ${product.category}`.toLocaleLowerCase("uz").includes(query);
+            const matchesSearch = !query || normalizeSearchText(`${product.name} ${product.category}`).includes(query);
             const matchesWishlist = !wishlistOnly || wishlist.has(String(product.id));
             return matchesCategory && matchesSearch && matchesWishlist;
         });
@@ -481,6 +488,17 @@
         const product = products.find(item => Number(item.id) === Number(productId));
         if (!product) return;
         incrementProductViews(product.id);
+        try {
+            fetch('/api/track', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    type: 'view',
+                    id: product.id,
+                    product_title: product.name
+                })
+            }).catch(() => {});
+        } catch (e) {}
         const quickViewViews = document.getElementById("quick-view-views");
         if (quickViewViews) quickViewViews.textContent = `👁 ${getProductViews(product.id)}`;
         quickViewProductId = product.id;
@@ -1018,6 +1036,20 @@
     function renderQuizResult(finalScore, totalCount) {
         const playerName = localStorage.getItem("qodirovs_quiz_name") || "Mehmon";
         saveQuizResultToLeaderboard(playerName, finalScore, totalCount);
+        try {
+            fetch('/api/track', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    type: 'quiz',
+                    name: playerName,
+                    id: quizPlayerId,
+                    score: finalScore,
+                    total: totalCount,
+                    mode: totalCount
+                })
+            }).catch(() => {});
+        } catch (e) {}
         const rank = getPlayerRank(finalScore, totalCount);
         const percentage = Math.round((finalScore / totalCount) * 100);
 

@@ -888,5 +888,33 @@
     "sizes": [
       "Standart 42-50"
     ]
+  },
+  "tovarlar/Parfyumeriya/Pink_gel_dushi_35000.jpg": {
+    "description": "Gel-dush shimmer — Pink Passion\nYumshoq ko'pikli, terini quritmaydi. Yuvilgandan keyin terida yengil yaltiroq va mayin hid qoladi."
+  },
+  "tovarlar/Parfyumeriya/Pink_smuzi_krem_35000.jpg": {
+    "description": "Smuzi-krem / Losyon — Pink Passion\nQuyulgan krem tekstura. Terini namlaydi, yumshatadi. Kundalik parvarish uchun — qo'l, yelka, oyoqqa mos."
+  },
+  "tovarlar/Parfyumeriya/Pink_sprey_shimmer_35000.jpg": {
+    "description": "Sprey-shimmer — Pink Passion\nTana uchun yengil sprey. Tez singadi, yopishmaydi. Teri va kiyimda yengil yaltiroq + mayin hid qoldiradi."
+  },
+  "tovarlar/Parfyumeriya/Pink_skrab_35000.jpg": {
+    "description": "Skrab-shimmer — Pink Passion\nTeri yuzasini muloyim tozalaydi, silliq qiladi. Dushdan keyin teri yumshoq, tekis va yaltiroq ko'rinadi."
+  },
+  "tovarlar/Koylaklar/Velikan_vishibkali_koylak_135000.jpg": {
+    "description": "Velikan ko'ylak \n\nMaterial: kashmir.\nYumshoq, issiq, qulay — kuz va qish uchun juda mos.\n\nTo'liq bo'y, oldi tugmali, uzun yengli — har kuni ham, mehmonchilikka ham bemalol kiyishingiz mumkin.",
+    "sizes": [
+      "54-60"
+    ],
+    "variants": [
+      {
+        "color": "Yashil",
+        "image": "tovarlar/Koylaklar/Velikan_vishibkali_koylak_135000_Yashil.jpg"
+      },
+      {
+        "color": "Bej (Qaymoqrang)",
+        "image": "tovarlar/Koylaklar/Velikan_vishibkali_koylak_135000_Bej_Qaymoqrang.jpg"
+      }
+    ]
   }
 }

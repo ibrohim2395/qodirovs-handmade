@@ -494,6 +494,17 @@ const PRODUCTS_DATA = [
     {
         "id": 35,
         "category": "Bijuteriya",
+        "name": "temp 2456102",
+        "price": 2,
+        "img": "tovarlar/Bijuteriya/temp_2456102_2.jpg",
+        "image": "tovarlar/Bijuteriya/temp_2456102_2.jpg",
+        "images": [
+            "tovarlar/Bijuteriya/temp_2456102_2.jpg"
+        ]
+    },
+    {
+        "id": 36,
+        "category": "Bijuteriya",
         "name": "Uzuk",
         "price": 10000,
         "img": "tovarlar/Bijuteriya/Uzuk_10000.jpg",
@@ -503,7 +514,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 36,
+        "id": 37,
         "category": "Bijuteriya",
         "name": "Zanjir 1",
         "price": 10000,
@@ -515,7 +526,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 37,
+        "id": 38,
         "category": "Bijuteriya",
         "name": "Zanjir 2",
         "price": 20000,
@@ -541,7 +552,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 38,
+        "id": 39,
         "category": "Bijuteriya",
         "name": "Zanjir",
         "price": 10000,
@@ -567,7 +578,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 39,
+        "id": 40,
         "category": "Bijuteriya",
         "name": "Zanjir Alloh 99 ism yozilgan",
         "price": 20000,
@@ -585,7 +596,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 40,
+        "id": 41,
         "category": "Bijuteriya",
         "name": "ZRAKLAR 1",
         "price": 15000,
@@ -597,7 +608,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 41,
+        "id": 42,
         "category": "Bijuteriya",
         "name": "ZRAKLAR 2",
         "price": 15000,
@@ -619,7 +630,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 42,
+        "id": 43,
         "category": "Bijuteriya",
         "name": "ZRAKLAR 3",
         "price": 10000,
@@ -649,7 +660,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 43,
+        "id": 44,
         "category": "Bijuteriya",
         "name": "ZRAKLAR 4",
         "price": 30000,
@@ -661,7 +672,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 44,
+        "id": 45,
         "category": "Bijuteriya",
         "name": "ZRAKLAR 5",
         "price": 30000,
@@ -673,7 +684,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 45,
+        "id": 46,
         "category": "Bijuteriya",
         "name": "ZRAKLAR 6",
         "price": 25000,
@@ -685,7 +696,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 46,
+        "id": 47,
         "category": "Bijuteriya",
         "name": "ZRAKLAR 7",
         "price": 25000,
@@ -707,7 +718,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 47,
+        "id": 48,
         "category": "Ich kiyim",
         "name": "Tursik 1",
         "price": 15000,
@@ -732,7 +743,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 48,
+        "id": 49,
         "category": "Ich kiyim",
         "name": "Tursik 2",
         "price": 15000,
@@ -757,7 +768,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 49,
+        "id": 50,
         "category": "Ich kiyim",
         "name": "Tursik 3",
         "price": 15000,
@@ -797,7 +808,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 50,
+        "id": 51,
         "category": "Ko'ylaklar",
         "name": "Hudiy va yubka",
         "price": 199000,
@@ -822,7 +833,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 51,
+        "id": 52,
         "category": "Ko'ylaklar",
         "name": "Keng ko'ylak",
         "price": 99000,
@@ -843,7 +854,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 52,
+        "id": 53,
         "category": "Ko'ylaklar",
         "name": "Qishki ko'ylak",
         "price": 100000,
@@ -858,7 +869,32 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 53,
+        "id": 54,
+        "category": "Ko'ylaklar",
+        "name": "Velikan vishibkali ko'ylak",
+        "price": 135000,
+        "img": "tovarlar/Koylaklar/Velikan_vishibkali_koylak_135000.jpg",
+        "image": "tovarlar/Koylaklar/Velikan_vishibkali_koylak_135000.jpg",
+        "description": "Velikan ko'ylak \n\nMaterial: kashmir.\nYumshoq, issiq, qulay — kuz va qish uchun juda mos.\n\nTo'liq bo'y, oldi tugmali, uzun yengli — har kuni ham, mehmonchilikka ham bemalol kiyishingiz mumkin.",
+        "sizes": [
+            "54-60"
+        ],
+        "images": [
+            "tovarlar/Koylaklar/Velikan_vishibkali_koylak_135000.jpg"
+        ],
+        "variants": [
+            {
+                "color": "Yashil",
+                "image": "tovarlar/Koylaklar/Velikan_vishibkali_koylak_135000_Yashil.jpg"
+            },
+            {
+                "color": "Bej (Qaymoqrang)",
+                "image": "tovarlar/Koylaklar/Velikan_vishibkali_koylak_135000_Bej_Qaymoqrang.jpg"
+            }
+        ]
+    },
+    {
+        "id": 55,
         "category": "Parfyumeriya",
         "name": "3 in 1 PALETKA Bitta paletkada to liq makiyaj",
         "price": 40000,
@@ -870,7 +906,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 54,
+        "id": 56,
         "category": "Parfyumeriya",
         "name": "Amber s Secret",
         "price": 60000,
@@ -899,7 +935,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 55,
+        "id": 57,
         "category": "Parfyumeriya",
         "name": "Dear Body",
         "price": 75000,
@@ -940,7 +976,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 56,
+        "id": 58,
         "category": "Parfyumeriya",
         "name": "Dezdarant",
         "price": 30000,
@@ -955,7 +991,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 57,
+        "id": 59,
         "category": "Parfyumeriya",
         "name": "Feramon atir 10ml",
         "price": 19000,
@@ -970,7 +1006,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 58,
+        "id": 60,
         "category": "Parfyumeriya",
         "name": "Feramonli atir",
         "price": 50000,
@@ -985,7 +1021,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 59,
+        "id": 61,
         "category": "Parfyumeriya",
         "name": "GABRINI Brow Fixing Gel Soap Effect",
         "price": 15000,
@@ -997,7 +1033,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 60,
+        "id": 62,
         "category": "Parfyumeriya",
         "name": "Guruch nabor",
         "price": 30000,
@@ -1012,7 +1048,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 61,
+        "id": 63,
         "category": "Parfyumeriya",
         "name": "Huram gilinasi",
         "price": 30000,
@@ -1024,7 +1060,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 62,
+        "id": 64,
         "category": "Parfyumeriya",
         "name": "Kapsula 1 kok 60 dona",
         "price": 30000,
@@ -1036,7 +1072,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 63,
+        "id": 65,
         "category": "Parfyumeriya",
         "name": "Kapsula 2 - pushti 60 dona",
         "price": 30000,
@@ -1048,7 +1084,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 64,
+        "id": 66,
         "category": "Parfyumeriya",
         "name": "Kitobli ten - rtancha",
         "price": 40000,
@@ -1060,7 +1096,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 65,
+        "id": 67,
         "category": "Parfyumeriya",
         "name": "Kitobli tenlar",
         "price": 35000,
@@ -1073,7 +1109,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 66,
+        "id": 68,
         "category": "Parfyumeriya",
         "name": "Lamsa lasion",
         "price": 30000,
@@ -1088,7 +1124,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 67,
+        "id": 69,
         "category": "Parfyumeriya",
         "name": "M Tanalka",
         "price": 20000,
@@ -1100,7 +1136,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 68,
+        "id": 70,
         "category": "Parfyumeriya",
         "name": "Makyaj sprey 2",
         "price": 60000,
@@ -1115,7 +1151,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 69,
+        "id": 71,
         "category": "Parfyumeriya",
         "name": "Makyaj sprey",
         "price": 60000,
@@ -1130,7 +1166,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 70,
+        "id": 72,
         "category": "Parfyumeriya",
         "name": "Niqob",
         "price": 50000,
@@ -1145,7 +1181,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 71,
+        "id": 73,
         "category": "Parfyumeriya",
         "name": "Peeling geli 1",
         "price": 32000,
@@ -1160,7 +1196,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 72,
+        "id": 74,
         "category": "Parfyumeriya",
         "name": "Peeling geli 2",
         "price": 32000,
@@ -1175,7 +1211,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 73,
+        "id": 75,
         "category": "Parfyumeriya",
         "name": "Peeling geli 3",
         "price": 32000,
@@ -1190,7 +1226,55 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 74,
+        "id": 76,
+        "category": "Parfyumeriya",
+        "name": "Pink gel dushi",
+        "price": 35000,
+        "img": "tovarlar/Parfyumeriya/Pink_gel_dushi_35000.jpg",
+        "image": "tovarlar/Parfyumeriya/Pink_gel_dushi_35000.jpg",
+        "description": "Gel-dush shimmer — Pink Passion\nYumshoq ko'pikli, terini quritmaydi. Yuvilgandan keyin terida yengil yaltiroq va mayin hid qoladi.",
+        "images": [
+            "tovarlar/Parfyumeriya/Pink_gel_dushi_35000.jpg"
+        ]
+    },
+    {
+        "id": 77,
+        "category": "Parfyumeriya",
+        "name": "Pink skrab",
+        "price": 35000,
+        "img": "tovarlar/Parfyumeriya/Pink_skrab_35000.jpg",
+        "image": "tovarlar/Parfyumeriya/Pink_skrab_35000.jpg",
+        "description": "Skrab-shimmer — Pink Passion\nTeri yuzasini muloyim tozalaydi, silliq qiladi. Dushdan keyin teri yumshoq, tekis va yaltiroq ko'rinadi.",
+        "images": [
+            "tovarlar/Parfyumeriya/Pink_skrab_35000.jpg"
+        ]
+    },
+    {
+        "id": 78,
+        "category": "Parfyumeriya",
+        "name": "Pink smuzi krem",
+        "price": 35000,
+        "img": "tovarlar/Parfyumeriya/Pink_smuzi_krem_35000.jpg",
+        "image": "tovarlar/Parfyumeriya/Pink_smuzi_krem_35000.jpg",
+        "description": "Smuzi-krem / Losyon — Pink Passion\nQuyulgan krem tekstura. Terini namlaydi, yumshatadi. Kundalik parvarish uchun — qo'l, yelka, oyoqqa mos.",
+        "images": [
+            "tovarlar/Parfyumeriya/Pink_smuzi_krem_35000.jpg"
+        ]
+    },
+    {
+        "id": 79,
+        "category": "Parfyumeriya",
+        "name": "Pink sprey shimmer",
+        "price": 35000,
+        "img": "tovarlar/Parfyumeriya/Pink_sprey_shimmer_35000.jpg",
+        "image": "tovarlar/Parfyumeriya/Pink_sprey_shimmer_35000.jpg",
+        "description": "Sprey-shimmer — Pink Passion\nTana uchun yengil sprey. Tez singadi, yopishmaydi. Teri va kiyimda yengil yaltiroq + mayin hid qoldiradi.",
+        "images": [
+            "tovarlar/Parfyumeriya/Pink_sprey_shimmer_35000.jpg"
+        ]
+    },
+    {
+        "id": 80,
         "category": "Parfyumeriya",
         "name": "Qosh teni",
         "price": 15000,
@@ -1212,7 +1296,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 75,
+        "id": 81,
         "category": "Parfyumeriya",
         "name": "Qosh va koz geli",
         "price": 20000,
@@ -1224,7 +1308,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 76,
+        "id": 82,
         "category": "Parfyumeriya",
         "name": "SPF - 50",
         "price": 50000,
@@ -1236,7 +1320,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 77,
+        "id": 83,
         "category": "Parfyumeriya",
         "name": "Tush 1 - Bejviy rangli",
         "price": 15000,
@@ -1248,7 +1332,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 78,
+        "id": 84,
         "category": "Parfyumeriya",
         "name": "Tush 2 - Sky - Pushti",
         "price": 15000,
@@ -1260,7 +1344,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 79,
+        "id": 85,
         "category": "Parfyumeriya",
         "name": "Tush 3 - kulrang",
         "price": 20000,
@@ -1272,7 +1356,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 80,
+        "id": 86,
         "category": "Parfyumeriya",
         "name": "Tush 4 - Tilarang",
         "price": 20000,
@@ -1284,7 +1368,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 81,
+        "id": 87,
         "category": "Parfyumeriya",
         "name": "Yara feramonli atir",
         "price": 50000,
@@ -1309,7 +1393,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 82,
+        "id": 88,
         "category": "Parfyumeriya",
         "name": "YUM YUM OLIVE DORRIS",
         "price": 100000,
@@ -1325,7 +1409,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 83,
+        "id": 89,
         "category": "Parfyumeriya",
         "name": "ZARA BLOOM ORCHID",
         "price": 100000,
@@ -1340,7 +1424,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 84,
+        "id": 90,
         "category": "Pastel",
         "name": "Yostiq - Aloe Vera Yashil",
         "price": 160000,
@@ -1352,7 +1436,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 85,
+        "id": 91,
         "category": "Pastel",
         "name": "Yostiq - Deep Sleep Kok",
         "price": 140000,
@@ -1364,7 +1448,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 86,
+        "id": 92,
         "category": "Pastel",
         "name": "Yostiq - Fashion Pillow Tovus patli",
         "price": 140000,
@@ -1376,7 +1460,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 87,
+        "id": 93,
         "category": "Penuar",
         "name": "Body 1",
         "price": 50000,
@@ -1391,7 +1475,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 88,
+        "id": 94,
         "category": "Penuar",
         "name": "Body 2",
         "price": 50000,
@@ -1406,7 +1490,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 89,
+        "id": 95,
         "category": "Penuar",
         "name": "Body 3",
         "price": 50000,
@@ -1422,7 +1506,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 90,
+        "id": 96,
         "category": "Penuar",
         "name": "Body 4",
         "price": 50000,
@@ -1437,7 +1521,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 91,
+        "id": 97,
         "category": "Penuar",
         "name": "Penuar 1",
         "price": 80000,
@@ -1453,7 +1537,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 92,
+        "id": 98,
         "category": "Penuar",
         "name": "Penuar 2",
         "price": 80000,
@@ -1469,7 +1553,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 93,
+        "id": 99,
         "category": "Penuar",
         "name": "Penuar 3",
         "price": 80000,
@@ -1484,7 +1568,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 94,
+        "id": 100,
         "category": "Penuar",
         "name": "Penuar 4",
         "price": 60000,
@@ -1509,7 +1593,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 95,
+        "id": 101,
         "category": "Penuar",
         "name": "Penuar 5",
         "price": 60000,
@@ -1533,7 +1617,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 96,
+        "id": 102,
         "category": "Penuar",
         "name": "Penuar 6 - oldi zanjirli",
         "price": 60000,
@@ -1554,7 +1638,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 97,
+        "id": 103,
         "category": "Penuar",
         "name": "Penuar 7 - mayda gulli",
         "price": 80000,
@@ -1576,7 +1660,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 98,
+        "id": 104,
         "category": "Penuar",
         "name": "Penuar 8 - orqasi zanjirli",
         "price": 99000,
@@ -1588,7 +1672,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 99,
+        "id": 105,
         "category": "Penuar",
         "name": "Penuar 9",
         "price": 60000,
@@ -1609,7 +1693,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 100,
+        "id": 106,
         "category": "Pijamalar",
         "name": "Love 3tali pijama",
         "price": 99000,
@@ -1624,7 +1708,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 101,
+        "id": 107,
         "category": "Pijamalar",
         "name": "Momiq bantili",
         "price": 99000,
@@ -1661,7 +1745,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 102,
+        "id": 108,
         "category": "Pijamalar",
         "name": "Momiq pijama 1",
         "price": 99000,
@@ -1676,7 +1760,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 103,
+        "id": 109,
         "category": "Pijamalar",
         "name": "Pijama 1 - 3 tali",
         "price": 99000,
@@ -1705,7 +1789,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 104,
+        "id": 110,
         "category": "Pijamalar",
         "name": "Pijama 3 - Balshimerka",
         "price": 120000,
@@ -1734,7 +1818,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 105,
+        "id": 111,
         "category": "Pijamalar",
         "name": "Pijama yengi uzun 1",
         "price": 99000,
@@ -1749,7 +1833,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 106,
+        "id": 112,
         "category": "Pijamalar",
         "name": "Velvet pijama Premium Collection",
         "price": 99000,
@@ -1778,7 +1862,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 107,
+        "id": 113,
         "category": "Pijamalar",
         "name": "Yengi kalta pijama 2",
         "price": 99000,
@@ -1803,7 +1887,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 108,
+        "id": 114,
         "category": "Pijamalar",
         "name": "Yengi kalta pijama",
         "price": 60000,
@@ -1832,7 +1916,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 109,
+        "id": 115,
         "category": "Pijamalar",
         "name": "Yengi uzun pijama 2",
         "price": 99000,
@@ -1847,7 +1931,7 @@ const PRODUCTS_DATA = [
         ]
     },
     {
-        "id": 110,
+        "id": 116,
         "category": "Pijamalar",
         "name": "Yengi uzun pijama",
         "price": 99000,
