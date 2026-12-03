@@ -67,32 +67,84 @@
         wishlist = new Set();
     }
 
-    const productViews = {};
+    let productViews = {};
+    let sharedQuizResults = [];
+    function mergeSharedQuizResults(results) {
+        const bestByMode = new Map();
+        [...sharedQuizResults, ...results].forEach(item => {
+            if (!item || item.id === undefined || item.id === null) return;
+            const key = `${item.id}:${item.mode || item.total || 0}`;
+            const current = bestByMode.get(key);
+            const percentage = Number(item.percentage)
+                || (Number(item.total) ? Math.round(Number(item.score || 0) / Number(item.total) * 100) : 0);
+            const currentPercentage = current
+                ? (Number(current.percentage)
+                    || (Number(current.total) ? Math.round(Number(current.score || 0) / Number(current.total) * 100) : 0))
+                : -1;
+            if (!current || percentage >= currentPercentage) bestByMode.set(key, item);
+        });
+        sharedQuizResults = [...bestByMode.values()];
+    }
 
-    // Fetch live views from stats.json / /api/track (100% unified with stats.json, ignoring local storage old numbers)
-    Promise.race([
-        fetch('/api/track').then(res => res.json()),
-        fetch('stats.json').then(res => res.json())
-    ])
+    try {
+        const savedViews = JSON.parse(localStorage.getItem("qodirovs-product-views") || "{}");
+        if (savedViews && typeof savedViews === "object" && !Array.isArray(savedViews)) {
+            productViews = savedViews;
+        }
+    } catch (error) {
+        console.warn("Mahsulot ko'rishlarining lokal nusxasi o'qilmadi.", error);
+    }
+
+    fetch('/api/track')
+        .then(response => {
+            if (!response.ok) throw new Error(`Statistika API ${response.status} qaytardi.`);
+            return response.json();
+        })
         .then(data => {
             const views = data && data.stats ? data.stats.views : (data && data.views ? data.views : null);
             if (views && typeof views === 'object') {
-                Object.keys(views).forEach(k => {
-                    productViews[k] = views[k];
+                Object.keys(views).forEach(id => {
+                    productViews[id] = Math.max(Number(productViews[id]) || 0, Number(views[id]) || 0);
                 });
+                localStorage.setItem("qodirovs-product-views", JSON.stringify(productViews));
                 renderProducts();
             }
+            if (data && Array.isArray(data.quiz)) {
+                mergeSharedQuizResults(data.quiz);
+            }
         })
-        .catch(() => {});
+        .catch(error => console.error("Umumiy mahsulot statistikasi yuklanmadi.", error));
+
+    function sendStatsEvent(eventData) {
+        fetch('/api/track', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(eventData),
+            keepalive: true
+        })
+            .then(response => {
+                if (!response.ok) throw new Error(`Statistika API ${response.status} qaytardi.`);
+                return response.json();
+            })
+            .then(data => {
+                if (data && Array.isArray(data.quiz)) {
+                    mergeSharedQuizResults(data.quiz);
+                }
+            })
+            .catch(error => console.error("Statistika umumiy manbaga yuborilmadi.", error));
+    }
 
 
     function getProductViews(productId) {
         const idStr = String(productId);
-        if (productViews[idStr] === undefined || productViews[idStr] < 0) {
+        const count = Number(productViews[idStr]);
+        if (!Number.isFinite(count) || count < 0) {
             productViews[idStr] = 0;
             localStorage.setItem("qodirovs-product-views", JSON.stringify(productViews));
+        } else {
+            productViews[idStr] = count;
         }
-        return Number(productViews[idStr]) || 0;
+        return productViews[idStr];
     }
 
 
@@ -102,6 +154,12 @@
         getProductViews(idStr);
         productViews[idStr] += 1;
         localStorage.setItem("qodirovs-product-views", JSON.stringify(productViews));
+        const product = products.find(item => String(item.id) === idStr);
+        sendStatsEvent({
+            type: 'view',
+            id: productId,
+            product_title: product ? product.name : ''
+        });
     }
 
     const formatPrice = amount => `${Number(amount || 0).toLocaleString("uz-UZ")} so'm`;
@@ -504,17 +562,6 @@
         const product = products.find(item => Number(item.id) === Number(productId));
         if (!product) return;
         incrementProductViews(product.id);
-        try {
-            fetch('/api/track', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    type: 'view',
-                    id: product.id,
-                    product_title: product.name
-                })
-            }).catch(() => {});
-        } catch (e) {}
         const quickViewViews = document.getElementById("quick-view-views");
         if (quickViewViews) quickViewViews.textContent = `👁 ${getProductViews(product.id)}`;
         quickViewProductId = product.id;
@@ -843,7 +890,7 @@
         }
     });
 
-    function getTopReytingList() {
+    function getLocalTopReytingList() {
         try {
             const list = JSON.parse(localStorage.getItem("qodirovs_quiz_leaderboard") || "[]");
             return Array.isArray(list) ? list : [];
@@ -852,9 +899,24 @@
         }
     }
 
+    function getTopReytingList() {
+        const bestByPlayer = new Map();
+        [...sharedQuizResults, ...getLocalTopReytingList()].forEach(item => {
+            if (!item || item.id === undefined || item.id === null) return;
+            const playerId = String(item.id);
+            const current = bestByPlayer.get(playerId);
+            if (!current || Number(item.score || 0) > Number(current.score || 0)
+                || (Number(item.score || 0) === Number(current.score || 0)
+                    && Number(item.percentage || 0) > Number(current.percentage || 0))) {
+                bestByPlayer.set(playerId, item);
+            }
+        });
+        return [...bestByPlayer.values()];
+    }
+
     function saveQuizResultToLeaderboard(name, score, total) {
         const percentage = Math.round((score / total) * 100);
-        const list = getTopReytingList();
+        const list = getLocalTopReytingList();
         const existingIndex = list.findIndex(item => item.id === quizPlayerId);
         const entry = {
             id: quizPlayerId,
@@ -1052,20 +1114,19 @@
     function renderQuizResult(finalScore, totalCount) {
         const playerName = localStorage.getItem("qodirovs_quiz_name") || "Mehmon";
         saveQuizResultToLeaderboard(playerName, finalScore, totalCount);
-        try {
-            fetch('/api/track', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    type: 'quiz',
-                    name: playerName,
-                    id: quizPlayerId,
-                    score: finalScore,
-                    total: totalCount,
-                    mode: totalCount
-                })
-            }).catch(() => {});
-        } catch (e) {}
+        sendStatsEvent({
+            type: 'quiz',
+            name: playerName,
+            id: quizPlayerId,
+            score: finalScore,
+            total: totalCount,
+            mode: totalCount
+        });
+        const allQuestions = loadQuizQuestions();
+        const usedQuestionIds = getUsedQuizIds(allQuestions.length);
+        if (allQuestions.length && usedQuestionIds.size >= allQuestions.length) {
+            localStorage.removeItem("qodirovs_used_quiz_ids");
+        }
         const rank = getPlayerRank(finalScore, totalCount);
         const percentage = Math.round((finalScore / totalCount) * 100);
 
@@ -1118,19 +1179,48 @@
         document.getElementById("close-quiz-result-btn").addEventListener("click", closeQuizModal);
     }
 
-    
-    
+    function getUsedQuizIds(questionCount) {
+        let storedIds = [];
+        try {
+            storedIds = JSON.parse(localStorage.getItem("qodirovs_used_quiz_ids") || "[]");
+        } catch (error) {
+            console.warn("Viktorina savollari tarixi o'qilmadi; tarix yangidan boshlanadi.", error);
+        }
+        if (!Array.isArray(storedIds)) return new Set();
+        return new Set(storedIds
+            .map(String)
+            .filter(id => /^\d+$/.test(id) && Number(id) < questionCount));
+    }
+
+    function shuffleQuizQuestions(entries) {
+        const shuffled = [...entries];
+        for (let index = shuffled.length - 1; index > 0; index -= 1) {
+            const swapIndex = Math.floor(Math.random() * (index + 1));
+            [shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[index]];
+        }
+        return shuffled;
+    }
 
     function startQuizGame(totalCount) {
         const allQuestions = loadQuizQuestions();
-        let filteredQuestions = allQuestions;
-        if (quizCategory !== "aralash") {
-            filteredQuestions = allQuestions.filter(q => q.category === quizCategory);
+        let usedQuestionIds = getUsedQuizIds(allQuestions.length);
+        if (allQuestions.length && usedQuestionIds.size >= allQuestions.length) {
+            localStorage.removeItem("qodirovs_used_quiz_ids");
+            usedQuestionIds = new Set();
         }
-        if (!filteredQuestions.length) {
-            filteredQuestions = allQuestions;
-        }
-        const questions = [...filteredQuestions].sort(() => Math.random() - 0.5).slice(0, totalCount);
+
+        const availableQuestions = allQuestions
+            .map((question, index) => ({ question, index }))
+            .filter(entry => !usedQuestionIds.has(String(entry.index)));
+        const preferredQuestions = quizCategory === "aralash"
+            ? availableQuestions
+            : availableQuestions.filter(entry => entry.question.category === quizCategory);
+        const preferredIndexes = new Set(preferredQuestions.map(entry => entry.index));
+        const otherQuestions = availableQuestions.filter(entry => !preferredIndexes.has(entry.index));
+        const questions = [
+            ...shuffleQuizQuestions(preferredQuestions),
+            ...shuffleQuizQuestions(otherQuestions)
+        ].slice(0, totalCount);
         if (!questions.length) {
             quizContent.innerHTML = `<div style="text-align: center; padding: 20px;"><p>Savollar topilmadi.</p><button id="restart-quiz-btn" style="margin-top: 10px; padding: 8px 16px; background: var(--brand-rose); color: #fff; border: 0; border-radius: 8px; cursor: pointer;">Qaytadan</button></div>`;
             document.getElementById("restart-quiz-btn").addEventListener("click", renderQuizModes);
@@ -1147,7 +1237,8 @@
                 return;
             }
             answered = false;
-            const qObj = questions[currentIndex];
+            const questionEntry = questions[currentIndex];
+            const qObj = questionEntry.question;
             const optionsHtml = qObj.options.map((opt, idx) => `
                 <button class="quiz-option-btn" data-opt-index="${idx}" style="display: block; width: 100%; text-align: left; padding: 12px 14px; margin-bottom: 8px; background: var(--brand-light); color: var(--brand-dark); border: 1px solid var(--brand-rose); border-radius: 10px; font-size: 14px; font-weight: 500; cursor: pointer; transition: all 0.2s;">
                     ${escapeHTML(opt)}
@@ -1173,6 +1264,8 @@
                 btn.addEventListener("click", (e) => {
                     if (answered) return;
                     answered = true;
+                    usedQuestionIds.add(String(questionEntry.index));
+                    localStorage.setItem("qodirovs_used_quiz_ids", JSON.stringify([...usedQuestionIds]));
                     const selectedOpt = parseInt(e.currentTarget.getAttribute("data-opt-index"), 10);
                     const correctOpt = qObj.ans;
 
