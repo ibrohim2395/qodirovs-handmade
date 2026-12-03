@@ -1345,9 +1345,18 @@
     "category": "Pastel",
     "description": "2 tal yostiq navichka va Pastel\n\nO'zingizga ham, sovg'aga ham olsangiz bo'ladi — ochib ko'rsangiz uyat bo'lmaydi!"
   },
-  "tovarlar/To_plam/123123_12321.jpg": {
+  "tovarlar/Pastel/Pastel_7___Bambuk_69000.jpg": {
+    "images": [
+      "tovarlar/Pastel/Pastel_7___Bambuk_69000_2.jpg",
+      "tovarlar/Pastel/Pastel_7___Bambuk_69000_3.jpg",
+      "tovarlar/Pastel/Pastel_7___Bambuk_69000_4.jpg"
+    ],
+    "description": "2 tal yostiq navichka va Pastel\n\nO'zingizga ham, sovg'aga ham olsangiz bo'ladi — ochib ko'rsangiz uyat bo'lmaydi!",
+    "sizes": [
+      "2-kishilik (200x220)"
+    ],
     "qoldiq": 1,
-    "name": "123123",
-    "price": 12321
+    "name": "Pastel 7 - Bambuk",
+    "price": 69000
   }
 }
