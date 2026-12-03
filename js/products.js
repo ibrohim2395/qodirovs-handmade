@@ -2017,22 +2017,6 @@ const PRODUCTS_DATA = [
     {
         "id": 113,
         "category": "To'plamlar",
-        "name": "Nabor 1",
-        "price": 99000,
-        "img": "tovarlar/To_plam/Nabor_1_99000_1795969502273431800.jpg",
-        "image": "tovarlar/To_plam/Nabor_1_99000_1795969502273431800.jpg",
-        "description": "2 kishilik pastel to'plam. Material — Xitoy palant, yumshoq va silliq.\n\nTo'plamda: penuvar + mers tursik.\n\nSovg'a sifatida feromon atir qo'shib beriladi.",
-        "sizes": [
-            "Standart 44-52"
-        ],
-        "images": [
-            "tovarlar/To_plam/Nabor_1_99000_1795969502273431800.jpg"
-        ],
-        "qoldiq": 1
-    },
-    {
-        "id": 114,
-        "category": "To'plamlar",
         "name": "Nabor 2",
         "price": 99000,
         "img": "tovarlar/To_plam/Nabor_2_99000.jpg",
@@ -2047,7 +2031,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 115,
+        "id": 114,
         "category": "To'plamlar",
         "name": "Nabor 3",
         "price": 99000,
@@ -2063,7 +2047,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 116,
+        "id": 115,
         "category": "To'plamlar",
         "name": "Nabor 4",
         "price": 99000,
@@ -2079,7 +2063,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 117,
+        "id": 116,
         "category": "To'plamlar",
         "name": "Nabor 5",
         "price": 99000,
@@ -2095,7 +2079,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 118,
+        "id": 117,
         "category": "To'plamlar",
         "name": "Nabor 6",
         "price": 99000,
@@ -2111,7 +2095,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 119,
+        "id": 118,
         "category": "To'plamlar",
         "name": "Nabor 7",
         "price": 99000,
@@ -2127,7 +2111,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 120,
+        "id": 119,
         "category": "To'plamlar",
         "name": "Nabor 8",
         "price": 99000,
@@ -2143,7 +2127,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 121,
+        "id": 120,
         "category": "To'plamlar",
         "name": "Nabor 9",
         "price": 99000,
