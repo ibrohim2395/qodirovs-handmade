@@ -917,66 +917,6 @@
       }
     ]
   },
-  "tovarlar/Koylaklar/Nmcha_qishkiy_80000.jpg": {
-    "description": "STEJGKA JILET — 2 ta rangda! ✨\n\nKuz-qish uchun eng qulay, eng zamonaviy tanlov 😍\n\nRanglari:\n🤎 Zaytun — bej bilan judayam chiroyli turadi\n🖤 Qora — hamma narsaga mos keladi\n\nAfzalliklari:\n✔️ Qalin, issiq, lekin og'ir emas\n✔️ V-yoqa — bo'yni uzun ko'rsatadi\n✔️ Pinobkali — yechib-kiyish oson\n✔️ 2 ta katta cho'ntak — telefon ham sig'adi\n✔️ Ichiga vodolazka, ko'ylak, xudi — hammasiga yarashadi\n\nUyda ham, ko'chada ham, ishga ham — har kuni kiyishga zo'r!\nRasmda qanday ko'rinsa, jonli ham shunaqa chiroyli 💯",
-    "sizes": [
-      "4XL (54)"
-    ],
-    "variants": [
-      {
-        "color": "Qora",
-        "image": "tovarlar/Koylaklar/Nmcha_qishkiy_80000_Qora.jpg"
-      },
-      {
-        "color": "Zaytun rang",
-        "image": "tovarlar/Koylaklar/Nmcha_qishkiy_80000_Zaytun_rang.jpg"
-      }
-    ]
-  },
-  "tovarlar/Pastel/Pastel_1___Bambuk_60000.jpg": {
-    "images": [
-      "tovarlar/Pastel/Pastel_1___Bambuk_60000_2.jpg",
-      "tovarlar/Pastel/Pastel_1___Bambuk_60000_3.jpg",
-      "tovarlar/Pastel/Pastel_1___Bambuk_60000_4.jpg"
-    ],
-    "description": "2 tal yostiq navichka va Pastel\n\nO'zingizga ham, sovg'aga ham olsangiz bo'ladi — ochib ko'rsangiz uyat bo'lmaydi!",
-    "sizes": [
-      "2-kishilik (200x220)"
-    ]
-  },
-  "tovarlar/Pastel/Pastel_2___Bambuk_60000.jpg": {
-    "images": [
-      "tovarlar/Pastel/Pastel_2___Bambuk_60000_2.jpg",
-      "tovarlar/Pastel/Pastel_2___Bambuk_60000_3.jpg",
-      "tovarlar/Pastel/Pastel_2___Bambuk_60000_4.jpg"
-    ],
-    "description": "2 tal yostiq navichka va Pastel\n\nO'zingizga ham, sovg'aga ham olsangiz bo'ladi — ochib ko'rsangiz uyat bo'lmaydi!",
-    "sizes": [
-      "2-kishilik (200x220)"
-    ]
-  },
-  "tovarlar/Pastel/Pastel_3___Bambuk_60000.jpg": {
-    "images": [
-      "tovarlar/Pastel/Pastel_3___Bambuk_60000_2.jpg",
-      "tovarlar/Pastel/Pastel_3___Bambuk_60000_3.jpg",
-      "tovarlar/Pastel/Pastel_3___Bambuk_60000_4.jpg"
-    ],
-    "description": "2 tal yostiq navichka va Pastel\n\nO'zingizga ham, sovg'aga ham olsangiz bo'ladi — ochib ko'rsangiz uyat bo'lmaydi!",
-    "sizes": [
-      "2-kishilik (200x220)"
-    ]
-  },
-  "tovarlar/Pastel/Pastel_4___Bambuk_60000.jpg": {
-    "images": [
-      "tovarlar/Pastel/Pastel_4___Bambuk_60000_2.jpg",
-      "tovarlar/Pastel/Pastel_4___Bambuk_60000_3.jpg",
-      "tovarlar/Pastel/Pastel_4___Bambuk_60000_4.jpg"
-    ],
-    "description": "2 tal yostiq navichka va Pastel\n\nO'zingizga ham, sovg'aga ham olsangiz bo'ladi — ochib ko'rsangiz uyat bo'lmaydi!",
-    "sizes": [
-      "2-kishilik (200x220)"
-    ]
-  },
   "tovarlar/Pastel/Pastel_4___Bambuk_60000_5.jpg": {
     "images": [
       "tovarlar/Pastel/Pastel_4___Bambuk_60000_5_2.jpg",
@@ -988,11 +928,71 @@
       "2-kishilik (200x220)"
     ]
   },
-  "tovarlar/Pastel/Pastel_5___Bambuk_60000.jpg": {
+  "tovarlar/Koylaklar/Nmcha_qishkiy_100000.jpg": {
+    "description": "STEJGKA JILET — 2 ta rangda! ✨\n\nKuz-qish uchun eng qulay, eng zamonaviy tanlov 😍\n\nRanglari:\n🤎 Zaytun — bej bilan judayam chiroyli turadi\n🖤 Qora — hamma narsaga mos keladi\n\nAfzalliklari:\n✔️ Qalin, issiq, lekin og'ir emas\n✔️ V-yoqa — bo'yni uzun ko'rsatadi\n✔️ Pinobkali — yechib-kiyish oson\n✔️ 2 ta katta cho'ntak — telefon ham sig'adi\n✔️ Ichiga vodolazka, ko'ylak, xudi — hammasiga yarashadi\n\nUyda ham, ko'chada ham, ishga ham — har kuni kiyishga zo'r!\nRasmda qanday ko'rinsa, jonli ham shunaqa chiroyli 💯",
+    "sizes": [
+      "4XL (54)"
+    ],
+    "variants": [
+      {
+        "color": "Qora",
+        "image": "tovarlar/Koylaklar/Nmcha_qishkiy_100000_Qora.jpg"
+      },
+      {
+        "color": "Zaytun rang",
+        "image": "tovarlar/Koylaklar/Nmcha_qishkiy_100000_Zaytun_rang.jpg"
+      }
+    ]
+  },
+  "tovarlar/Pastel/Pastel_5_Bambuk_69000.jpg": {
     "images": [
-      "tovarlar/Pastel/Pastel_5___Bambuk_60000_2.jpg",
-      "tovarlar/Pastel/Pastel_5___Bambuk_60000_3.jpg",
-      "tovarlar/Pastel/Pastel_5___Bambuk_60000_4.jpg"
+      "tovarlar/Pastel/Pastel_5_Bambuk_69000_2.jpg",
+      "tovarlar/Pastel/Pastel_5_Bambuk_69000_3.jpg",
+      "tovarlar/Pastel/Pastel_5_Bambuk_69000_4.jpg"
+    ],
+    "description": "2 tal yostiq navichka va Pastel\n\nO'zingizga ham, sovg'aga ham olsangiz bo'ladi — ochib ko'rsangiz uyat bo'lmaydi!",
+    "sizes": [
+      "2-kishilik (200x220)"
+    ]
+  },
+  "tovarlar/Pastel/Pastel_4_Bambuk_69000.jpg": {
+    "images": [
+      "tovarlar/Pastel/Pastel_4_Bambuk_69000_2.jpg",
+      "tovarlar/Pastel/Pastel_4_Bambuk_69000_3.jpg",
+      "tovarlar/Pastel/Pastel_4_Bambuk_69000_4.jpg"
+    ],
+    "description": "2 tal yostiq navichka va Pastel\n\nO'zingizga ham, sovg'aga ham olsangiz bo'ladi — ochib ko'rsangiz uyat bo'lmaydi!",
+    "sizes": [
+      "2-kishilik (200x220)"
+    ]
+  },
+  "tovarlar/Pastel/Pastel_3_Bambuk_69000.jpg": {
+    "images": [
+      "tovarlar/Pastel/Pastel_3_Bambuk_69000_2.jpg",
+      "tovarlar/Pastel/Pastel_3_Bambuk_69000_3.jpg",
+      "tovarlar/Pastel/Pastel_3_Bambuk_69000_4.jpg"
+    ],
+    "description": "2 tal yostiq navichka va Pastel\n\nO'zingizga ham, sovg'aga ham olsangiz bo'ladi — ochib ko'rsangiz uyat bo'lmaydi!",
+    "sizes": [
+      "2-kishilik (200x220)"
+    ]
+  },
+  "tovarlar/Pastel/Pastel_2_Bambuk_69000.jpg": {
+    "images": [
+      "tovarlar/Pastel/Pastel_2_Bambuk_69000_2.jpg",
+      "tovarlar/Pastel/Pastel_2_Bambuk_69000_3.jpg",
+      "tovarlar/Pastel/Pastel_2_Bambuk_69000_4.jpg"
+    ],
+    "description": "2 tal yostiq navichka va Pastel\n\nO'zingizga ham, sovg'aga ham olsangiz bo'ladi — ochib ko'rsangiz uyat bo'lmaydi!",
+    "sizes": [
+      "2-kishilik (200x220)"
+    ]
+  },
+  "tovarlar/Pastel/Pastel_1_Bambuk_69000.jpg": {
+    "images": [
+      "tovarlar/Pastel/Pastel_1_Bambuk_69000_2.jpg",
+      "tovarlar/Pastel/Pastel_1_Bambuk_69000_3.jpg",
+      "tovarlar/Pastel/Pastel_1_Bambuk_69000_4.jpg"
     ],
     "description": "2 tal yostiq navichka va Pastel\n\nO'zingizga ham, sovg'aga ham olsangiz bo'ladi — ochib ko'rsangiz uyat bo'lmaydi!",
     "sizes": [
