@@ -2,6 +2,167 @@
 const PRODUCTS_DATA = [
     {
         "id": 1,
+        "category": "To'plamlar",
+        "name": "Nabor 1",
+        "price": 99000,
+        "img": "tovarlar/To_plam/Nabor_1_99000_1795969502273431800.jpg",
+        "image": "tovarlar/To_plam/Nabor_1_99000_1795969502273431800.jpg",
+        "description": "2 kishilik pastel to'plam. Material — Xitoy palant, yumshoq va silliq.\n\nTo'plamda: penuvar + mers tursik.\n\nSovg'a sifatida feromon atir qo'shib beriladi.",
+        "sizes": [
+            "Standart 44-52"
+        ],
+        "images": [
+            "tovarlar/To_plam/Nabor_1_99000_1795969502273431800.jpg"
+        ]
+    },
+    {
+        "id": 2,
+        "category": "To'plamlar",
+        "name": "Nabor 2",
+        "price": 99000,
+        "img": "tovarlar/To_plam/Nabor_2_99000.jpg",
+        "image": "tovarlar/To_plam/Nabor_2_99000.jpg",
+        "description": "2 kishilik pastel to'plam. Material — Xitoy palant, yumshoq va silliq.\n\nTo'plamda: penuvar + mers tursik.\n (Yoki bodiy )\nSovg'a sifatida feromon atir qo'shib beriladi.",
+        "sizes": [
+            "Standart 44-54"
+        ],
+        "images": [
+            "tovarlar/To_plam/Nabor_2_99000.jpg"
+        ]
+    },
+    {
+        "id": 3,
+        "category": "To'plamlar",
+        "name": "Nabor 3",
+        "price": 99000,
+        "img": "tovarlar/To_plam/Nabor_3_99000.jpg",
+        "image": "tovarlar/To_plam/Nabor_3_99000.jpg",
+        "description": "2 kishilik pastel to'plam. Material — Xitoy palant, yumshoq va silliq.\n\nTo'plamda: penuvar + mers tursik.\nYoki bodiy\n\nSovg'a sifatida feromon atir qo'shib beriladi.",
+        "sizes": [
+            "Standart 44-54"
+        ],
+        "images": [
+            "tovarlar/To_plam/Nabor_3_99000.jpg"
+        ]
+    },
+    {
+        "id": 4,
+        "category": "To'plamlar",
+        "name": "Nabor 4",
+        "price": 99000,
+        "img": "tovarlar/To_plam/Nabor_4_99000.jpg",
+        "image": "tovarlar/To_plam/Nabor_4_99000.jpg",
+        "description": "2 kishilik pastel to'plam. Material — Xitoy palant, yumshoq va silliq.\n\nTo'plamda:hb pijama yoki penuvar + mers tursik yoki bodiy\n\n\nSovg'a sifatida feromon atir 1ta qo'shib beriladi.",
+        "sizes": [
+            "Standart 44-54"
+        ],
+        "images": [
+            "tovarlar/To_plam/Nabor_4_99000.jpg"
+        ]
+    },
+    {
+        "id": 5,
+        "category": "To'plamlar",
+        "name": "Nabor 5",
+        "price": 99000,
+        "img": "tovarlar/To_plam/Nabor_5_99000.jpg",
+        "image": "tovarlar/To_plam/Nabor_5_99000.jpg",
+        "description": "2 kishilik pastel to'plam. Material — Xitoy palant, yumshoq va silliq.\n\nTo'plamda: penuvar + mers tursik.\nYoki bodiy \n\nSovg'a sifatida feromon atir qo'shib beriladi.",
+        "sizes": [
+            "Standart 44-54"
+        ],
+        "images": [
+            "tovarlar/To_plam/Nabor_5_99000.jpg"
+        ]
+    },
+    {
+        "id": 6,
+        "category": "To'plamlar",
+        "name": "Nabor 6",
+        "price": 99000,
+        "img": "tovarlar/To_plam/Nabor_6_99000.jpg",
+        "image": "tovarlar/To_plam/Nabor_6_99000.jpg",
+        "description": "2 kishilik pastel to'plam. Material — Xitoy palant, yumshoq va silliq.\n\nTo'plamda: penuvar + mers tursik.\nYoki bodiy \n\nSovg'a sifatida feromon atir 1ta qo'shib beriladi.",
+        "sizes": [
+            "Standart 44-54"
+        ],
+        "images": [
+            "tovarlar/To_plam/Nabor_6_99000.jpg"
+        ]
+    },
+    {
+        "id": 7,
+        "category": "To'plamlar",
+        "name": "Nabor 7",
+        "price": 99000,
+        "img": "tovarlar/To_plam/Nabor_7_99000.jpg",
+        "image": "tovarlar/To_plam/Nabor_7_99000.jpg",
+        "description": "2 kishilik pastel to'plam. Material — Xitoy palant, yumshoq va silliq.\n\nTo'plamda: hb pijama yoki penuvar + mers tursik yoki bodiy \n\nSovg'a sifatida feromon atir 1ta qo'shib beriladi.",
+        "sizes": [
+            "Standart 44-54"
+        ],
+        "images": [
+            "tovarlar/To_plam/Nabor_7_99000.jpg"
+        ]
+    },
+    {
+        "id": 8,
+        "category": "To'plamlar",
+        "name": "Nabor 8",
+        "price": 99000,
+        "img": "tovarlar/To_plam/Nabor_8_99000.jpg",
+        "image": "tovarlar/To_plam/Nabor_8_99000.jpg",
+        "description": "2 kishilik pastel to'plam. Material — Xitoy palant, yumshoq va silliq.\n\nTo'plamda:hb pijama yoki penuvar + mers tursik yoki bodiy\n\nSovg'a sifatida feromon atir 1ta qo'shib beriladi.",
+        "sizes": [
+            "Standart 44-54"
+        ],
+        "images": [
+            "tovarlar/To_plam/Nabor_8_99000.jpg"
+        ]
+    },
+    {
+        "id": 9,
+        "category": "To'plamlar",
+        "name": "Nabor 9",
+        "price": 99000,
+        "img": "tovarlar/To_plam/Nabor_9_99000.jpg",
+        "image": "tovarlar/To_plam/Nabor_9_99000.jpg",
+        "description": "2 kishilik pastel to'plam. Material — Xitoy palant, yumshoq va silliq.\n\nTo'plamda: mayka shortik yoki penuar + mers tursik yoki body \n\nSovg'a sifatida feromon atir 1ta qo'shib beriladi.",
+        "sizes": [
+            "Standart 42-54"
+        ],
+        "images": [
+            "tovarlar/To_plam/Nabor_9_99000.jpg"
+        ]
+    },
+    {
+        "id": 10,
+        "category": "Bijuteriya",
+        "name": "5 tali kamplekt qisqichlar 2",
+        "price": 30000,
+        "img": "tovarlar/Bijuteriya/5_tali_kamplekt_qisqichlar_2_30000.jpg",
+        "image": "tovarlar/Bijuteriya/5_tali_kamplekt_qisqichlar_2_30000.jpg",
+        "description": "Kichik bir detal bilan ham ko'rinishingizni o'zgartirmoqchimisiz?\n\nBu — 5 ta yoqimli kichik zakolka to'plami: \n\nNimaga ishlatiladi?\nYon sochni, portlashni ushlab turish va sochga yoqimli urg'u berish uchun. Kundalik, maktab, ish va sayr uchun juda qulay.",
+        "images": [
+            "tovarlar/Bijuteriya/5_tali_kamplekt_qisqichlar_2_30000.jpg",
+            "tovarlar/Bijuteriya/5_tali_kamplekt_qisqichlar_2_30000_2.jpg"
+        ]
+    },
+    {
+        "id": 11,
+        "category": "Bijuteriya",
+        "name": "5tali kamplekt qisqichlar 1",
+        "price": 30000,
+        "img": "tovarlar/Bijuteriya/5tali_kamplekt_qisqichlar_1_30000.jpg",
+        "image": "tovarlar/Bijuteriya/5tali_kamplekt_qisqichlar_1_30000.jpg",
+        "description": "Kichik bir detal bilan ham ko'rinishingizni o'zgartirmoqchimisiz?\n\nBu — 5 ta yoqimli kichik zakolka to'plami: tabassumli ayiqcha, tabassumli yuz, 2 ta yulduzcha, ayiqcha va qulupnay.\n\nNimaga ishlatiladi?\nYon sochni, portlashni ushlab turish va sochga yoqimli urg'u berish uchun. Kundalik, maktab, ish va sayr uchun juda qulay.",
+        "images": [
+            "tovarlar/Bijuteriya/5tali_kamplekt_qisqichlar_1_30000.jpg",
+            "tovarlar/Bijuteriya/5tali_kamplekt_qisqichlar_1_30000_2.jpg"
+        ]
+    },
+    {
+        "id": 12,
         "category": "Bijuteriya",
         "name": "Atlasli toplam - bantli rezinka krab kichik zakolkalar",
         "price": 30000,
@@ -20,11 +181,10 @@ const PRODUCTS_DATA = [
                 "color": "Pushti",
                 "image": "tovarlar/Bijuteriya/Atlasli_toplam__bantli_rezinka_krab_kichik_zakolkalar_30000_Pushti.jpg"
             }
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 2,
+        "id": 13,
         "category": "Bijuteriya",
         "name": "Braslet 1",
         "price": 12000,
@@ -43,11 +203,10 @@ const PRODUCTS_DATA = [
                 "color": "Sariq",
                 "image": "tovarlar/Bijuteriya/Braslet_1_12000_Sariq.jpg"
             }
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 3,
+        "id": 14,
         "category": "Bijuteriya",
         "name": "Braslet 2",
         "price": 12000,
@@ -70,11 +229,10 @@ const PRODUCTS_DATA = [
                 "color": "Qizil",
                 "image": "tovarlar/Bijuteriya/Braslet_2_12000_Qizil.jpg"
             }
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 4,
+        "id": 15,
         "category": "Bijuteriya",
         "name": "Braslet 3",
         "price": 12000,
@@ -93,11 +251,10 @@ const PRODUCTS_DATA = [
                 "color": "Sariq",
                 "image": "tovarlar/Bijuteriya/Braslet_3_12000_Sariq.jpg"
             }
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 5,
+        "id": 16,
         "category": "Bijuteriya",
         "name": "Braslet 4",
         "price": 12000,
@@ -106,13 +263,216 @@ const PRODUCTS_DATA = [
         "description": "✨ Qo'lingizga yarashadigan nafislik ✨",
         "images": [
             "tovarlar/Bijuteriya/Braslet_4_12000.jpg"
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 6,
+        "id": 17,
         "category": "Bijuteriya",
-        "name": "Braslet 5 -Sirkonli",
+        "name": "Gilosli zakolka baxmal bantiklar",
+        "price": 30000,
+        "img": "tovarlar/Bijuteriya/Gilosli_zakolka_baxmal_bantiklar_30000.jpg",
+        "image": "tovarlar/Bijuteriya/Gilosli_zakolka_baxmal_bantiklar_30000.jpg",
+        "description": "Tavsif: Qizil rangni yoqtirsangiz, bu to'plam aynan Siz uchun.\n\nBu — 2 ta gilosli zakolka va 2 ta katta baxmal bant to'plami.\n\nNimaga ishlatiladi?\nBayram va chiroyli ko'rinish uchun. Gilosli zakolkalar — yon sochni ushlash uchun. Baxmal bantlar — sochni orqadan yig'ib, ko'rinishga bayram kayfiyati berish uchun.",
+        "images": [
+            "tovarlar/Bijuteriya/Gilosli_zakolka_baxmal_bantiklar_30000.jpg"
+        ]
+    },
+    {
+        "id": 18,
+        "category": "Bijuteriya",
+        "name": "Nabor zanjir braslet",
+        "price": 35000,
+        "img": "tovarlar/Bijuteriya/Nabor_zanjir_braslet_35000.jpg",
+        "image": "tovarlar/Bijuteriya/Nabor_zanjir_braslet_35000.jpg",
+        "description": "✨ Bõyningizga va qõlingizda  yarashadigan nafislik ✨",
+        "images": [
+            "tovarlar/Bijuteriya/Nabor_zanjir_braslet_35000.jpg"
+        ]
+    },
+    {
+        "id": 19,
+        "category": "Bijuteriya",
+        "name": "PREMIUM NABOR 1",
+        "price": 65000,
+        "img": "tovarlar/Bijuteriya/PREMIUM_NABOR_1_65000.jpg",
+        "image": "tovarlar/Bijuteriya/PREMIUM_NABOR_1_65000.jpg",
+        "description": "💎 PREMIUM NABOR \nTo'liq komplekt:\n💍 Uzuk + 💎 Zirak\n\nOltin + sirkon, briliantdek yaltiraydi ✨\n,\"Bu zavodning SF 925 (Silver Filled — 925 probali kumush qoplama) muhri. Ya'ni, taqinchoqning ichki qatlamiga 925 probali kumush qoplangan, ustidan esa haqiqiy tilla suvi yugurtirilgan. Shu ikki qavatli qoplama hisobiga u terini qoraytirmaydi, allergiya bermaydi va rangi haqiqiy tilladek uzoq vaqt yaltirab turadi.\" \n📏 Uzuk razmerini aytishni unutmang!",
+        "images": [
+            "tovarlar/Bijuteriya/PREMIUM_NABOR_1_65000.jpg"
+        ]
+    },
+    {
+        "id": 20,
+        "category": "Bijuteriya",
+        "name": "PREMIUM NABOR 2",
+        "price": 65000,
+        "img": "tovarlar/Bijuteriya/PREMIUM_NABOR_2_65000.jpg",
+        "image": "tovarlar/Bijuteriya/PREMIUM_NABOR_2_65000.jpg",
+        "description": "💎 PREMIUM NABOR\n💍 Uzuk + 💎 Zirak\n\n✨ Oltin + Sirkon, briliantdek yaltiraydi\n\nIchida FJ zavod muhri bor — zavod sifati.\nUsti haqiqiy tilla suvi, ichi temir emas.\n\n✅ Magnit olmaydi\n✅ Terini qoraytirmaydi\n✅ Allergiya bermaydi\n\n📏 Uzuk razmerini ayting!",
+        "images": [
+            "tovarlar/Bijuteriya/PREMIUM_NABOR_2_65000.jpg"
+        ]
+    },
+    {
+        "id": 21,
+        "category": "Bijuteriya",
+        "name": "PREMIUM NABOR 3",
+        "price": 50000,
+        "img": "tovarlar/Bijuteriya/PREMIUM_NABOR_3_50000.jpg",
+        "image": "tovarlar/Bijuteriya/PREMIUM_NABOR_3_50000.jpg",
+        "description": "💎 PREMIUM NABOR\n💍 Uzuk + 💎 Zirak\n\n✨ Oltin + Sirkon, briliantdek yaltiraydi\n\nIchida FJ zavod muhri bor — zavod sifati.\nUsti haqiqiy tilla suvi, ichi temir emas.\n\n✅ Magnit olmaydi\n✅ Terini qoraytirmaydi\n✅ Allergiya bermaydi\n\n📏 Uzuk razmerini ayting!",
+        "images": [
+            "tovarlar/Bijuteriya/PREMIUM_NABOR_3_50000.jpg"
+        ]
+    },
+    {
+        "id": 22,
+        "category": "Bijuteriya",
+        "name": "PREMIUM NABOR 4",
+        "price": 45000,
+        "img": "tovarlar/Bijuteriya/PREMIUM_NABOR_4_45000.jpg",
+        "image": "tovarlar/Bijuteriya/PREMIUM_NABOR_4_45000.jpg",
+        "description": "💎 PREMIUM NABOR\n💍 Uzuk + 💎 Zirak\n\n✨ Oltin + Sirkon, briliantdek yaltiraydi\n\nIchida FJ zavod muhri bor — zavod sifati.\nUsti haqiqiy tilla suvi, ichi temir emas.\n\n✅ Magnit olmaydi\n✅ Terini qoraytirmaydi\n✅ Allergiya bermaydi\n\n📏 Uzuk razmerini ayting!",
+        "images": [
+            "tovarlar/Bijuteriya/PREMIUM_NABOR_4_45000.jpg"
+        ]
+    },
+    {
+        "id": 23,
+        "category": "Bijuteriya",
+        "name": "PREMIUM ZIRAK Sirkon toshli 1",
+        "price": 35000,
+        "img": "tovarlar/Bijuteriya/PREMIUM_ZIRAK_Sirkon_toshli_1_35000.jpg",
+        "image": "tovarlar/Bijuteriya/PREMIUM_ZIRAK_Sirkon_toshli_1_35000.jpg",
+        "description": "💎 PREMIUM ZIRAK — Sirkon toshli\n✨ Briliantdek yaltiraydi\n\nHomashyosi sifatli, arzon bijuteriya emas.\nSirkon toshning o‘zi allergiya bermaydi.\n✅ Terini qoraytirmaydi\n✅ Quloqni og‘ritmaydi",
+        "images": [
+            "tovarlar/Bijuteriya/PREMIUM_ZIRAK_Sirkon_toshli_1_35000.jpg"
+        ]
+    },
+    {
+        "id": 24,
+        "category": "Bijuteriya",
+        "name": "PREMIUM ZIRAK Sirkon toshli 2",
+        "price": 35000,
+        "img": "tovarlar/Bijuteriya/PREMIUM_ZIRAK_Sirkon_toshli_2_35000.jpg",
+        "image": "tovarlar/Bijuteriya/PREMIUM_ZIRAK_Sirkon_toshli_2_35000.jpg",
+        "description": "💎 PREMIUM ZIRAK — Sirkon toshli\n✨ Briliantdek yaltiraydi\n\nHomashyosi sifatli, arzon bijuteriya emas.\nSirkon toshning o‘zi allergiya bermaydi.\n✅ Terini qoraytirmaydi\n✅ Quloqni og‘ritmaydi",
+        "images": [
+            "tovarlar/Bijuteriya/PREMIUM_ZIRAK_Sirkon_toshli_2_35000.jpg"
+        ]
+    },
+    {
+        "id": 25,
+        "category": "Bijuteriya",
+        "name": "PREMIUM ZIRAK Sirkon toshli 3",
+        "price": 35000,
+        "img": "tovarlar/Bijuteriya/PREMIUM_ZIRAK_Sirkon_toshli_3_35000.jpg",
+        "image": "tovarlar/Bijuteriya/PREMIUM_ZIRAK_Sirkon_toshli_3_35000.jpg",
+        "description": "💎 PREMIUM ZIRAK — Sirkon toshli\n✨ Briliantdek yaltiraydi\n\nHomashyosi sifatli, arzon bijuteriya emas.\nSirkon toshning o‘zi allergiya bermaydi.\n✅ Terini qoraytirmaydi\n✅ Quloqni og‘ritmaydi",
+        "images": [
+            "tovarlar/Bijuteriya/PREMIUM_ZIRAK_Sirkon_toshli_3_35000.jpg"
+        ]
+    },
+    {
+        "id": 26,
+        "category": "Bijuteriya",
+        "name": "PREMIUM ZIRAK Sirkon toshli 4",
+        "price": 40000,
+        "img": "tovarlar/Bijuteriya/PREMIUM_ZIRAK_Sirkon_toshli_4_40000.jpg",
+        "image": "tovarlar/Bijuteriya/PREMIUM_ZIRAK_Sirkon_toshli_4_40000.jpg",
+        "description": "💎 PREMIUM ZIRAK — Sirkon toshli\n✨ Briliantdek yaltiraydi\n\nHomashyosi sifatli, arzon bijuteriya emas.\nSirkon toshning o‘zi allergiya bermaydi.\n✅ Terini qoraytirmaydi\n✅ Quloqni og‘ritmaydi",
+        "images": [
+            "tovarlar/Bijuteriya/PREMIUM_ZIRAK_Sirkon_toshli_4_40000.jpg"
+        ]
+    },
+    {
+        "id": 27,
+        "category": "Bijuteriya",
+        "name": "PREMIUM ZIRAK Sirkon toshli 5",
+        "price": 40000,
+        "img": "tovarlar/Bijuteriya/PREMIUM_ZIRAK_Sirkon_toshli_5_40000.jpg",
+        "image": "tovarlar/Bijuteriya/PREMIUM_ZIRAK_Sirkon_toshli_5_40000.jpg",
+        "description": "💎 PREMIUM ZIRAK — Sirkon toshli\n✨ Briliantdek yaltiraydi\n\nHomashyosi sifatli, arzon bijuteriya emas.\nSirkon toshning o‘zi allergiya bermaydi.\n✅ Terini qoraytirmaydi\n✅ Quloqni og‘ritmaydi",
+        "images": [
+            "tovarlar/Bijuteriya/PREMIUM_ZIRAK_Sirkon_toshli_5_40000.jpg"
+        ]
+    },
+    {
+        "id": 28,
+        "category": "Bijuteriya",
+        "name": "PREMIUM ZIRAK Sirkon toshli 6",
+        "price": 40000,
+        "img": "tovarlar/Bijuteriya/PREMIUM_ZIRAK_Sirkon_toshli_6_40000.jpg",
+        "image": "tovarlar/Bijuteriya/PREMIUM_ZIRAK_Sirkon_toshli_6_40000.jpg",
+        "description": "💎 PREMIUM ZIRAK — Sirkon toshli\n✨ Briliantdek yaltiraydi\n\nHomashyosi sifatli, arzon bijuteriya emas.\nSirkon toshning o‘zi allergiya bermaydi.\n✅ Terini qoraytirmaydi\n✅ Quloqni og‘ritmaydi",
+        "images": [
+            "tovarlar/Bijuteriya/PREMIUM_ZIRAK_Sirkon_toshli_6_40000.jpg"
+        ]
+    },
+    {
+        "id": 29,
+        "category": "Bijuteriya",
+        "name": "PREMIUM ZRAKLAR",
+        "price": 25000,
+        "img": "tovarlar/Bijuteriya/PREMIUM_ZRAKLAR_25000.jpg",
+        "image": "tovarlar/Bijuteriya/PREMIUM_ZRAKLAR_25000.jpg",
+        "description": "💎 PREMIUM ZIRAK\n\n✨ Oltin + Sirkon, briliantdek yaltiraydi\n\nIchida FJ zavod muhri bor — zavod sifati.\nAsosi temir emas, usti haqiqiy tilla suvi.\n\n✅ Magnit olmaydi\n✅ Terini qoraytirmaydi\n✅ Allergiya bermaydi",
+        "images": [
+            "tovarlar/Bijuteriya/PREMIUM_ZRAKLAR_25000.jpg"
+        ]
+    },
+    {
+        "id": 30,
+        "category": "Bijuteriya",
+        "name": "PREMIUM ZRAKLAR 2",
+        "price": 30000,
+        "img": "tovarlar/Bijuteriya/PREMIUM_ZRAKLAR_2_30000.jpg",
+        "image": "tovarlar/Bijuteriya/PREMIUM_ZRAKLAR_2_30000.jpg",
+        "description": "💎 PREMIUM ZIRAK\n\n✨ Oltin + Sirkon, briliantdek yaltiraydi\n\nZavod sifati — premium bijuteriya.\nUsti haqiqiy tilla suvi, ichi temir emas.\n\n✅ Magnit olmaydi\n✅ Terini qoraytirmaydi\n✅ Allergiya bermaydi\n✅ Toshleri mustahkam o‘rnatilgan",
+        "images": [
+            "tovarlar/Bijuteriya/PREMIUM_ZRAKLAR_2_30000.jpg"
+        ]
+    },
+    {
+        "id": 31,
+        "category": "Bijuteriya",
+        "name": "PREMIUM ZRAKLAR 3",
+        "price": 25000,
+        "img": "tovarlar/Bijuteriya/PREMIUM_ZRAKLAR_3_25000.jpg",
+        "image": "tovarlar/Bijuteriya/PREMIUM_ZRAKLAR_3_25000.jpg",
+        "description": "💎 PREMIUM ZIRAK\n\nZavod sifati — premium bijuteriya.\n ichi temir emas.\n\n✅ Magnit olmaydi\n✅ Terini qoraytirmaydi\n✅ Allergiya bermaydi",
+        "images": [
+            "tovarlar/Bijuteriya/PREMIUM_ZRAKLAR_3_25000.jpg"
+        ]
+    },
+    {
+        "id": 32,
+        "category": "Bijuteriya",
+        "name": "Qizil 3tali qisqich",
+        "price": 30000,
+        "img": "tovarlar/Bijuteriya/Qizil_3tali_qisqich_30000.jpg",
+        "image": "tovarlar/Bijuteriya/Qizil_3tali_qisqich_30000.jpg",
+        "description": "Sochingizni 2 soniyada tartibga solmoqchimisiz?\n\nBu — bordo rangli 3 ta krab-zakolka to'plami. Ichida 1 ta katta va 2 ta kichik zakolka bor.\n\nNimaga ishlatiladi?\nSochni tez yig'ish va tartibli ko'rinish berish uchun. Katta zakolka — butun sochni yig'ish uchun. Kichiklari — yon sochni yoki portlashni ushlab turish uchun.",
+        "images": [
+            "tovarlar/Bijuteriya/Qizil_3tali_qisqich_30000.jpg"
+        ]
+    },
+    {
+        "id": 33,
+        "category": "Bijuteriya",
+        "name": "Qizil oq bayram to plami",
+        "price": 30000,
+        "img": "tovarlar/Bijuteriya/Qizil_oq_bayram_to_plami_30000.jpg",
+        "image": "tovarlar/Bijuteriya/Qizil_oq_bayram_to_plami_30000.jpg",
+        "description": "Bir to'plam bilan 6 xil ko'rinish yasamoqchimisiz?\n\nBu — qizil-oq 6 ta zakolka to'plami: 2 ta qizil bosma zakolka, oq yurakli zakolka, oq qizil nuqtali zakolka, 2 ta baxmal bant.\n\nNimaga ishlatiladi?\nHar kuni har xil ko'rinish uchun. Qizil zakolkalar — yon sochni tez ushlash uchun. Yurakli va nuqtali zakolkalar — yoqimli urg'u uchun. Baxmal bantlar — bayram va chiroyli ko'rinish uchun.",
+        "images": [
+            "tovarlar/Bijuteriya/Qizil_oq_bayram_to_plami_30000.jpg"
+        ]
+    },
+    {
+        "id": 34,
+        "category": "Bijuteriya",
+        "name": "Sirkonli braslet",
         "price": 12000,
         "img": "tovarlar/Bijuteriya/Sirkonli_braslet_12000.jpg",
         "image": "tovarlar/Bijuteriya/Sirkonli_braslet_12000.jpg",
@@ -129,247 +489,10 @@ const PRODUCTS_DATA = [
                 "color": "Oq",
                 "image": "tovarlar/Bijuteriya/Sirkonli_braslet_12000_Oq.jpg"
             }
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 7,
-        "category": "Bijuteriya",
-        "name": "Gilosli zakolka baxmal bantiklar",
-        "price": 30000,
-        "img": "tovarlar/Bijuteriya/Gilosli_zakolka_baxmal_bantiklar_30000.jpg",
-        "image": "tovarlar/Bijuteriya/Gilosli_zakolka_baxmal_bantiklar_30000.jpg",
-        "description": "Tavsif: Qizil rangni yoqtirsangiz, bu to'plam aynan Siz uchun.\n\nBu — 2 ta gilosli zakolka va 2 ta katta baxmal bant to'plami.\n\nNimaga ishlatiladi?\nBayram va chiroyli ko'rinish uchun. Gilosli zakolkalar — yon sochni ushlash uchun. Baxmal bantlar — sochni orqadan yig'ib, ko'rinishga bayram kayfiyati berish uchun.",
-        "images": [
-            "tovarlar/Bijuteriya/Gilosli_zakolka_baxmal_bantiklar_30000.jpg"
-        ],
-        "qoldiq": 1
-    },
-    {
-        "id": 8,
-        "category": "Bijuteriya",
-        "name": "PREMIUM Nabor 1",
-        "price": 65000,
-        "img": "tovarlar/Bijuteriya/PREMIUM_NABOR_1_65000.jpg",
-        "image": "tovarlar/Bijuteriya/PREMIUM_NABOR_1_65000.jpg",
-        "description": "💎 PREMIUM NABOR \nTo'liq komplekt:\n💍 Uzuk + 💎 Zirak\n\nOltin + sirkon, briliantdek yaltiraydi ✨\n,\"Bu zavodning SF 925 (Silver Filled — 925 probali kumush qoplama) muhri. Ya'ni, taqinchoqning ichki qatlamiga 925 probali kumush qoplangan, ustidan esa haqiqiy tilla suvi yugurtirilgan. Shu ikki qavatli qoplama hisobiga u terini qoraytirmaydi, allergiya bermaydi va rangi haqiqiy tilladek uzoq vaqt yaltirab turadi.\" \n📏 Uzuk razmerini aytishni unutmang!",
-        "images": [
-            "tovarlar/Bijuteriya/PREMIUM_NABOR_1_65000.jpg"
-        ],
-        "qoldiq": 1
-    },
-    {
-        "id": 9,
-        "category": "Bijuteriya",
-        "name": "PREMIUM Nabor 2",
-        "price": 65000,
-        "img": "tovarlar/Bijuteriya/PREMIUM_NABOR_2_65000.jpg",
-        "image": "tovarlar/Bijuteriya/PREMIUM_NABOR_2_65000.jpg",
-        "description": "💎 PREMIUM NABOR\n💍 Uzuk + 💎 Zirak\n\n✨ Oltin + Sirkon, briliantdek yaltiraydi\n\nIchida FJ zavod muhri bor — zavod sifati.\nUsti haqiqiy tilla suvi, ichi temir emas.\n\n✅ Magnit olmaydi\n✅ Terini qoraytirmaydi\n✅ Allergiya bermaydi\n\n📏 Uzuk razmerini ayting!",
-        "images": [
-            "tovarlar/Bijuteriya/PREMIUM_NABOR_2_65000.jpg"
-        ],
-        "qoldiq": 1
-    },
-    {
-        "id": 10,
-        "category": "Bijuteriya",
-        "name": "PREMIUM Nabor 3",
-        "price": 50000,
-        "img": "tovarlar/Bijuteriya/PREMIUM_NABOR_3_50000.jpg",
-        "image": "tovarlar/Bijuteriya/PREMIUM_NABOR_3_50000.jpg",
-        "description": "💎 PREMIUM NABOR\n💍 Uzuk + 💎 Zirak\n\n✨ Oltin + Sirkon, briliantdek yaltiraydi\n\nIchida FJ zavod muhri bor — zavod sifati.\nUsti haqiqiy tilla suvi, ichi temir emas.\n\n✅ Magnit olmaydi\n✅ Terini qoraytirmaydi\n✅ Allergiya bermaydi\n\n📏 Uzuk razmerini ayting!",
-        "images": [
-            "tovarlar/Bijuteriya/PREMIUM_NABOR_3_50000.jpg"
-        ],
-        "qoldiq": 1
-    },
-    {
-        "id": 11,
-        "category": "Bijuteriya",
-        "name": "PREMIUM Nabor 4",
-        "price": 45000,
-        "img": "tovarlar/Bijuteriya/PREMIUM_NABOR_4_45000.jpg",
-        "image": "tovarlar/Bijuteriya/PREMIUM_NABOR_4_45000.jpg",
-        "description": "💎 PREMIUM NABOR\n💍 Uzuk + 💎 Zirak\n\n✨ Oltin + Sirkon, briliantdek yaltiraydi\n\nIchida FJ zavod muhri bor — zavod sifati.\nUsti haqiqiy tilla suvi, ichi temir emas.\n\n✅ Magnit olmaydi\n✅ Terini qoraytirmaydi\n✅ Allergiya bermaydi\n\n📏 Uzuk razmerini ayting!",
-        "images": [
-            "tovarlar/Bijuteriya/PREMIUM_NABOR_4_45000.jpg"
-        ],
-        "qoldiq": 1
-    },
-    {
-        "id": 12,
-        "category": "Bijuteriya",
-        "name": "PREMIUM Zirak 1",
-        "price": 25000,
-        "img": "tovarlar/Bijuteriya/PREMIUM_ZRAKLAR_25000.jpg",
-        "image": "tovarlar/Bijuteriya/PREMIUM_ZRAKLAR_25000.jpg",
-        "description": "💎 PREMIUM ZIRAK\n\n✨ Oltin + Sirkon, briliantdek yaltiraydi\n\nIchida FJ zavod muhri bor — zavod sifati.\nAsosi temir emas, usti haqiqiy tilla suvi.\n\n✅ Magnit olmaydi\n✅ Terini qoraytirmaydi\n✅ Allergiya bermaydi",
-        "images": [
-            "tovarlar/Bijuteriya/PREMIUM_ZRAKLAR_25000.jpg"
-        ],
-        "qoldiq": 1
-    },
-    {
-        "id": 13,
-        "category": "Bijuteriya",
-        "name": "PREMIUM Zirak 2",
-        "price": 30000,
-        "img": "tovarlar/Bijuteriya/PREMIUM_ZRAKLAR_2_30000.jpg",
-        "image": "tovarlar/Bijuteriya/PREMIUM_ZRAKLAR_2_30000.jpg",
-        "description": "💎 PREMIUM ZIRAK\n\n✨ Oltin + Sirkon, briliantdek yaltiraydi\n\nZavod sifati — premium bijuteriya.\nUsti haqiqiy tilla suvi, ichi temir emas.\n\n✅ Magnit olmaydi\n✅ Terini qoraytirmaydi\n✅ Allergiya bermaydi\n✅ Toshleri mustahkam o‘rnatilgan",
-        "images": [
-            "tovarlar/Bijuteriya/PREMIUM_ZRAKLAR_2_30000.jpg"
-        ],
-        "qoldiq": 1
-    },
-    {
-        "id": 14,
-        "category": "Bijuteriya",
-        "name": "PREMIUM Zirak 3",
-        "price": 25000,
-        "img": "tovarlar/Bijuteriya/PREMIUM_ZRAKLAR_3_25000.jpg",
-        "image": "tovarlar/Bijuteriya/PREMIUM_ZRAKLAR_3_25000.jpg",
-        "description": "💎 PREMIUM ZIRAK\n\nZavod sifati — premium bijuteriya.\n ichi temir emas.\n\n✅ Magnit olmaydi\n✅ Terini qoraytirmaydi\n✅ Allergiya bermaydi",
-        "images": [
-            "tovarlar/Bijuteriya/PREMIUM_ZRAKLAR_3_25000.jpg"
-        ],
-        "qoldiq": 1
-    },
-    {
-        "id": 15,
-        "category": "Bijuteriya",
-        "name": "PREMIUM ZIRAK Sirkon toshli 1",
-        "price": 35000,
-        "img": "tovarlar/Bijuteriya/PREMIUM_ZIRAK_Sirkon_toshli_1_35000.jpg",
-        "image": "tovarlar/Bijuteriya/PREMIUM_ZIRAK_Sirkon_toshli_1_35000.jpg",
-        "description": "💎 PREMIUM ZIRAK — Sirkon toshli\n✨ Briliantdek yaltiraydi\n\nHomashyosi sifatli, arzon bijuteriya emas.\nSirkon toshning o‘zi allergiya bermaydi.\n✅ Terini qoraytirmaydi\n✅ Quloqni og‘ritmaydi",
-        "images": [
-            "tovarlar/Bijuteriya/PREMIUM_ZIRAK_Sirkon_toshli_1_35000.jpg"
-        ],
-        "qoldiq": 1
-    },
-    {
-        "id": 16,
-        "category": "Bijuteriya",
-        "name": "PREMIUM ZIRAK Sirkon toshli 2",
-        "price": 35000,
-        "img": "tovarlar/Bijuteriya/PREMIUM_ZIRAK_Sirkon_toshli_2_35000.jpg",
-        "image": "tovarlar/Bijuteriya/PREMIUM_ZIRAK_Sirkon_toshli_2_35000.jpg",
-        "description": "💎 PREMIUM ZIRAK — Sirkon toshli\n✨ Briliantdek yaltiraydi\n\nHomashyosi sifatli, arzon bijuteriya emas.\nSirkon toshning o‘zi allergiya bermaydi.\n✅ Terini qoraytirmaydi\n✅ Quloqni og‘ritmaydi",
-        "images": [
-            "tovarlar/Bijuteriya/PREMIUM_ZIRAK_Sirkon_toshli_2_35000.jpg"
-        ],
-        "qoldiq": 1
-    },
-    {
-        "id": 17,
-        "category": "Bijuteriya",
-        "name": "PREMIUM ZIRAK Sirkon toshli 3",
-        "price": 35000,
-        "img": "tovarlar/Bijuteriya/PREMIUM_ZIRAK_Sirkon_toshli_3_35000.jpg",
-        "image": "tovarlar/Bijuteriya/PREMIUM_ZIRAK_Sirkon_toshli_3_35000.jpg",
-        "description": "💎 PREMIUM ZIRAK — Sirkon toshli\n✨ Briliantdek yaltiraydi\n\nHomashyosi sifatli, arzon bijuteriya emas.\nSirkon toshning o‘zi allergiya bermaydi.\n✅ Terini qoraytirmaydi\n✅ Quloqni og‘ritmaydi",
-        "images": [
-            "tovarlar/Bijuteriya/PREMIUM_ZIRAK_Sirkon_toshli_3_35000.jpg"
-        ],
-        "qoldiq": 1
-    },
-    {
-        "id": 18,
-        "category": "Bijuteriya",
-        "name": "PREMIUM ZIRAK Sirkon toshli 4",
-        "price": 40000,
-        "img": "tovarlar/Bijuteriya/PREMIUM_ZIRAK_Sirkon_toshli_4_40000.jpg",
-        "image": "tovarlar/Bijuteriya/PREMIUM_ZIRAK_Sirkon_toshli_4_40000.jpg",
-        "description": "💎 PREMIUM ZIRAK — Sirkon toshli\n✨ Briliantdek yaltiraydi\n\nHomashyosi sifatli, arzon bijuteriya emas.\nSirkon toshning o‘zi allergiya bermaydi.\n✅ Terini qoraytirmaydi\n✅ Quloqni og‘ritmaydi",
-        "images": [
-            "tovarlar/Bijuteriya/PREMIUM_ZIRAK_Sirkon_toshli_4_40000.jpg"
-        ],
-        "qoldiq": 1
-    },
-    {
-        "id": 19,
-        "category": "Bijuteriya",
-        "name": "PREMIUM ZIRAK Sirkon toshli 5",
-        "price": 40000,
-        "img": "tovarlar/Bijuteriya/PREMIUM_ZIRAK_Sirkon_toshli_5_40000.jpg",
-        "image": "tovarlar/Bijuteriya/PREMIUM_ZIRAK_Sirkon_toshli_5_40000.jpg",
-        "description": "💎 PREMIUM ZIRAK — Sirkon toshli\n✨ Briliantdek yaltiraydi\n\nHomashyosi sifatli, arzon bijuteriya emas.\nSirkon toshning o‘zi allergiya bermaydi.\n✅ Terini qoraytirmaydi\n✅ Quloqni og‘ritmaydi",
-        "images": [
-            "tovarlar/Bijuteriya/PREMIUM_ZIRAK_Sirkon_toshli_5_40000.jpg"
-        ],
-        "qoldiq": 1
-    },
-    {
-        "id": 20,
-        "category": "Bijuteriya",
-        "name": "PREMIUM ZIRAK Sirkon toshli 6",
-        "price": 40000,
-        "img": "tovarlar/Bijuteriya/PREMIUM_ZIRAK_Sirkon_toshli_6_40000.jpg",
-        "image": "tovarlar/Bijuteriya/PREMIUM_ZIRAK_Sirkon_toshli_6_40000.jpg",
-        "description": "💎 PREMIUM ZIRAK — Sirkon toshli\n✨ Briliantdek yaltiraydi\n\nHomashyosi sifatli, arzon bijuteriya emas.\nSirkon toshning o‘zi allergiya bermaydi.\n✅ Terini qoraytirmaydi\n✅ Quloqni og‘ritmaydi",
-        "images": [
-            "tovarlar/Bijuteriya/PREMIUM_ZIRAK_Sirkon_toshli_6_40000.jpg"
-        ],
-        "qoldiq": 1
-    },
-    {
-        "id": 21,
-        "category": "Bijuteriya",
-        "name": "Qisqichlar kamplekt 1 - 5 tali",
-        "price": 30000,
-        "img": "tovarlar/Bijuteriya/5_tali_kamplekt_qisqichlar_2_30000.jpg",
-        "image": "tovarlar/Bijuteriya/5_tali_kamplekt_qisqichlar_2_30000.jpg",
-        "description": "Kichik bir detal bilan ham ko'rinishingizni o'zgartirmoqchimisiz?\n\nBu — 5 ta yoqimli kichik zakolka to'plami: \n\nNimaga ishlatiladi?\nYon sochni, portlashni ushlab turish va sochga yoqimli urg'u berish uchun. Kundalik, maktab, ish va sayr uchun juda qulay.",
-        "images": [
-            "tovarlar/Bijuteriya/5_tali_kamplekt_qisqichlar_2_30000.jpg",
-            "tovarlar/Bijuteriya/5_tali_kamplekt_qisqichlar_2_30000_2.jpg"
-        ],
-        "qoldiq": 1
-    },
-    {
-        "id": 22,
-        "category": "Bijuteriya",
-        "name": "Qisqichlar kamplekt 2 - 5 tali",
-        "price": 30000,
-        "img": "tovarlar/Bijuteriya/5tali_kamplekt_qisqichlar_1_30000.jpg",
-        "image": "tovarlar/Bijuteriya/5tali_kamplekt_qisqichlar_1_30000.jpg",
-        "description": "Kichik bir detal bilan ham ko'rinishingizni o'zgartirmoqchimisiz?\n\nBu — 5 ta yoqimli kichik zakolka to'plami: tabassumli ayiqcha, tabassumli yuz, 2 ta yulduzcha, ayiqcha va qulupnay.\n\nNimaga ishlatiladi?\nYon sochni, portlashni ushlab turish va sochga yoqimli urg'u berish uchun. Kundalik, maktab, ish va sayr uchun juda qulay.",
-        "images": [
-            "tovarlar/Bijuteriya/5tali_kamplekt_qisqichlar_1_30000.jpg",
-            "tovarlar/Bijuteriya/5tali_kamplekt_qisqichlar_1_30000_2.jpg"
-        ],
-        "qoldiq": 1
-    },
-    {
-        "id": 23,
-        "category": "Bijuteriya",
-        "name": "Qizil 3 tali qisqich",
-        "price": 30000,
-        "img": "tovarlar/Bijuteriya/Qizil_3tali_qisqich_30000.jpg",
-        "image": "tovarlar/Bijuteriya/Qizil_3tali_qisqich_30000.jpg",
-        "description": "Sochingizni 2 soniyada tartibga solmoqchimisiz?\n\nBu — bordo rangli 3 ta krab-zakolka to'plami. Ichida 1 ta katta va 2 ta kichik zakolka bor.\n\nNimaga ishlatiladi?\nSochni tez yig'ish va tartibli ko'rinish berish uchun. Katta zakolka — butun sochni yig'ish uchun. Kichiklari — yon sochni yoki portlashni ushlab turish uchun.",
-        "images": [
-            "tovarlar/Bijuteriya/Qizil_3tali_qisqich_30000.jpg"
-        ],
-        "qoldiq": 1
-    },
-    {
-        "id": 24,
-        "category": "Bijuteriya",
-        "name": "Qizil oq bayram to'plami",
-        "price": 30000,
-        "img": "tovarlar/Bijuteriya/Qizil_oq_bayram_to_plami_30000.jpg",
-        "image": "tovarlar/Bijuteriya/Qizil_oq_bayram_to_plami_30000.jpg",
-        "description": "Bir to'plam bilan 6 xil ko'rinish yasamoqchimisiz?\n\nBu — qizil-oq 6 ta zakolka to'plami: 2 ta qizil bosma zakolka, oq yurakli zakolka, oq qizil nuqtali zakolka, 2 ta baxmal bant.\n\nNimaga ishlatiladi?\nHar kuni har xil ko'rinish uchun. Qizil zakolkalar — yon sochni tez ushlash uchun. Yurakli va nuqtali zakolkalar — yoqimli urg'u uchun. Baxmal bantlar — bayram va chiroyli ko'rinish uchun.",
-        "images": [
-            "tovarlar/Bijuteriya/Qizil_oq_bayram_to_plami_30000.jpg"
-        ],
-        "qoldiq": 1
-    },
-    {
-        "id": 25,
+        "id": 35,
         "category": "Bijuteriya",
         "name": "Uzuk",
         "price": 10000,
@@ -377,11 +500,10 @@ const PRODUCTS_DATA = [
         "image": "tovarlar/Bijuteriya/Uzuk_10000.jpg",
         "images": [
             "tovarlar/Bijuteriya/Uzuk_10000.jpg"
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 26,
+        "id": 36,
         "category": "Bijuteriya",
         "name": "Zanjir 1",
         "price": 10000,
@@ -390,11 +512,10 @@ const PRODUCTS_DATA = [
         "description": "✨ Bõyningizga  yarashadigan nafislik ✨",
         "images": [
             "tovarlar/Bijuteriya/Zanjir_1_10000.jpg"
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 27,
+        "id": 37,
         "category": "Bijuteriya",
         "name": "Zanjir 2",
         "price": 20000,
@@ -417,13 +538,12 @@ const PRODUCTS_DATA = [
                 "color": "Taqilgan holat",
                 "image": "tovarlar/Bijuteriya/Zanjir_2_20000_Taqilgan_holat.jpg"
             }
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 28,
+        "id": 38,
         "category": "Bijuteriya",
-        "name": "Zanjir 3",
+        "name": "Zanjir",
         "price": 10000,
         "img": "tovarlar/Bijuteriya/Zanjir__10000.jpg",
         "image": "tovarlar/Bijuteriya/Zanjir__10000.jpg",
@@ -444,13 +564,12 @@ const PRODUCTS_DATA = [
                 "color": "Taqilgan holati",
                 "image": "tovarlar/Bijuteriya/Zanjir__10000_Taqilgan_holati.jpg"
             }
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 29,
+        "id": 39,
         "category": "Bijuteriya",
-        "name": "Zanjir 4 - Alloh 99 ism yozilgan",
+        "name": "Zanjir Alloh 99 ism yozilgan",
         "price": 20000,
         "img": "tovarlar/Bijuteriya/Zanjir_Alloh_99_ism_yozilgan_20000.jpg",
         "image": "tovarlar/Bijuteriya/Zanjir_Alloh_99_ism_yozilgan_20000.jpg",
@@ -463,39 +582,24 @@ const PRODUCTS_DATA = [
                 "color": "Taqilgan holati",
                 "image": "tovarlar/Bijuteriya/Zanjir_Alloh_99_ism_yozilgan_20000_Taqilgan_holati.jpg"
             }
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 30,
+        "id": 40,
         "category": "Bijuteriya",
-        "name": "Zanjir nabor 1 - braslet",
-        "price": 35000,
-        "img": "tovarlar/Bijuteriya/Nabor_zanjir_braslet_35000.jpg",
-        "image": "tovarlar/Bijuteriya/Nabor_zanjir_braslet_35000.jpg",
-        "description": "✨ Bõyningizga va qõlingizda  yarashadigan nafislik ✨",
-        "images": [
-            "tovarlar/Bijuteriya/Nabor_zanjir_braslet_35000.jpg"
-        ],
-        "qoldiq": 1
-    },
-    {
-        "id": 31,
-        "category": "Bijuteriya",
-        "name": "Zirak 1",
+        "name": "ZRAKLAR 1",
         "price": 15000,
         "img": "tovarlar/Bijuteriya/ZRAKLAR_1_15000.jpg",
         "image": "tovarlar/Bijuteriya/ZRAKLAR_1_15000.jpg",
         "description": "💎 SIFATLI ZIRAK — O‘RTA DARAJA\n\n✨ Chiroyli, yaltiroq, qimmat ko‘rinadi\n\nArzon bazar bijuteriyasi emas.\nHomashyosi sifatli, shuning uchun uzoq taqiladi.\n\n✅ Terini qoraytirmaydi\n✅ Allergiya bermaydi\n✅ Quloqni og‘ritmaydi\n✅ Rangi tez o‘chmaydi",
         "images": [
             "tovarlar/Bijuteriya/ZRAKLAR_1_15000.jpg"
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 32,
+        "id": 41,
         "category": "Bijuteriya",
-        "name": "Zirak 2",
+        "name": "ZRAKLAR 2",
         "price": 15000,
         "img": "tovarlar/Bijuteriya/ZRAKLAR_2_15000.jpg",
         "image": "tovarlar/Bijuteriya/ZRAKLAR_2_15000.jpg",
@@ -512,13 +616,12 @@ const PRODUCTS_DATA = [
                 "color": "Oq",
                 "image": "tovarlar/Bijuteriya/ZRAKLAR_2_15000_Oq.jpg"
             }
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 33,
+        "id": 42,
         "category": "Bijuteriya",
-        "name": "Zirak 3",
+        "name": "ZRAKLAR 3",
         "price": 10000,
         "img": "tovarlar/Bijuteriya/ZRAKLAR_3_10000.jpg",
         "image": "tovarlar/Bijuteriya/ZRAKLAR_3_10000.jpg",
@@ -543,52 +646,48 @@ const PRODUCTS_DATA = [
                 "color": "Qora",
                 "image": "tovarlar/Bijuteriya/ZRAKLAR_3_10000_Qora.jpg"
             }
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 34,
+        "id": 43,
         "category": "Bijuteriya",
-        "name": "Zirak 4",
+        "name": "ZRAKLAR 4",
         "price": 30000,
         "img": "tovarlar/Bijuteriya/ZRAKLAR_4_30000.jpg",
         "image": "tovarlar/Bijuteriya/ZRAKLAR_4_30000.jpg",
         "description": "💎 SIFATLI ZIRAK — O‘RTA DARAJA\n\n✨ Chiroyli, yaltiroq, qimmat ko‘rinadi\n\nArzon bazar bijuteriyasi emas.\nHomashyosi sifatli, shuning uchun uzoq taqiladi.",
         "images": [
             "tovarlar/Bijuteriya/ZRAKLAR_4_30000.jpg"
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 35,
+        "id": 44,
         "category": "Bijuteriya",
-        "name": "Zirak 5",
+        "name": "ZRAKLAR 5",
         "price": 30000,
         "img": "tovarlar/Bijuteriya/ZRAKLAR_5_30000.jpg",
         "image": "tovarlar/Bijuteriya/ZRAKLAR_5_30000.jpg",
         "description": "💎 SIFATLI ZIRAK — O‘RTA DARAJA\n\n✨ Chiroyli, yaltiroq, qimmat ko‘rinadi\n\nArzon bazar bijuteriyasi emas.\nHomashyosi sifatli, shuning uchun uzoq taqiladi.",
         "images": [
             "tovarlar/Bijuteriya/ZRAKLAR_5_30000.jpg"
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 36,
+        "id": 45,
         "category": "Bijuteriya",
-        "name": "Zirak 6",
+        "name": "ZRAKLAR 6",
         "price": 25000,
         "img": "tovarlar/Bijuteriya/ZRAKLAR_6_25000.jpg",
         "image": "tovarlar/Bijuteriya/ZRAKLAR_6_25000.jpg",
         "description": "💎 SIFATLI ZIRAK — O‘RTA DARAJA\n\n✨ Chiroyli, yaltiroq, qimmat ko‘rinadi\n\nArzon bazar bijuteriyasi emas.\nHomashyosi sifatli, shuning uchun uzoq taqiladi.",
         "images": [
             "tovarlar/Bijuteriya/ZRAKLAR_6_25000.jpg"
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 37,
+        "id": 46,
         "category": "Bijuteriya",
-        "name": "Zirak 7",
+        "name": "ZRAKLAR 7",
         "price": 25000,
         "img": "tovarlar/Bijuteriya/ZRAKLAR_7_25000.jpg",
         "image": "tovarlar/Bijuteriya/ZRAKLAR_7_25000.jpg",
@@ -605,11 +704,10 @@ const PRODUCTS_DATA = [
                 "color": "Tillarang",
                 "image": "tovarlar/Bijuteriya/ZRAKLAR_7_25000_Tillarang.jpg"
             }
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 38,
+        "id": 47,
         "category": "Ich kiyim",
         "name": "Tursik 1",
         "price": 15000,
@@ -631,11 +729,10 @@ const PRODUCTS_DATA = [
                 "color": "Qora",
                 "image": "tovarlar/Ich_kiyim/Tursik_1_15000_Qora.jpg"
             }
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 39,
+        "id": 48,
         "category": "Ich kiyim",
         "name": "Tursik 2",
         "price": 15000,
@@ -657,11 +754,10 @@ const PRODUCTS_DATA = [
                 "color": "Bej (Qaymoqrang)",
                 "image": "tovarlar/Ich_kiyim/Tursik_2_15000_Bej_Qaymoqrang.jpg"
             }
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 40,
+        "id": 49,
         "category": "Ich kiyim",
         "name": "Tursik 3",
         "price": 15000,
@@ -698,11 +794,10 @@ const PRODUCTS_DATA = [
                 "color": "Toq yashil",
                 "image": "tovarlar/Ich_kiyim/Tursik_3_15000_Toq_yashil.jpg"
             }
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 41,
+        "id": 50,
         "category": "Ko'ylaklar",
         "name": "Hudiy va yubka",
         "price": 199000,
@@ -724,11 +819,10 @@ const PRODUCTS_DATA = [
                 "color": "Ko'k",
                 "image": "tovarlar/Koylaklar/Hudiy_va_yubka_199000_Ko_k.jpg"
             }
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 42,
+        "id": 51,
         "category": "Ko'ylaklar",
         "name": "Keng ko'ylak",
         "price": 99000,
@@ -746,11 +840,10 @@ const PRODUCTS_DATA = [
                 "color": "Zaytun rang",
                 "image": "tovarlar/Koylaklar/Keng_koylak_99000_Zaytun_rang.jpg"
             }
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 43,
+        "id": 52,
         "category": "Ko'ylaklar",
         "name": "Nmcha qishkiy",
         "price": 100000,
@@ -772,11 +865,10 @@ const PRODUCTS_DATA = [
                 "color": "Zaytun rang",
                 "image": "tovarlar/Koylaklar/Nmcha_qishkiy_100000_Zaytun_rang.jpg"
             }
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 44,
+        "id": 53,
         "category": "Ko'ylaklar",
         "name": "Qishki ko'ylak",
         "price": 100000,
@@ -788,11 +880,10 @@ const PRODUCTS_DATA = [
         ],
         "images": [
             "tovarlar/Koylaklar/Qishki_koylak_100000.jpg"
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 45,
+        "id": 54,
         "category": "Ko'ylaklar",
         "name": "Velikan vishibkali ko'ylak",
         "price": 135000,
@@ -814,11 +905,10 @@ const PRODUCTS_DATA = [
                 "color": "Bej (Qaymoqrang)",
                 "image": "tovarlar/Koylaklar/Velikan_vishibkali_koylak_135000_Bej_Qaymoqrang.jpg"
             }
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 46,
+        "id": 55,
         "category": "Parfyumeriya",
         "name": "3 in 1 PALETKA Bitta paletkada to liq makiyaj",
         "price": 40000,
@@ -827,11 +917,10 @@ const PRODUCTS_DATA = [
         "description": "✨ 3 in 1 PALETKA ✨\nBitta paletkada to'liq makiyaj! 💄\n\n1-qator: 👁️ 9 rangli TEN — mat + blestkali\n2-qator: 🌸 HAYLAYTER + RUMYANA — yuzga jilo beradi\n3-qator: 🧸 PUDRA — yuzni tekislaydi, makiyajni mustahkamlaydi\n\nAlohida-alohida sotib olish shart emas!\nSumkaga solib yurishga juda qulay, sayohatga ham zo'r!",
         "images": [
             "tovarlar/Parfyumeriya/3_in_1_PALETKA_Bitta_paletkada_to_liq_makiyaj__40000.jpg"
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 47,
+        "id": 56,
         "category": "Parfyumeriya",
         "name": "Amber s Secret",
         "price": 60000,
@@ -857,11 +946,10 @@ const PRODUCTS_DATA = [
                 "color": "Oq",
                 "image": "tovarlar/Parfyumeriya/Amber_s_Secret_60000_Oq.jpg"
             }
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 48,
+        "id": 57,
         "category": "Parfyumeriya",
         "name": "Dear Body",
         "price": 75000,
@@ -899,11 +987,10 @@ const PRODUCTS_DATA = [
                 "color": "Bardoviy",
                 "image": "tovarlar/Parfyumeriya/Dear_Body_75000_Bardoviy.jpg"
             }
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 49,
+        "id": 58,
         "category": "Parfyumeriya",
         "name": "Dezdarant",
         "price": 30000,
@@ -915,11 +1002,10 @@ const PRODUCTS_DATA = [
         ],
         "images": [
             "tovarlar/Parfyumeriya/Dezdarant_30000.jpg"
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 50,
+        "id": 59,
         "category": "Parfyumeriya",
         "name": "Feramon atir 10ml",
         "price": 19000,
@@ -931,11 +1017,10 @@ const PRODUCTS_DATA = [
         ],
         "images": [
             "tovarlar/Parfyumeriya/Feramon_atir_10ml_19000.jpg"
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 51,
+        "id": 60,
         "category": "Parfyumeriya",
         "name": "Feramonli atir",
         "price": 50000,
@@ -947,11 +1032,10 @@ const PRODUCTS_DATA = [
         ],
         "images": [
             "tovarlar/Parfyumeriya/Feramonli_atir_50000.jpg"
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 52,
+        "id": 61,
         "category": "Parfyumeriya",
         "name": "GABRINI Brow Fixing Gel Soap Effect",
         "price": 15000,
@@ -960,11 +1044,10 @@ const PRODUCTS_DATA = [
         "description": "Qoshingiz kun o'rtasida buzilib ketyaptimi?\n\nBu — GABRINI Brow Fixing Gel & Soap Effect. Qoshni shaklda ushlab turadigan tiniq gel.\n\nNimaga ishlatiladi?\nQoshni yuqoriga qarab tarab, kun bo'yi joyida turishi uchun. Sovun effekti bilan qosh yanada tartibli va qalin ko'rinadi.\n\nQanaqa ishlatiladi?\n1. Qoshingizni avval qosh kukuni yoki qalam bilan to'ldiring. 2. Keyin gel cho'tkasi bilan qoshni yuqoriga qarab tarang. 3. Shaklni yoqtirganingizcha to'g'rilang va qurishini kuting. 4. Kun davomida qayta surtishingiz shart emas.",
         "images": [
             "tovarlar/Parfyumeriya/GABRINI_Brow_Fixing_Gel_Soap_Effect_15000.jpg"
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 53,
+        "id": 62,
         "category": "Parfyumeriya",
         "name": "Guruch nabor",
         "price": 30000,
@@ -976,11 +1059,10 @@ const PRODUCTS_DATA = [
         ],
         "images": [
             "tovarlar/Parfyumeriya/Guruch_nabor_30000.jpg"
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 54,
+        "id": 63,
         "category": "Parfyumeriya",
         "name": "Huram gilinasi",
         "price": 30000,
@@ -989,24 +1071,22 @@ const PRODUCTS_DATA = [
         "description": "Ustara va og'riqsiz, uyda oson tozalashni xohlaysizmi?\n\nBu — PRENSES Hamam Otu, tuk to'kuvchi kukun.\n\nBu nima?\nSuv bilan aralashtirib ishlatiladigan kukun. Tukni ildizidan emas, teri yuzasidan yumshatib tozalashga yordam beradi.\n\nNimaga ishlatiladi?\nQo'l, oyoq va tana uchun. Ustara ishlatmoqchi bo'lmaganingizda, tez va silliq ko'rinish istaganingizda ishlatiladi.\n\nQanaqa ishlatiladi?\n1. Avval kichik joyda sinab ko'ring. Teriga mos kelmasa, ishlatmang. 2. Kerakli miqdorda kukunni ozgina suv bilan quyuq bo'tqa holiga kelguncha aralashtiring. 3. Tukli joyga yupqa qilib surting. 4. Qadoqdagi ko'rsatmadagi vaqtdan oshirmang, terini kuzating. 5. Vaqt tugagach, iliq suv bilan yaxshilab yuvib tashlang va terini namlang. 6. Yuzga, shikastlangan va qizarib turgan teriga surtmang.",
         "images": [
             "tovarlar/Parfyumeriya/Huram_gilinasi_30000.jpg"
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 55,
+        "id": 64,
         "category": "Parfyumeriya",
-        "name": "Kapsula 1 - ko'k 60 dona",
+        "name": "Kapsula 1 kok 60 dona",
         "price": 30000,
         "img": "tovarlar/Parfyumeriya/Kapsula_1_kok_60_dona_30000.jpg",
         "image": "tovarlar/Parfyumeriya/Kapsula_1_kok_60_dona_30000.jpg",
         "description": "🫧 Kir yuvish kapsulasi —  🫧\n\n8X tozalash kuchi! Dog'ni ketkazadi, rangni ochartiradi, hidi uzoq saqlanadi!\n\n✔️ Dog' ketkazuvchi\n✔️ Rangni himoya qiladi\n✔️ Uzoq saqlanadigan tozalik hidi\n✔️ Ishlatishi oson — 1 ta kapsula yetarli",
         "images": [
             "tovarlar/Parfyumeriya/Kapsula_1_kok_60_dona_30000.jpg"
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 56,
+        "id": 65,
         "category": "Parfyumeriya",
         "name": "Kapsula 2 - pushti 60 dona",
         "price": 30000,
@@ -1015,11 +1095,10 @@ const PRODUCTS_DATA = [
         "description": "5 IN 1 — Atirgul hidi kapsula \n\nKirlaringiz endi atirguldek hidlanadi! \n5 ta vazifani bitta kapsula bajaradi!\n\n✔️ Tozalaydi\n✔️ Yumshatadi\n✔️ Hid beradi\n✔️ Dog' ketkazadi\n✔️ Rangni saqlaydi",
         "images": [
             "tovarlar/Parfyumeriya/Kapsula_2__pushti_60_dona_30000.jpg"
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 57,
+        "id": 66,
         "category": "Parfyumeriya",
         "name": "Kitobli ten - rtancha",
         "price": 40000,
@@ -1028,11 +1107,10 @@ const PRODUCTS_DATA = [
         "description": "Bitta paletka bilan butun makiyajni tugatmoqchimisiz?\n\nBu — Mocallure Butterfly Beauty Makeup Kit. Kapalakli pushti qutida keladigan to'liq makiyaj to'plami.\n\nIchida nima bor?\nOynak, 2 ta rumyana, 3 ta ko'z soyasi, 4 ta lab bo'yog'i — jami bitta paletkada.\n\nNimaga ishlatiladi?\nKundalik va bayram makiyaji uchun. Ko'z soyasi — ko'zga rang berish uchun. Rumyana — yuzga tetiklik berish uchun. Lab bo'yog'i — labga rang berish uchun. Hamma narsa bitta joyda, sumkada olib yurishga juda qulay.",
         "images": [
             "tovarlar/Parfyumeriya/Kitobli_ten__rtancha_40000.jpg"
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 58,
+        "id": 67,
         "category": "Parfyumeriya",
         "name": "Kitobli tenlar",
         "price": 35000,
@@ -1042,11 +1120,10 @@ const PRODUCTS_DATA = [
         "images": [
             "tovarlar/Parfyumeriya/Kitobli_tenlar_35000_1795943371404686700.jpg",
             "tovarlar/Parfyumeriya/Kitobli_tenlar_35000_1795943371404686700_2.jpg"
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 59,
+        "id": 68,
         "category": "Parfyumeriya",
         "name": "Lamsa lasion",
         "price": 30000,
@@ -1058,11 +1135,10 @@ const PRODUCTS_DATA = [
         ],
         "images": [
             "tovarlar/Parfyumeriya/Lamsa_lasion_30000.jpg"
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 60,
+        "id": 69,
         "category": "Parfyumeriya",
         "name": "M Tanalka",
         "price": 20000,
@@ -1071,27 +1147,10 @@ const PRODUCTS_DATA = [
         "description": "MEIDIAN Tonalniy — 30g\nYuzni tekislaydi, dog'larni yopadi, tabiiy ko'rinadi!",
         "images": [
             "tovarlar/Parfyumeriya/M_Tanalka_20000.jpg"
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 61,
-        "category": "Parfyumeriya",
-        "name": "Makyaj sprey",
-        "price": 60000,
-        "img": "tovarlar/Parfyumeriya/Makyaj_sprey_60000.jpg",
-        "image": "tovarlar/Parfyumeriya/Makyaj_sprey_60000.jpg",
-        "description": "Makiyajingiz soat 12 da ham ertalabdagidek turishini xohlaysizmi?\n\nBu — AIR BRUSH Setting Spray. Makiyajni qulflaydigan sprey. Ikkita turi bor. Farqini bilib olib, o'zingizga mosini tanlang.\n\n1. MATTE BLUR — binafsha qutilisi\nKimga mos? Yog'li va aralash teri uchun.\nNima beradi? Yuzdagi porlashni yo'qotadi, mat ko'rinish beradi, teshikchalarni xiralashtirib ko'rsatadi.\nQachon oling? Issiq kunda, uzoq tadbirda, yuzingiz tez porlab ketadigan bo'lsa.",
-        "sizes": [
-            "120ml"
-        ],
-        "images": [
-            "tovarlar/Parfyumeriya/Makyaj_sprey_60000.jpg"
-        ],
-        "qoldiq": 1
-    },
-    {
-        "id": 62,
+        "id": 70,
         "category": "Parfyumeriya",
         "name": "Makyaj sprey 2",
         "price": 60000,
@@ -1103,11 +1162,25 @@ const PRODUCTS_DATA = [
         ],
         "images": [
             "tovarlar/Parfyumeriya/Makyaj_sprey_2_60000.jpg"
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 63,
+        "id": 71,
+        "category": "Parfyumeriya",
+        "name": "Makyaj sprey",
+        "price": 60000,
+        "img": "tovarlar/Parfyumeriya/Makyaj_sprey_60000.jpg",
+        "image": "tovarlar/Parfyumeriya/Makyaj_sprey_60000.jpg",
+        "description": "Makiyajingiz soat 12 da ham ertalabdagidek turishini xohlaysizmi?\n\nBu — AIR BRUSH Setting Spray. Makiyajni qulflaydigan sprey. Ikkita turi bor. Farqini bilib olib, o'zingizga mosini tanlang.\n\n1. MATTE BLUR — binafsha qutilisi\nKimga mos? Yog'li va aralash teri uchun.\nNima beradi? Yuzdagi porlashni yo'qotadi, mat ko'rinish beradi, teshikchalarni xiralashtirib ko'rsatadi.\nQachon oling? Issiq kunda, uzoq tadbirda, yuzingiz tez porlab ketadigan bo'lsa.",
+        "sizes": [
+            "120ml"
+        ],
+        "images": [
+            "tovarlar/Parfyumeriya/Makyaj_sprey_60000.jpg"
+        ]
+    },
+    {
+        "id": 72,
         "category": "Parfyumeriya",
         "name": "Niqob",
         "price": 50000,
@@ -1119,11 +1192,10 @@ const PRODUCTS_DATA = [
         ],
         "images": [
             "tovarlar/Parfyumeriya/Niqob_50000.jpg"
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 64,
+        "id": 73,
         "category": "Parfyumeriya",
         "name": "Peeling geli 1",
         "price": 32000,
@@ -1135,11 +1207,10 @@ const PRODUCTS_DATA = [
         ],
         "images": [
             "tovarlar/Parfyumeriya/Peeling_geli_1_32000.jpg"
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 65,
+        "id": 74,
         "category": "Parfyumeriya",
         "name": "Peeling geli 2",
         "price": 32000,
@@ -1151,11 +1222,10 @@ const PRODUCTS_DATA = [
         ],
         "images": [
             "tovarlar/Parfyumeriya/Peeling_geli_2_32000.jpg"
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 66,
+        "id": 75,
         "category": "Parfyumeriya",
         "name": "Peeling geli 3",
         "price": 32000,
@@ -1167,11 +1237,10 @@ const PRODUCTS_DATA = [
         ],
         "images": [
             "tovarlar/Parfyumeriya/Peeling_geli_3_32000.jpg"
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 67,
+        "id": 76,
         "category": "Parfyumeriya",
         "name": "Pink gel dushi",
         "price": 35000,
@@ -1180,11 +1249,10 @@ const PRODUCTS_DATA = [
         "description": "Gel-dush shimmer — Pink Passion\nYumshoq ko'pikli, terini quritmaydi. Yuvilgandan keyin terida yengil yaltiroq va mayin hid qoladi.",
         "images": [
             "tovarlar/Parfyumeriya/Pink_gel_dushi_35000.jpg"
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 68,
+        "id": 77,
         "category": "Parfyumeriya",
         "name": "Pink skrab",
         "price": 35000,
@@ -1193,11 +1261,10 @@ const PRODUCTS_DATA = [
         "description": "Skrab-shimmer — Pink Passion\nTeri yuzasini muloyim tozalaydi, silliq qiladi. Dushdan keyin teri yumshoq, tekis va yaltiroq ko'rinadi.",
         "images": [
             "tovarlar/Parfyumeriya/Pink_skrab_35000.jpg"
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 69,
+        "id": 78,
         "category": "Parfyumeriya",
         "name": "Pink smuzi krem",
         "price": 35000,
@@ -1206,11 +1273,10 @@ const PRODUCTS_DATA = [
         "description": "Smuzi-krem / Losyon — Pink Passion\nQuyulgan krem tekstura. Terini namlaydi, yumshatadi. Kundalik parvarish uchun — qo'l, yelka, oyoqqa mos.",
         "images": [
             "tovarlar/Parfyumeriya/Pink_smuzi_krem_35000.jpg"
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 70,
+        "id": 79,
         "category": "Parfyumeriya",
         "name": "Pink sprey shimmer",
         "price": 35000,
@@ -1219,11 +1285,10 @@ const PRODUCTS_DATA = [
         "description": "Sprey-shimmer — Pink Passion\nTana uchun yengil sprey. Tez singadi, yopishmaydi. Teri va kiyimda yengil yaltiroq + mayin hid qoldiradi.",
         "images": [
             "tovarlar/Parfyumeriya/Pink_sprey_shimmer_35000.jpg"
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 71,
+        "id": 80,
         "category": "Parfyumeriya",
         "name": "Qosh teni",
         "price": 15000,
@@ -1242,11 +1307,10 @@ const PRODUCTS_DATA = [
                 "color": "Jigarrang",
                 "image": "tovarlar/Parfyumeriya/Qosh_teni_15000_Jigarrang.jpg"
             }
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 72,
+        "id": 81,
         "category": "Parfyumeriya",
         "name": "Qosh va koz geli",
         "price": 20000,
@@ -1255,11 +1319,10 @@ const PRODUCTS_DATA = [
         "description": "Ko'zingizni bir chiziq bilan ham chiroyli, ham ifodali qilib ko'rsatmoqchimisiz?\n\nBu — OADSO Eye Studio 24 soatlik gel ko'z qalam to'plami.\n\nBu nima?\nQutida 2 ta gel ko'z qalam bor: qora va jigarrang. Yonida 2 ta maxsus cho'tka ham bor.\n\nNimaga ishlatiladi?\nKo'zning yuqori qovoq chizig'ini chizish uchun. Qora rangi — tiniq va kechki ko'rinish uchun. Jigarrang rangi — yumshoq va kundalik ko'rinish uchun.",
         "images": [
             "tovarlar/Parfyumeriya/Qosh_va_koz_geli_20000.jpg"
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 73,
+        "id": 82,
         "category": "Parfyumeriya",
         "name": "SPF - 50",
         "price": 50000,
@@ -1268,11 +1331,10 @@ const PRODUCTS_DATA = [
         "description": "SPF 50+ PA+++\nFlower-Art Moisture Foundation + Hyaluronic Sun Gel\nHam tonalniy, ham quyoshdan himoya — 2 in 1!",
         "images": [
             "tovarlar/Parfyumeriya/SPF___50_50000.jpg"
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 74,
+        "id": 83,
         "category": "Parfyumeriya",
         "name": "Tush 1 - Bejviy rangli",
         "price": 15000,
@@ -1281,11 +1343,10 @@ const PRODUCTS_DATA = [
         "description": "Tabiiy ko'rinishni yoqtiradiganlar uchun! Kipriklarni birma-bir ajratib, yengil hajm beradi. Kundalik makiyaj uchun ideal. To'kilmaydi, yopishmaydi.",
         "images": [
             "tovarlar/Parfyumeriya/Tush_1___Bejviy_rangli_15000.jpg"
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 75,
+        "id": 84,
         "category": "Parfyumeriya",
         "name": "Tush 2 - Sky - Pushti",
         "price": 15000,
@@ -1294,11 +1355,10 @@ const PRODUCTS_DATA = [
         "description": "Trenddagi Sky High! Kipriklarni ildizidan ko'tarib, osmonga qaratgandek uzun ko'rsatadi. Yengil tekstura, maksimal uzunlik. Hamma qidirayotgan tush!",
         "images": [
             "tovarlar/Parfyumeriya/Tush_2___Sky__Pushti_15000.jpg"
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 76,
+        "id": 85,
         "category": "Parfyumeriya",
         "name": "Tush 3 - kulrang",
         "price": 20000,
@@ -1307,11 +1367,10 @@ const PRODUCTS_DATA = [
         "description": "Uzaytiruvchi effekt! Prossone Rose — kipriklarni cho'zib, uzun va chiroyli ko'rsatadi. Kun bo'yi turadi, to'kilmaydi.",
         "images": [
             "tovarlar/Parfyumeriya/Tush_3___kulrang_20000.jpg"
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 77,
+        "id": 86,
         "category": "Parfyumeriya",
         "name": "Tush 4 - Tilarang",
         "price": 20000,
@@ -1320,11 +1379,10 @@ const PRODUCTS_DATA = [
         "description": "Qop-qora, dramatik ko'rinish! Sheglam Snail — kipriklarni qalinlashtirib, super qora rang beradi. Kechki makiyaj va hajmni sevuvchilar uchun top tanlov.",
         "images": [
             "tovarlar/Parfyumeriya/Tush_4___Tilarang_20000.jpg"
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 78,
+        "id": 87,
         "category": "Parfyumeriya",
         "name": "Yara feramonli atir",
         "price": 50000,
@@ -1346,11 +1404,10 @@ const PRODUCTS_DATA = [
                 "color": "Sariq",
                 "image": "tovarlar/Parfyumeriya/Yara_feramonli_atir_50000_Sariq.jpg"
             }
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 79,
+        "id": 88,
         "category": "Parfyumeriya",
         "name": "YUM YUM OLIVE DORRIS",
         "price": 100000,
@@ -1363,11 +1420,10 @@ const PRODUCTS_DATA = [
         "images": [
             "tovarlar/Parfyumeriya/YUM_YUM_OLIVE_DORRIS__100000.jpg",
             "tovarlar/Parfyumeriya/YUM_YUM_OLIVE_DORRIS__100000_2.jpg"
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 80,
+        "id": 89,
         "category": "Parfyumeriya",
         "name": "ZARA BLOOM ORCHID",
         "price": 100000,
@@ -1379,13 +1435,12 @@ const PRODUCTS_DATA = [
         ],
         "images": [
             "tovarlar/Parfyumeriya/ZARA_BLOOM_ORCHID__100000.jpg"
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 81,
+        "id": 90,
         "category": "Pastel",
-        "name": "Pastel 1 - Bambuk",
+        "name": "Pastel 1 Bambuk",
         "price": 69000,
         "img": "tovarlar/Pastel/Pastel_1_Bambuk_69000.jpg",
         "image": "tovarlar/Pastel/Pastel_1_Bambuk_69000.jpg",
@@ -1398,13 +1453,12 @@ const PRODUCTS_DATA = [
             "tovarlar/Pastel/Pastel_1_Bambuk_69000_2.jpg",
             "tovarlar/Pastel/Pastel_1_Bambuk_69000_3.jpg",
             "tovarlar/Pastel/Pastel_1_Bambuk_69000_4.jpg"
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 82,
+        "id": 91,
         "category": "Pastel",
-        "name": "Pastel 2 - Bambuk",
+        "name": "Pastel 2 Bambuk",
         "price": 69000,
         "img": "tovarlar/Pastel/Pastel_2_Bambuk_69000.jpg",
         "image": "tovarlar/Pastel/Pastel_2_Bambuk_69000.jpg",
@@ -1417,13 +1471,12 @@ const PRODUCTS_DATA = [
             "tovarlar/Pastel/Pastel_2_Bambuk_69000_2.jpg",
             "tovarlar/Pastel/Pastel_2_Bambuk_69000_3.jpg",
             "tovarlar/Pastel/Pastel_2_Bambuk_69000_4.jpg"
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 83,
+        "id": 92,
         "category": "Pastel",
-        "name": "Pastel 3 - Bambuk",
+        "name": "Pastel 3 Bambuk",
         "price": 69000,
         "img": "tovarlar/Pastel/Pastel_3_Bambuk_69000.jpg",
         "image": "tovarlar/Pastel/Pastel_3_Bambuk_69000.jpg",
@@ -1436,13 +1489,48 @@ const PRODUCTS_DATA = [
             "tovarlar/Pastel/Pastel_3_Bambuk_69000_2.jpg",
             "tovarlar/Pastel/Pastel_3_Bambuk_69000_3.jpg",
             "tovarlar/Pastel/Pastel_3_Bambuk_69000_4.jpg"
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 84,
+        "id": 93,
         "category": "Pastel",
-        "name": "Pastel 4 - Bambuk",
+        "name": "Pastel 4 - Bambuk 60000",
+        "price": 5,
+        "img": "tovarlar/Pastel/Pastel_4___Bambuk_60000_5.jpg",
+        "image": "tovarlar/Pastel/Pastel_4___Bambuk_60000_5.jpg",
+        "description": "2 tal yostiq navichka va Pastel\n\nO'zingizga ham, sovg'aga ham olsangiz bo'ladi — ochib ko'rsangiz uyat bo'lmaydi!",
+        "sizes": [
+            "2-kishilik (200x220)"
+        ],
+        "images": [
+            "tovarlar/Pastel/Pastel_4___Bambuk_60000_5.jpg",
+            "tovarlar/Pastel/Pastel_4___Bambuk_60000_5_2.jpg",
+            "tovarlar/Pastel/Pastel_4___Bambuk_60000_5_3.jpg",
+            "tovarlar/Pastel/Pastel_4___Bambuk_60000_5_4.jpg"
+        ]
+    },
+    {
+        "id": 94,
+        "category": "Pastel",
+        "name": "Pastel 4 Bambuk",
+        "price": 69000,
+        "img": "tovarlar/Pastel/Pastel_4_Bambuk_69000.jpg",
+        "image": "tovarlar/Pastel/Pastel_4_Bambuk_69000.jpg",
+        "description": "2 tal yostiq navichka va Pastel\n\nO'zingizga ham, sovg'aga ham olsangiz bo'ladi — ochib ko'rsangiz uyat bo'lmaydi!",
+        "sizes": [
+            "2-kishilik (200x220)"
+        ],
+        "images": [
+            "tovarlar/Pastel/Pastel_4_Bambuk_69000.jpg",
+            "tovarlar/Pastel/Pastel_4_Bambuk_69000_2.jpg",
+            "tovarlar/Pastel/Pastel_4_Bambuk_69000_3.jpg",
+            "tovarlar/Pastel/Pastel_4_Bambuk_69000_4.jpg"
+        ]
+    },
+    {
+        "id": 95,
+        "category": "Pastel",
+        "name": "Pastel 5 Bambuk",
         "price": 69000,
         "img": "tovarlar/Pastel/Pastel_5_Bambuk_69000.jpg",
         "image": "tovarlar/Pastel/Pastel_5_Bambuk_69000.jpg",
@@ -1451,61 +1539,67 @@ const PRODUCTS_DATA = [
             "2-kishilik (200x220)"
         ],
         "images": [
-            "tovarlar/Pastel/Pastel_5_Bambuk_69000.jpg"
-        ],
-        "qoldiq": 1
+            "tovarlar/Pastel/Pastel_5_Bambuk_69000.jpg",
+            "tovarlar/Pastel/Pastel_5_Bambuk_69000_2.jpg",
+            "tovarlar/Pastel/Pastel_5_Bambuk_69000_3.jpg",
+            "tovarlar/Pastel/Pastel_5_Bambuk_69000_4.jpg"
+        ]
     },
     {
-        "id": 85,
+        "id": 96,
         "category": "Pastel",
-        "name": "Pastel 5 - Bambuk",
-        "price": 69000,
-        "img": "tovarlar/Pastel/Pastel_4_Bambuk__69000.jpg",
-        "image": "tovarlar/Pastel/Pastel_4_Bambuk__69000.jpg",
-        "description": "2 tal yostiq navichka va Pastel\n\nO'zingizga ham, sovg'aga ham olsangiz bo'ladi — ochib ko'rsangiz uyat bo'lmaydi!",
+        "name": "Pastel - 4",
+        "price": 249000,
+        "img": "tovarlar/Pastel/Pastel___4_249000.jpg",
+        "image": "tovarlar/Pastel/Pastel___4_249000.jpg",
+        "description": "Yotoqxonangizga chiroy va qulaylik olib kiradigan choyshab to'plami.\n\nBu to'plam — uxlash uchun ham, xonangizni chiroyli ko'rsatish uchun ham mo'ljallangan. Yumshoq matosi tanangizga yoqimli tegadi, terni tortadi, uyqungizni yanada sokin qiladi.\n\nTo'plam tarkibi:\nChoyshab, ko'rpa jildi va yostiq jildlari.\n\nFarqi nimada?\nNaqshi o'chmaydi, rangi o'zgarib ketmaydi, matosi yuvilganda ham shaklini yo'qotmaydi. Har bir naqsh alohida tanlangan",
+        "sizes": [
+            "2-kishilik (200x220)"
+        ],
         "images": [
-            "tovarlar/Pastel/Pastel_4_Bambuk__69000.jpg"
-        ],
-        "qoldiq": 1
+            "tovarlar/Pastel/Pastel___4_249000.jpg",
+            "tovarlar/Pastel/Pastel___4_249000_2.jpg",
+            "tovarlar/Pastel/Pastel___4_249000_3.jpg"
+        ]
     },
     {
-        "id": 86,
+        "id": 97,
         "category": "Pastel",
-        "name": "Yostiq 1 - Aloe Vera Yashil",
+        "name": "Yostiq - Aloe Vera Yashil",
         "price": 160000,
         "img": "tovarlar/Pastel/Yostiq___Aloe_Vera_Yashil_160000.jpg",
         "image": "tovarlar/Pastel/Yostiq___Aloe_Vera_Yashil_160000.jpg",
+        "description": "Yostiq — 2 ta to'plamda. Yumshoq, qulay, 50x70. Qodirov's Handmade.",
         "images": [
             "tovarlar/Pastel/Yostiq___Aloe_Vera_Yashil_160000.jpg"
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 87,
+        "id": 98,
         "category": "Pastel",
-        "name": "Yostiq 2 - Deep Sleep Kok",
+        "name": "Yostiq - Deep Sleep Kok",
         "price": 140000,
         "img": "tovarlar/Pastel/Yostiq___Deep_Sleep_Kok_140000.jpg",
         "image": "tovarlar/Pastel/Yostiq___Deep_Sleep_Kok_140000.jpg",
+        "description": "Yostiq — 2 ta to'plamda. Yumshoq, qulay, 50x70. Qodirov's Handmade.",
         "images": [
             "tovarlar/Pastel/Yostiq___Deep_Sleep_Kok_140000.jpg"
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 88,
+        "id": 99,
         "category": "Pastel",
-        "name": "Yostiq 3 - Fashion Pillow Tovus patli",
+        "name": "Yostiq - Fashion Pillow Tovus patli",
         "price": 140000,
         "img": "tovarlar/Pastel/Yostiq___Fashion_Pillow_Tovus_patli_140000.jpg",
         "image": "tovarlar/Pastel/Yostiq___Fashion_Pillow_Tovus_patli_140000.jpg",
+        "description": "Yostiq — 2 ta to'plamda. Yumshoq, qulay, 50x70. Qodirov's Handmade.",
         "images": [
             "tovarlar/Pastel/Yostiq___Fashion_Pillow_Tovus_patli_140000.jpg"
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 89,
+        "id": 100,
         "category": "Penuar",
         "name": "Body 1",
         "price": 50000,
@@ -1517,11 +1611,10 @@ const PRODUCTS_DATA = [
         ],
         "images": [
             "tovarlar/Penuar/Body_1_50000.jpg"
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 90,
+        "id": 101,
         "category": "Penuar",
         "name": "Body 2",
         "price": 50000,
@@ -1533,11 +1626,10 @@ const PRODUCTS_DATA = [
         ],
         "images": [
             "tovarlar/Penuar/Body_2_50000.jpg"
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 91,
+        "id": 102,
         "category": "Penuar",
         "name": "Body 3",
         "price": 50000,
@@ -1550,11 +1642,10 @@ const PRODUCTS_DATA = [
         "images": [
             "tovarlar/Penuar/Body_3_50000.jpg",
             "tovarlar/Penuar/Body_3_50000_2.jpg"
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 92,
+        "id": 103,
         "category": "Penuar",
         "name": "Body 4",
         "price": 50000,
@@ -1566,11 +1657,10 @@ const PRODUCTS_DATA = [
         ],
         "images": [
             "tovarlar/Penuar/Body_4_50000.jpg"
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 93,
+        "id": 104,
         "category": "Penuar",
         "name": "Penuar 1",
         "price": 80000,
@@ -1583,11 +1673,10 @@ const PRODUCTS_DATA = [
         "images": [
             "tovarlar/Penuar/Penuar_1_80000.jpg",
             "tovarlar/Penuar/Penuar_1_80000_2.jpg"
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 94,
+        "id": 105,
         "category": "Penuar",
         "name": "Penuar 2",
         "price": 80000,
@@ -1600,11 +1689,10 @@ const PRODUCTS_DATA = [
         "images": [
             "tovarlar/Penuar/Penuar_2_80000.jpg",
             "tovarlar/Penuar/Penuar_2_80000_2.jpg"
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 95,
+        "id": 106,
         "category": "Penuar",
         "name": "Penuar 3",
         "price": 80000,
@@ -1616,11 +1704,10 @@ const PRODUCTS_DATA = [
         ],
         "images": [
             "tovarlar/Penuar/Penuar_3_80000.jpg"
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 96,
+        "id": 107,
         "category": "Penuar",
         "name": "Penuar 4",
         "price": 60000,
@@ -1642,11 +1729,10 @@ const PRODUCTS_DATA = [
                 "color": "Qora",
                 "image": "tovarlar/Penuar/Penuar_4_60000_Qora.jpg"
             }
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 97,
+        "id": 108,
         "category": "Penuar",
         "name": "Penuar 5",
         "price": 60000,
@@ -1667,11 +1753,10 @@ const PRODUCTS_DATA = [
                 "color": "Oq",
                 "image": "tovarlar/Penuar/Penuar_5_60000_Oq.jpg"
             }
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 98,
+        "id": 109,
         "category": "Penuar",
         "name": "Penuar 6 - oldi zanjirli",
         "price": 60000,
@@ -1689,11 +1774,10 @@ const PRODUCTS_DATA = [
                 "color": "Qora",
                 "image": "tovarlar/Penuar/Penuar_6__oldi_zanjirli__60000_Qora.jpg"
             }
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 99,
+        "id": 110,
         "category": "Penuar",
         "name": "Penuar 7 - mayda gulli",
         "price": 80000,
@@ -1712,11 +1796,10 @@ const PRODUCTS_DATA = [
         ],
         "images": [
             "tovarlar/Penuar/Penuar_7___mayda_gulli_80000.jpg"
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 100,
+        "id": 111,
         "category": "Penuar",
         "name": "Penuar 8 - orqasi zanjirli",
         "price": 99000,
@@ -1725,11 +1808,10 @@ const PRODUCTS_DATA = [
         "description": "• Rang: Qora 🖤\n • Dizayn: Orqa qismi ochiq, oltin zanjirli \n• Mato: Yumshoq, qulay\n • Bichim: Uzun, tanaga mos • O'lcham: S, M, L, XL\n • Brend: Qodirov's Handmade",
         "images": [
             "tovarlar/Penuar/Penuar_8___orqasi_zanjirli_99000.jpg"
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 101,
+        "id": 112,
         "category": "Penuar",
         "name": "Penuar 9",
         "price": 60000,
@@ -1747,13 +1829,12 @@ const PRODUCTS_DATA = [
                 "color": "Bardoviy",
                 "image": "tovarlar/Penuar/Penuar_9_60000_Bardoviy.jpg"
             }
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 102,
+        "id": 113,
         "category": "Pijamalar",
-        "name": "Pijama 1 - Love 3 tali ",
+        "name": "Love 3tali pijama",
         "price": 99000,
         "img": "tovarlar/Pijama/Love_3tali_pijama_99000.jpg",
         "image": "tovarlar/Pijama/Love_3tali_pijama_99000.jpg",
@@ -1763,13 +1844,12 @@ const PRODUCTS_DATA = [
         ],
         "images": [
             "tovarlar/Pijama/Love_3tali_pijama_99000.jpg"
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 103,
+        "id": 114,
         "category": "Pijamalar",
-        "name": "Pijama 2 - Momiq bantili",
+        "name": "Momiq bantili",
         "price": 99000,
         "img": "tovarlar/Pijama/Momiq_bantili_99000.jpg",
         "image": "tovarlar/Pijama/Momiq_bantili_99000.jpg",
@@ -1801,13 +1881,12 @@ const PRODUCTS_DATA = [
                 "color": "Bardoviy",
                 "image": "tovarlar/Pijama/Momiq_bantili_99000_Bardoviy.jpg"
             }
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 104,
+        "id": 115,
         "category": "Pijamalar",
-        "name": "Pijama 3 - Momiq pijama",
+        "name": "Momiq pijama 1",
         "price": 99000,
         "img": "tovarlar/Pijama/Momiq_pijama_1_99000.jpg",
         "image": "tovarlar/Pijama/Momiq_pijama_1_99000.jpg",
@@ -1817,13 +1896,12 @@ const PRODUCTS_DATA = [
         ],
         "images": [
             "tovarlar/Pijama/Momiq_pijama_1_99000.jpg"
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 105,
+        "id": 116,
         "category": "Pijamalar",
-        "name": "Pijama 4 - 3 tali",
+        "name": "Pijama 1 - 3 tali",
         "price": 99000,
         "img": "tovarlar/Pijama/Pijama_1___3_tali_99000.jpg",
         "image": "tovarlar/Pijama/Pijama_1___3_tali_99000.jpg",
@@ -1847,13 +1925,12 @@ const PRODUCTS_DATA = [
                 "color": "Qizil",
                 "image": "tovarlar/Pijama/Pijama_1___3_tali_99000_Qizil.jpg"
             }
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 106,
+        "id": 117,
         "category": "Pijamalar",
-        "name": "Pijama 5 - Balshimerka",
+        "name": "Pijama 3 - Balshimerka",
         "price": 120000,
         "img": "tovarlar/Pijama/Pijama_3___Balshimerka_120000.jpg",
         "image": "tovarlar/Pijama/Pijama_3___Balshimerka_120000.jpg",
@@ -1877,13 +1954,12 @@ const PRODUCTS_DATA = [
                 "color": "Oq",
                 "image": "tovarlar/Pijama/Pijama_3___Balshimerka_120000_Oq.jpg"
             }
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 107,
+        "id": 118,
         "category": "Pijamalar",
-        "name": "Pijama 6 - Yengi uzun",
+        "name": "Pijama yengi uzun 1",
         "price": 99000,
         "img": "tovarlar/Pijama/Pijama_yengi_uzun_1_99000.jpg",
         "image": "tovarlar/Pijama/Pijama_yengi_uzun_1_99000.jpg",
@@ -1893,13 +1969,12 @@ const PRODUCTS_DATA = [
         ],
         "images": [
             "tovarlar/Pijama/Pijama_yengi_uzun_1_99000.jpg"
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 108,
+        "id": 119,
         "category": "Pijamalar",
-        "name": "Pijama 7 - Velvet Premium Collection",
+        "name": "Velvet pijama Premium Collection",
         "price": 99000,
         "img": "tovarlar/Pijama/Velvet_pijama_Premium_Collection__99000.jpg",
         "image": "tovarlar/Pijama/Velvet_pijama_Premium_Collection__99000.jpg",
@@ -1923,13 +1998,12 @@ const PRODUCTS_DATA = [
                 "color": "Qizil",
                 "image": "tovarlar/Pijama/Velvet_pijama_Premium_Collection__99000_Qizil.jpg"
             }
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 109,
+        "id": 120,
         "category": "Pijamalar",
-        "name": "Pijama 8 - Yengi kalta",
+        "name": "Yengi kalta pijama 2",
         "price": 99000,
         "img": "tovarlar/Pijama/Yengi_kalta_pijama_2_99000.jpg",
         "image": "tovarlar/Pijama/Yengi_kalta_pijama_2_99000.jpg",
@@ -1949,13 +2023,12 @@ const PRODUCTS_DATA = [
                 "color": "Qizil",
                 "image": "tovarlar/Pijama/Yengi_kalta_pijama_2_99000_Qizil.jpg"
             }
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 110,
+        "id": 121,
         "category": "Pijamalar",
-        "name": "Pijama 9 - Yengi kalta",
+        "name": "Yengi kalta pijama",
         "price": 60000,
         "img": "tovarlar/Pijama/Yengi_kalta_pijama_60000.jpg",
         "image": "tovarlar/Pijama/Yengi_kalta_pijama_60000.jpg",
@@ -1979,13 +2052,12 @@ const PRODUCTS_DATA = [
                 "color": "Bardoviy",
                 "image": "tovarlar/Pijama/Yengi_kalta_pijama_60000_Bardoviy.jpg"
             }
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 111,
+        "id": 122,
         "category": "Pijamalar",
-        "name": "Pijama 10 - Yengi uzun",
+        "name": "Yengi uzun pijama 2",
         "price": 99000,
         "img": "tovarlar/Pijama/Yengi_uzun_pijama_2_99000.jpg",
         "image": "tovarlar/Pijama/Yengi_uzun_pijama_2_99000.jpg",
@@ -1995,13 +2067,12 @@ const PRODUCTS_DATA = [
         ],
         "images": [
             "tovarlar/Pijama/Yengi_uzun_pijama_2_99000.jpg"
-        ],
-        "qoldiq": 1
+        ]
     },
     {
-        "id": 112,
+        "id": 123,
         "category": "Pijamalar",
-        "name": "Pijama 11 - Yengi uzun",
+        "name": "Yengi uzun pijama",
         "price": 99000,
         "img": "tovarlar/Pijama/Yengi_uzun_pijama_99000.jpg",
         "image": "tovarlar/Pijama/Yengi_uzun_pijama_99000.jpg",
@@ -2011,152 +2082,7 @@ const PRODUCTS_DATA = [
         ],
         "images": [
             "tovarlar/Pijama/Yengi_uzun_pijama_99000.jpg"
-        ],
-        "qoldiq": 1
-    },
-    {
-        "id": 113,
-        "category": "To'plamlar",
-        "name": "Nabor 1",
-        "price": 99000,
-        "img": "tovarlar/To_plam/Nabor_1_99000_1795969502273431800.jpg",
-        "image": "tovarlar/To_plam/Nabor_1_99000_1795969502273431800.jpg",
-        "description": "2 kishilik pastel to'plam. Material — Xitoy palant, yumshoq va silliq.\n\nTo'plamda: penuvar + mers tursik.\n\nSovg'a sifatida feromon atir qo'shib beriladi.",
-        "sizes": [
-            "Standart 44-52"
-        ],
-        "images": [
-            "tovarlar/To_plam/Nabor_1_99000_1795969502273431800.jpg"
-        ],
-        "qoldiq": 1
-    },
-    {
-        "id": 114,
-        "category": "To'plamlar",
-        "name": "Nabor 2",
-        "price": 99000,
-        "img": "tovarlar/To_plam/Nabor_2_99000.jpg",
-        "image": "tovarlar/To_plam/Nabor_2_99000.jpg",
-        "description": "2 kishilik pastel to'plam. Material — Xitoy palant, yumshoq va silliq.\n\nTo'plamda: penuvar + mers tursik.\n (Yoki bodiy )\nSovg'a sifatida feromon atir qo'shib beriladi.",
-        "sizes": [
-            "Standart 44-54"
-        ],
-        "images": [
-            "tovarlar/To_plam/Nabor_2_99000.jpg"
-        ],
-        "qoldiq": 1
-    },
-    {
-        "id": 115,
-        "category": "To'plamlar",
-        "name": "Nabor 3",
-        "price": 99000,
-        "img": "tovarlar/To_plam/Nabor_3_99000.jpg",
-        "image": "tovarlar/To_plam/Nabor_3_99000.jpg",
-        "description": "2 kishilik pastel to'plam. Material — Xitoy palant, yumshoq va silliq.\n\nTo'plamda: penuvar + mers tursik.\nYoki bodiy\n\nSovg'a sifatida feromon atir qo'shib beriladi.",
-        "sizes": [
-            "Standart 44-54"
-        ],
-        "images": [
-            "tovarlar/To_plam/Nabor_3_99000.jpg"
-        ],
-        "qoldiq": 1
-    },
-    {
-        "id": 116,
-        "category": "To'plamlar",
-        "name": "Nabor 4",
-        "price": 99000,
-        "img": "tovarlar/To_plam/Nabor_4_99000.jpg",
-        "image": "tovarlar/To_plam/Nabor_4_99000.jpg",
-        "description": "2 kishilik pastel to'plam. Material — Xitoy palant, yumshoq va silliq.\n\nTo'plamda:hb pijama yoki penuvar + mers tursik yoki bodiy\n\n\nSovg'a sifatida feromon atir 1ta qo'shib beriladi.",
-        "sizes": [
-            "Standart 44-54"
-        ],
-        "images": [
-            "tovarlar/To_plam/Nabor_4_99000.jpg"
-        ],
-        "qoldiq": 1
-    },
-    {
-        "id": 117,
-        "category": "To'plamlar",
-        "name": "Nabor 5",
-        "price": 99000,
-        "img": "tovarlar/To_plam/Nabor_5_99000.jpg",
-        "image": "tovarlar/To_plam/Nabor_5_99000.jpg",
-        "description": "2 kishilik pastel to'plam. Material — Xitoy palant, yumshoq va silliq.\n\nTo'plamda: penuvar + mers tursik.\nYoki bodiy \n\nSovg'a sifatida feromon atir qo'shib beriladi.",
-        "sizes": [
-            "Standart 44-54"
-        ],
-        "images": [
-            "tovarlar/To_plam/Nabor_5_99000.jpg"
-        ],
-        "qoldiq": 1
-    },
-    {
-        "id": 118,
-        "category": "To'plamlar",
-        "name": "Nabor 6",
-        "price": 99000,
-        "img": "tovarlar/To_plam/Nabor_6_99000.jpg",
-        "image": "tovarlar/To_plam/Nabor_6_99000.jpg",
-        "description": "2 kishilik pastel to'plam. Material — Xitoy palant, yumshoq va silliq.\n\nTo'plamda: penuvar + mers tursik.\nYoki bodiy \n\nSovg'a sifatida feromon atir 1ta qo'shib beriladi.",
-        "sizes": [
-            "Standart 44-54"
-        ],
-        "images": [
-            "tovarlar/To_plam/Nabor_6_99000.jpg"
-        ],
-        "qoldiq": 1
-    },
-    {
-        "id": 119,
-        "category": "To'plamlar",
-        "name": "Nabor 7",
-        "price": 99000,
-        "img": "tovarlar/To_plam/Nabor_7_99000.jpg",
-        "image": "tovarlar/To_plam/Nabor_7_99000.jpg",
-        "description": "2 kishilik pastel to'plam. Material — Xitoy palant, yumshoq va silliq.\n\nTo'plamda: hb pijama yoki penuvar + mers tursik yoki bodiy \n\nSovg'a sifatida feromon atir 1ta qo'shib beriladi.",
-        "sizes": [
-            "Standart 44-54"
-        ],
-        "images": [
-            "tovarlar/To_plam/Nabor_7_99000.jpg"
-        ],
-        "qoldiq": 1
-    },
-    {
-        "id": 120,
-        "category": "To'plamlar",
-        "name": "Nabor 8",
-        "price": 99000,
-        "img": "tovarlar/To_plam/Nabor_8_99000.jpg",
-        "image": "tovarlar/To_plam/Nabor_8_99000.jpg",
-        "description": "2 kishilik pastel to'plam. Material — Xitoy palant, yumshoq va silliq.\n\nTo'plamda:hb pijama yoki penuvar + mers tursik yoki bodiy\n\nSovg'a sifatida feromon atir 1ta qo'shib beriladi.",
-        "sizes": [
-            "Standart 44-54"
-        ],
-        "images": [
-            "tovarlar/To_plam/Nabor_8_99000.jpg"
-        ],
-        "qoldiq": 1
-    },
-    {
-        "id": 121,
-        "category": "To'plamlar",
-        "name": "Nabor 9",
-        "price": 99000,
-        "img": "tovarlar/To_plam/Nabor_9_99000.jpg",
-        "image": "tovarlar/To_plam/Nabor_9_99000.jpg",
-        "description": "2 kishilik pastel to'plam. Material — Xitoy palant, yumshoq va silliq.\n\nTo'plamda: mayka shortik yoki penuar + mers tursik yoki body \n\nSovg'a sifatida feromon atir 1ta qo'shib beriladi.",
-        "sizes": [
-            "Standart 42-54"
-        ],
-        "images": [
-            "tovarlar/To_plam/Nabor_9_99000.jpg"
-        ],
-        "qoldiq": 1
+        ]
     }
 ];
 
