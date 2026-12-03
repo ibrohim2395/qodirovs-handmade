@@ -1345,60 +1345,17 @@
     "category": "Pastel",
     "description": "2 tal yostiq navichka va Pastel\n\nO'zingizga ham, sovg'aga ham olsangiz bo'ladi — ochib ko'rsangiz uyat bo'lmaydi!"
   },
-  "tovarlar/Pastel/Pastel_6___Bambuk_69000.jpg": {
+  "tovarlar/Pastel/Pastel_10___Jatka_249000.jpg": {
     "images": [
-      "tovarlar/Pastel/Pastel_6___Bambuk_69000_2.jpg",
-      "tovarlar/Pastel/Pastel_6___Bambuk_69000_3.jpg",
-      "tovarlar/Pastel/Pastel_6___Bambuk_69000_4.jpg"
+      "tovarlar/Pastel/Pastel_10___Jatka_249000_2.jpg",
+      "tovarlar/Pastel/Pastel_10___Jatka_249000_3.jpg"
     ],
-    "description": "2 tal yostiq navichka va Pastel\n\nO'zingizga ham, sovg'aga ham olsangiz bo'ladi — ochib ko'rsangiz uyat bo'lmaydi!",
+    "description": "Yotoqxonangizga chiroy va qulaylik olib kiradigan choyshab to'plami.\n\nBu to'plam — uxlash uchun ham, xonangizni chiroyli ko'rsatish uchun ham mo'ljallangan. Yumshoq matosi tanangizga yoqimli tegadi, terni tortadi, uyqungizni yanada sokin qiladi.\n\nTo'plam tarkibi:\nChoyshab, ko'rpa jildi va yostiq jildlari.\n\nFarqi nimada?\nNaqshi o'chmaydi, rangi o'zgarib ketmaydi, matosi yuvilganda ham shaklini yo'qotmaydi. Har bir naqsh alohida tanlangan",
     "sizes": [
       "2-kishilik (200x220)"
     ],
     "qoldiq": 1,
-    "name": "Pastel 6 - Bambuk",
-    "price": 69000
-  },
-  "tovarlar/Pastel/Pastel_7___Bambuk_69000.jpg": {
-    "images": [
-      "tovarlar/Pastel/Pastel_7___Bambuk_69000_2.jpg",
-      "tovarlar/Pastel/Pastel_7___Bambuk_69000_3.jpg",
-      "tovarlar/Pastel/Pastel_7___Bambuk_69000_4.jpg"
-    ],
-    "description": "2 tal yostiq navichka va Pastel\n\nO'zingizga ham, sovg'aga ham olsangiz bo'ladi — ochib ko'rsangiz uyat bo'lmaydi!",
-    "sizes": [
-      "2-kishilik (200x220)"
-    ],
-    "qoldiq": 1,
-    "name": "Pastel 7 - Bambuk",
-    "price": 69000
-  },
-  "tovarlar/Pastel/Pastel_8___Bambuk_69000.jpg": {
-    "images": [
-      "tovarlar/Pastel/Pastel_8___Bambuk_69000_2.jpg",
-      "tovarlar/Pastel/Pastel_8___Bambuk_69000_3.jpg",
-      "tovarlar/Pastel/Pastel_8___Bambuk_69000_4.jpg"
-    ],
-    "description": "2 tal yostiq navichka va Pastel\n\nO'zingizga ham, sovg'aga ham olsangiz bo'ladi — ochib ko'rsangiz uyat bo'lmaydi!",
-    "sizes": [
-      "2-kishilik (200x220)"
-    ],
-    "qoldiq": 1,
-    "name": "Pastel 8 - Bambuk",
-    "price": 69000
-  },
-  "tovarlar/Pastel/Pastel_9___Bambuk_69000.jpg": {
-    "images": [
-      "tovarlar/Pastel/Pastel_9___Bambuk_69000_2.jpg",
-      "tovarlar/Pastel/Pastel_9___Bambuk_69000_3.jpg",
-      "tovarlar/Pastel/Pastel_9___Bambuk_69000_4.jpg"
-    ],
-    "description": "2 tal yostiq navichka va Pastel\n\nO'zingizga ham, sovg'aga ham olsangiz bo'ladi — ochib ko'rsangiz uyat bo'lmaydi!",
-    "sizes": [
-      "2-kishilik (200x220)"
-    ],
-    "qoldiq": 1,
-    "name": "Pastel 9 - Bambuk",
-    "price": 69000
+    "name": "Pastel 10 - Jatka",
+    "price": 249000
   }
 }
