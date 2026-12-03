@@ -1471,19 +1471,19 @@ const PRODUCTS_DATA = [
     {
         "id": 86,
         "category": "Pastel",
-        "name": "Pastel 7 - Bambuk",
+        "name": "Pastel 6 - Bambuk",
         "price": 69000,
-        "img": "tovarlar/Pastel/Pastel_7___Bambuk_69000.jpg",
-        "image": "tovarlar/Pastel/Pastel_7___Bambuk_69000.jpg",
+        "img": "tovarlar/Pastel/Pastel_6___Bambuk_69000.jpg",
+        "image": "tovarlar/Pastel/Pastel_6___Bambuk_69000.jpg",
         "description": "2 tal yostiq navichka va Pastel\n\nO'zingizga ham, sovg'aga ham olsangiz bo'ladi — ochib ko'rsangiz uyat bo'lmaydi!",
         "sizes": [
             "2-kishilik (200x220)"
         ],
         "images": [
-            "tovarlar/Pastel/Pastel_7___Bambuk_69000.jpg",
-            "tovarlar/Pastel/Pastel_7___Bambuk_69000_2.jpg",
-            "tovarlar/Pastel/Pastel_7___Bambuk_69000_3.jpg",
-            "tovarlar/Pastel/Pastel_7___Bambuk_69000_4.jpg"
+            "tovarlar/Pastel/Pastel_6___Bambuk_69000.jpg",
+            "tovarlar/Pastel/Pastel_6___Bambuk_69000_2.jpg",
+            "tovarlar/Pastel/Pastel_6___Bambuk_69000_3.jpg",
+            "tovarlar/Pastel/Pastel_6___Bambuk_69000_4.jpg"
         ],
         "qoldiq": 1
     },
