@@ -857,6 +857,7 @@
     const quizContent = document.getElementById("quiz-content");
     let quizCategory = "islomiy";
     let quizDataCache = null;
+    let quizDataPromise = null;
     let quizPlayerName = localStorage.getItem("qodirovs_quiz_name") || "";
     let quizPlayerId = localStorage.getItem("qodirovs_quiz_id") || "";
     if (!quizPlayerId) {
@@ -872,23 +873,26 @@
         });
     }
 
-    if (openQuizBtn && quizPanel) {
-        openQuizBtn.addEventListener("click", () => {
-            renderQuizModes();
-            openPanel(quizPanel);
-        });
-    }
     if (closeQuizBtn) {
         closeQuizBtn.addEventListener("click", closePanel);
     }
 
-    document.addEventListener("click", event => {
-        const quizTrigger = event.target.closest("#open-quiz-btn");
-        if (quizTrigger && quizPanel) {
+    async function openQuiz() {
+        openPanel(quizPanel);
+        quizContent.innerHTML = `<p class="quiz-loading">Savollar yuklanmoqda...</p>`;
+        try {
+            await loadQuizQuestions();
             renderQuizModes();
-            openPanel(quizPanel);
+        } catch (error) {
+            console.error("Viktorina savollari yuklanmadi.", error);
+            quizContent.innerHTML = `<p class="quiz-error">Savollarni yuklab bo'lmadi. Internet aloqasini tekshirib, qayta urinib ko'ring.</p><button id="retry-quiz-load-btn" class="quiz-secondary-button" type="button">Qayta urinish</button>`;
+            document.getElementById("retry-quiz-load-btn").addEventListener("click", openQuiz);
         }
-    });
+    }
+
+    if (openQuizBtn && quizPanel) {
+        openQuizBtn.addEventListener("click", openQuiz);
+    }
 
     function getLocalTopReytingList() {
         try {
@@ -994,16 +998,6 @@
     }
 
 
-    if (openQuizBtn && quizPanel) {
-        openQuizBtn.addEventListener("click", () => {
-            renderQuizModes();
-            openPanel(quizPanel);
-        });
-    }
-    if (closeQuizBtn) {
-        closeQuizBtn.addEventListener("click", closePanel);
-    }
-
     function closeQuizModal() {
         closePanel();
     }
@@ -1038,18 +1032,18 @@
                 <div style="margin-bottom: 16px;">
                     <p style="font-size: 13px; font-weight: 600; color: var(--brand-dark); margin-bottom: 8px;">Yo'nalish:</p>
                     <div style="display: flex; gap: 6px; justify-content: center; flex-wrap: wrap;">
-                        <button class="quiz-cat-btn${quizCategory === 'islomiy' ? ' is-active' : ''}" data-cat="islomiy" style="padding: 8px 12px; background: ${quizCategory === 'islomiy' ? 'var(--brand-rose)' : 'var(--brand-light)'}; color: ${quizCategory === 'islomiy' ? '#fff' : 'var(--brand-dark)'}; border: 1px solid var(--brand-rose); border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer;">🕌 Islomiy</button>
-                        <button class="quiz-cat-btn${quizCategory === 'dunyoviy' ? ' is-active' : ''}" data-cat="dunyoviy" style="padding: 8px 12px; background: ${quizCategory === 'dunyoviy' ? 'var(--brand-rose)' : 'var(--brand-light)'}; color: ${quizCategory === 'dunyoviy' ? '#fff' : 'var(--brand-dark)'}; border: 1px solid var(--brand-rose); border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer;">🌍 Dunyoviy</button>
-                        <button class="quiz-cat-btn${quizCategory === 'aralash' ? ' is-active' : ''}" data-cat="aralash" style="padding: 8px 12px; background: ${quizCategory === 'aralash' ? 'var(--brand-rose)' : 'var(--brand-light)'}; color: ${quizCategory === 'aralash' ? '#fff' : 'var(--brand-dark)'}; border: 1px solid var(--brand-rose); border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer;">🎲 Aralash</button>
+                        <button class="quiz-cat-btn${quizCategory === 'islomiy' ? ' is-active' : ''}" data-cat="islomiy" style="padding: 8px 12px; background: ${quizCategory === 'islomiy' ? 'var(--brand-rose)' : 'var(--brand-light)'}; color: ${quizCategory === 'islomiy' ? '#fff' : 'var(--brand-dark)'}; border: 1px solid var(--brand-rose); border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer;">🕌 Islomiy (1000)</button>
+                        <button class="quiz-cat-btn${quizCategory === 'dunyoviy' ? ' is-active' : ''}" data-cat="dunyoviy" style="padding: 8px 12px; background: ${quizCategory === 'dunyoviy' ? 'var(--brand-rose)' : 'var(--brand-light)'}; color: ${quizCategory === 'dunyoviy' ? '#fff' : 'var(--brand-dark)'}; border: 1px solid var(--brand-rose); border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer;">🌍 Dunyoviy (1000)</button>
+                        <button class="quiz-cat-btn${quizCategory === 'aralash' ? ' is-active' : ''}" data-cat="aralash" style="padding: 8px 12px; background: ${quizCategory === 'aralash' ? 'var(--brand-rose)' : 'var(--brand-light)'}; color: ${quizCategory === 'aralash' ? '#fff' : 'var(--brand-dark)'}; border: 1px solid var(--brand-rose); border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer;">🎲 Aralash (2000)</button>
                     </div>
                 </div>
 
                 <div style="margin-bottom: 20px;">
                     <p style="font-size: 13px; font-weight: 600; color: var(--brand-dark); margin-bottom: 8px;">Savollar soni:</p>
                     <div style="display: flex; gap: 8px; justify-content: center;">
+                        <button class="quiz-mode-btn" data-count="10" style="padding: 10px 16px; background: var(--brand-light); color: var(--brand-dark); border: 1px solid var(--brand-rose); border-radius: 8px; font-weight: 700; cursor: pointer;">10 ta</button>
                         <button class="quiz-mode-btn" data-count="20" style="padding: 10px 16px; background: var(--brand-light); color: var(--brand-dark); border: 1px solid var(--brand-rose); border-radius: 8px; font-weight: 700; cursor: pointer;">20 ta</button>
                         <button class="quiz-mode-btn" data-count="50" style="padding: 10px 16px; background: var(--brand-light); color: var(--brand-dark); border: 1px solid var(--brand-rose); border-radius: 8px; font-weight: 700; cursor: pointer;">50 ta</button>
-                        <button class="quiz-mode-btn" data-count="100" style="padding: 10px 16px; background: var(--brand-light); color: var(--brand-dark); border: 1px solid var(--brand-rose); border-radius: 8px; font-weight: 700; cursor: pointer;">100 ta</button>
                     </div>
                 </div>
             </div>
@@ -1101,14 +1095,26 @@
         });
     }
 
-    function loadQuizQuestions() {
+    async function loadQuizQuestions() {
         if (quizDataCache) return quizDataCache;
-        if (typeof window.QUIZ_DATA !== "undefined" && Array.isArray(window.QUIZ_DATA)) {
-            quizDataCache = window.QUIZ_DATA;
-            return quizDataCache;
+        if (!quizDataPromise) {
+            quizDataPromise = fetch("/js/quiz_data.json")
+                .then(response => {
+                    if (!response.ok) throw new Error(`Savollar fayli ${response.status} javobini qaytardi.`);
+                    return response.json();
+                })
+                .then(data => {
+                    if (!Array.isArray(data)) throw new Error("Savollar fayli JSON massivi emas.");
+                    quizDataCache = data;
+                    return quizDataCache;
+                });
         }
-        console.error("Viktorina ma'lumotlari (window.QUIZ_DATA) topilmadi.");
-        return [];
+        try {
+            return await quizDataPromise;
+        } catch (error) {
+            quizDataPromise = null;
+            throw error;
+        }
     }
 
     function renderQuizResult(finalScore, totalCount) {
@@ -1122,11 +1128,6 @@
             total: totalCount,
             mode: totalCount
         });
-        const allQuestions = loadQuizQuestions();
-        const usedQuestionIds = getUsedQuizIds(allQuestions.length);
-        if (allQuestions.length && usedQuestionIds.size >= allQuestions.length) {
-            localStorage.removeItem("qodirovs_used_quiz_ids");
-        }
         const rank = getPlayerRank(finalScore, totalCount);
         const percentage = Math.round((finalScore / totalCount) * 100);
 
@@ -1179,7 +1180,7 @@
         document.getElementById("close-quiz-result-btn").addEventListener("click", closeQuizModal);
     }
 
-    function getUsedQuizIds(questionCount) {
+    function getUsedQuizIds() {
         let storedIds = [];
         try {
             storedIds = JSON.parse(localStorage.getItem("qodirovs_used_quiz_ids") || "[]");
@@ -1187,9 +1188,8 @@
             console.warn("Viktorina savollari tarixi o'qilmadi; tarix yangidan boshlanadi.", error);
         }
         if (!Array.isArray(storedIds)) return new Set();
-        return new Set(storedIds
-            .map(String)
-            .filter(id => /^\d+$/.test(id) && Number(id) < questionCount));
+        const validIds = new Set(quizDataCache.map(question => String(question.id)));
+        return new Set(storedIds.map(String).filter(id => validIds.has(id)));
     }
 
     function shuffleQuizQuestions(entries) {
@@ -1202,25 +1202,19 @@
     }
 
     function startQuizGame(totalCount) {
-        const allQuestions = loadQuizQuestions();
-        let usedQuestionIds = getUsedQuizIds(allQuestions.length);
-        if (allQuestions.length && usedQuestionIds.size >= allQuestions.length) {
-            localStorage.removeItem("qodirovs_used_quiz_ids");
-            usedQuestionIds = new Set();
+        const allQuestions = quizDataCache;
+        const categoryQuestions = quizCategory === "aralash"
+            ? allQuestions
+            : allQuestions.filter(question => question.category === quizCategory);
+        let usedQuestionIds = getUsedQuizIds();
+        let availableQuestions = categoryQuestions.filter(question => !usedQuestionIds.has(String(question.id)));
+        if (!availableQuestions.length && categoryQuestions.length) {
+            const categoryIds = new Set(categoryQuestions.map(question => String(question.id)));
+            usedQuestionIds = new Set([...usedQuestionIds].filter(id => !categoryIds.has(id)));
+            localStorage.setItem("qodirovs_used_quiz_ids", JSON.stringify([...usedQuestionIds]));
+            availableQuestions = categoryQuestions;
         }
-
-        const availableQuestions = allQuestions
-            .map((question, index) => ({ question, index }))
-            .filter(entry => !usedQuestionIds.has(String(entry.index)));
-        const preferredQuestions = quizCategory === "aralash"
-            ? availableQuestions
-            : availableQuestions.filter(entry => entry.question.category === quizCategory);
-        const preferredIndexes = new Set(preferredQuestions.map(entry => entry.index));
-        const otherQuestions = availableQuestions.filter(entry => !preferredIndexes.has(entry.index));
-        const questions = [
-            ...shuffleQuizQuestions(preferredQuestions),
-            ...shuffleQuizQuestions(otherQuestions)
-        ].slice(0, totalCount);
+        const questions = shuffleQuizQuestions(availableQuestions).slice(0, totalCount);
         if (!questions.length) {
             quizContent.innerHTML = `<div style="text-align: center; padding: 20px;"><p>Savollar topilmadi.</p><button id="restart-quiz-btn" style="margin-top: 10px; padding: 8px 16px; background: var(--brand-rose); color: #fff; border: 0; border-radius: 8px; cursor: pointer;">Qaytadan</button></div>`;
             document.getElementById("restart-quiz-btn").addEventListener("click", renderQuizModes);
@@ -1237,8 +1231,7 @@
                 return;
             }
             answered = false;
-            const questionEntry = questions[currentIndex];
-            const qObj = questionEntry.question;
+            const qObj = questions[currentIndex];
             const optionsHtml = qObj.options.map((opt, idx) => `
                 <button class="quiz-option-btn" data-opt-index="${idx}" style="display: block; width: 100%; text-align: left; padding: 12px 14px; margin-bottom: 8px; background: var(--brand-light); color: var(--brand-dark); border: 1px solid var(--brand-rose); border-radius: 10px; font-size: 14px; font-weight: 500; cursor: pointer; transition: all 0.2s;">
                     ${escapeHTML(opt)}
@@ -1264,7 +1257,7 @@
                 btn.addEventListener("click", (e) => {
                     if (answered) return;
                     answered = true;
-                    usedQuestionIds.add(String(questionEntry.index));
+                    usedQuestionIds.add(String(qObj.id));
                     localStorage.setItem("qodirovs_used_quiz_ids", JSON.stringify([...usedQuestionIds]));
                     const selectedOpt = parseInt(e.currentTarget.getAttribute("data-opt-index"), 10);
                     const correctOpt = qObj.ans;
