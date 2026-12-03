@@ -69,21 +69,41 @@
 
     let productViews = {};
     let sharedQuizResults = [];
+    function getQuizPercentage(item) {
+        const percentage = Number(item.percentage);
+        if (Number.isFinite(percentage)) return percentage;
+        const total = Number(item.total);
+        return total > 0 ? Math.round((Number(item.score || 0) / total) * 100) : 0;
+    }
+
+    function isNewerQuizResult(candidate, current) {
+        const candidateDate = Date.parse(candidate.date || "");
+        const currentDate = Date.parse(current.date || "");
+        if (Number.isFinite(candidateDate) && Number.isFinite(currentDate)) {
+            return candidateDate >= currentDate;
+        }
+        if (Number.isFinite(candidateDate)) return true;
+        if (Number.isFinite(currentDate)) return false;
+        return getQuizPercentage(candidate) > getQuizPercentage(current)
+            || (getQuizPercentage(candidate) === getQuizPercentage(current)
+                && Number(candidate.score || 0) >= Number(current.score || 0));
+    }
+
+    function compareQuizResults(a, b) {
+        return getQuizPercentage(b) - getQuizPercentage(a)
+            || Number(b.score || 0) - Number(a.score || 0)
+            || (Date.parse(b.date || "") || 0) - (Date.parse(a.date || "") || 0);
+    }
+
     function mergeSharedQuizResults(results) {
-        const bestByMode = new Map();
+        const latestByMode = new Map();
         [...sharedQuizResults, ...results].forEach(item => {
             if (!item || item.id === undefined || item.id === null) return;
             const key = `${item.id}:${item.mode || item.total || 0}`;
-            const current = bestByMode.get(key);
-            const percentage = Number(item.percentage)
-                || (Number(item.total) ? Math.round(Number(item.score || 0) / Number(item.total) * 100) : 0);
-            const currentPercentage = current
-                ? (Number(current.percentage)
-                    || (Number(current.total) ? Math.round(Number(current.score || 0) / Number(current.total) * 100) : 0))
-                : -1;
-            if (!current || percentage >= currentPercentage) bestByMode.set(key, item);
+            const current = latestByMode.get(key);
+            if (!current || isNewerQuizResult(item, current)) latestByMode.set(key, item);
         });
-        sharedQuizResults = [...bestByMode.values()];
+        sharedQuizResults = [...latestByMode.values()];
     }
 
     try {
@@ -904,48 +924,68 @@
     }
 
     function getTopReytingList() {
-        const bestByPlayer = new Map();
+        const latestByPlayer = new Map();
         [...sharedQuizResults, ...getLocalTopReytingList()].forEach(item => {
             if (!item || item.id === undefined || item.id === null) return;
             const playerId = String(item.id);
-            const current = bestByPlayer.get(playerId);
-            if (!current || Number(item.score || 0) > Number(current.score || 0)
-                || (Number(item.score || 0) === Number(current.score || 0)
-                    && Number(item.percentage || 0) > Number(current.percentage || 0))) {
-                bestByPlayer.set(playerId, item);
+            const current = latestByPlayer.get(playerId);
+            if (!current || isNewerQuizResult(item, current)) {
+                latestByPlayer.set(playerId, item);
             }
         });
-        return [...bestByPlayer.values()];
+        return [...latestByPlayer.values()];
     }
 
     function saveQuizResultToLeaderboard(name, score, total) {
         const percentage = Math.round((score / total) * 100);
-        const list = getLocalTopReytingList();
-        const existingIndex = list.findIndex(item => item.id === quizPlayerId);
         const entry = {
             id: quizPlayerId,
             name: name || "Mehmon",
             score: score,
             total: total,
             percentage: percentage,
+            yonalish: quizCategory,
             date: new Date().toISOString()
         };
-        if (existingIndex !== -1) {
-            if (score >= list[existingIndex].score) {
-                list[existingIndex] = entry;
-            }
-        } else {
-            list.push(entry);
+        const list = getLocalTopReytingList().filter(item => String(item.id) !== quizPlayerId);
+        list.push(entry);
+        list.sort(compareQuizResults);
+        const retained = list.slice(0, 50);
+        if (!retained.includes(entry)) retained.push(entry);
+        localStorage.setItem("qodirovs_quiz_leaderboard", JSON.stringify(retained));
+        return entry;
+    }
+
+    function getTopReytingRows() {
+        const sorted = getTopReytingList().sort(compareQuizResults);
+        const rows = sorted.slice(0, 10).map((item, index) => ({ item, rank: index + 1 }));
+        const currentRank = sorted.findIndex(item => String(item.id) === quizPlayerId);
+        if (currentRank >= 10) {
+            rows.push({ item: sorted[currentRank], rank: currentRank + 1 });
         }
-        list.sort((a, b) => b.score - a.score || b.percentage - a.percentage);
-        localStorage.setItem("qodirovs_quiz_leaderboard", JSON.stringify(list.slice(0, 50)));
+        return rows;
+    }
+
+    function renderTopReytingRows(padding) {
+        return getTopReytingRows().map(({ item, rank }) => {
+            const isCurrentPlayer = String(item.id) === quizPlayerId;
+            return `
+                <tr style="border-bottom: 1px solid #f0e6e2; background: ${isCurrentPlayer ? '#fff1cc' : 'transparent'};${isCurrentPlayer ? ' outline: 2px solid #e8b84b; outline-offset: -2px;' : ''}">
+                    <td style="padding: ${padding}; font-weight: 700; color: ${rank === 1 ? '#d4af37' : (rank === 2 ? '#c0c0c0' : (rank === 3 ? '#cd7f32' : 'var(--brand-dark)'))};">#${rank}</td>
+                    <td style="padding: ${padding}; font-weight: 600; color: var(--brand-dark);">${escapeHTML(item.name)}${isCurrentPlayer ? ' <span style="color: var(--brand-rose); font-size: 10px;">Joriy natija</span>' : ''}</td>
+                    <td style="padding: ${padding}; font-size: 11px; color: #888; font-family: monospace;">${escapeHTML(item.id)}</td>
+                    <td style="padding: ${padding}; font-size: 12px; color: var(--brand-dark);">${escapeHTML(item.yonalish || item.category || "—")}</td>
+                    <td style="padding: ${padding}; font-weight: 700; color: var(--brand-rose);">${Number(item.score || 0)}/${Number(item.total || 0)}</td>
+                    <td style="padding: ${padding}; font-weight: 600;">${getQuizPercentage(item)}%</td>
+                </tr>
+            `;
+        }).join("");
     }
 
     function getPlayerRank(score, total) {
         const list = getTopReytingList();
-        // sort descending
-        const sorted = [...list].sort((a, b) => b.score - a.score || b.percentage - a.percentage);
-        let rank = sorted.findIndex(item => item.id === quizPlayerId);
+        const sorted = [...list].sort(compareQuizResults);
+        let rank = sorted.findIndex(item => String(item.id) === quizPlayerId);
         if (rank === -1) {
             return sorted.length + 1;
         }
@@ -954,20 +994,9 @@
 
     function renderTopReytingView() {
         if (!quizContent) return;
-        const list = getTopReytingList();
-        const sorted = [...list].sort((a, b) => b.score - a.score || b.percentage - a.percentage).slice(0, 10);
-
-        const rowsHtml = sorted.length ? sorted.map((item, idx) => `
-            <tr style="border-bottom: 1px solid #f0e6e2; background: ${item.id === quizPlayerId ? '#fdf2f0' : 'transparent'};">
-                <td style="padding: 10px 8px; font-weight: 700; color: ${idx === 0 ? '#d4af37' : (idx === 1 ? '#c0c0c0' : (idx === 2 ? '#cd7f32' : 'var(--brand-dark)'))};">#${idx + 1}</td>
-                <td style="padding: 10px 8px; font-weight: 600; color: var(--brand-dark);">${escapeHTML(item.name)}</td>
-                <td style="padding: 10px 8px; font-size: 12px; color: #888; font-family: monospace;">${escapeHTML(item.id)}</td>
-                <td style="padding: 10px 8px; font-weight: 700; color: var(--brand-rose);">${item.score}/${item.total}</td>
-                <td style="padding: 10px 8px; font-weight: 600;">${item.percentage}%</td>
-            </tr>
-        `).join("") : `
+        const rowsHtml = renderTopReytingRows("10px 8px") || `
             <tr>
-                <td colspan="5" style="padding: 20px; text-align: center; color: var(--muted);">Hozircha natijalar mavjud emas. Viktorinani boshlang!</td>
+                <td colspan="6" style="padding: 20px; text-align: center; color: var(--muted);">Hozircha natijalar mavjud emas. Viktorinani boshlang!</td>
             </tr>
         `;
 
@@ -981,6 +1010,7 @@
                                 <th style="padding: 8px;">O'rin</th>
                                 <th style="padding: 8px;">Ism</th>
                                 <th style="padding: 8px;">ID</th>
+                                <th style="padding: 8px;">Yo'nalish</th>
                                 <th style="padding: 8px;">Ball</th>
                                 <th style="padding: 8px;">Foiz</th>
                             </tr>
@@ -1119,30 +1149,22 @@
 
     function renderQuizResult(finalScore, totalCount) {
         const playerName = localStorage.getItem("qodirovs_quiz_name") || "Mehmon";
-        saveQuizResultToLeaderboard(playerName, finalScore, totalCount);
+        const result = saveQuizResultToLeaderboard(playerName, finalScore, totalCount);
         sendStatsEvent({
             type: 'quiz',
             name: playerName,
             id: quizPlayerId,
             score: finalScore,
             total: totalCount,
-            mode: totalCount
+            percentage: result.percentage,
+            mode: totalCount,
+            yonalish: quizCategory,
+            date: result.date
         });
         const rank = getPlayerRank(finalScore, totalCount);
         const percentage = Math.round((finalScore / totalCount) * 100);
 
-        const list = getTopReytingList();
-        const sorted = [...list].sort((a, b) => b.score - a.score || b.percentage - a.percentage).slice(0, 10);
-
-        const rowsHtml = sorted.length ? sorted.map((item, idx) => `
-            <tr style="border-bottom: 1px solid #f0e6e2; background: ${item.id === quizPlayerId ? '#fdf2f0' : 'transparent'};">
-                <td style="padding: 8px; font-weight: 700; color: ${idx === 0 ? '#d4af37' : (idx === 1 ? '#c0c0c0' : (idx === 2 ? '#cd7f32' : 'var(--brand-dark)'))};">#${idx + 1}</td>
-                <td style="padding: 8px; font-weight: 600; color: var(--brand-dark);">${escapeHTML(item.name)}</td>
-                <td style="padding: 8px; font-size: 11px; color: #888; font-family: monospace;">${escapeHTML(item.id)}</td>
-                <td style="padding: 8px; font-weight: 700; color: var(--brand-rose);">${item.score}/${item.total}</td>
-                <td style="padding: 8px; font-weight: 600;">${item.percentage}%</td>
-            </tr>
-        `).join("") : "";
+        const rowsHtml = renderTopReytingRows("8px");
 
         quizContent.innerHTML = `
             <div style="text-align: center; padding: 15px 5px;">
@@ -1159,6 +1181,7 @@
                                     <th style="padding: 6px;">O'rin</th>
                                     <th style="padding: 6px;">Ism</th>
                                     <th style="padding: 6px;">ID</th>
+                                    <th style="padding: 6px;">Yo'nalish</th>
                                     <th style="padding: 6px;">Ball</th>
                                     <th style="padding: 6px;">Foiz</th>
                                 </tr>
