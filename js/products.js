@@ -1425,16 +1425,16 @@ const PRODUCTS_DATA = [
         "category": "Pastel",
         "name": "Pastel 2 - Jatka",
         "price": 239000,
-        "img": "tovarlar/Pastel/Pastel_2___Jatka_239000.jpg",
-        "image": "tovarlar/Pastel/Pastel_2___Jatka_239000.jpg",
+        "img": "tovarlar/Pastel/Pastel_12___Jatka_239000.jpg",
+        "image": "tovarlar/Pastel/Pastel_12___Jatka_239000.jpg",
         "description": "Yotoqxonangizga chiroy va qulaylik olib kiradigan choyshab to'plami.\n\nBu to'plam — uxlash uchun ham, xonangizni chiroyli ko'rsatish uchun ham mo'ljallangan. Yumshoq matosi tanangizga yoqimli tegadi, terni tortadi, uyqungizni yanada sokin qiladi.\n\nTo'plam tarkibi:\nChoyshab, ko'rpa jildi va yostiq jildlari.\n\nFarqi nimada?\nNaqshi o'chmaydi, rangi o'zgarib ketmaydi, matosi yuvilganda ham shaklini yo'qotmaydi. Har bir naqsh alohida tanlangan\n\nEslatma: Danitella firmasi maxsuloti.",
         "sizes": [
             "2-kishilik (200x220)"
         ],
         "images": [
-            "tovarlar/Pastel/Pastel_2___Jatka_239000.jpg",
-            "tovarlar/Pastel/Pastel_2___Jatka_239000_2.jpg",
-            "tovarlar/Pastel/Pastel_2___Jatka_239000_3.jpg"
+            "tovarlar/Pastel/Pastel_12___Jatka_239000.jpg",
+            "tovarlar/Pastel/Pastel_12___Jatka_239000_2.jpg",
+            "tovarlar/Pastel/Pastel_12___Jatka_239000_3.jpg"
         ],
         "qoldiq": 1
     },
