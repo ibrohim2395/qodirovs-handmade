@@ -1533,5 +1533,15 @@
     "qoldiq": 1,
     "name": "Balshmerka dvoyka 1",
     "price": 199
+  },
+  "tovarlar/Pastel/Pastel_5_Bambuk__69000.jpg": {
+    "qoldiq": 1,
+    "name": "Pastel 5 Bambuk",
+    "price": 69000
+  },
+  "tovarlar/Pastel/Pastel_11_Jatka__249000.jpg": {
+    "qoldiq": 1,
+    "name": "Pastel 11 Jatka",
+    "price": 249000
   }
 }
