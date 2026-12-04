@@ -706,23 +706,23 @@ const PRODUCTS_DATA = [
         "category": "Ko'ylaklar",
         "name": "Balshmerka dvoyka 1",
         "price": 199,
-        "img": "tovarlar/Koylaklar/Balshmerka_dvoyka_1_199.jpg",
-        "image": "tovarlar/Koylaklar/Balshmerka_dvoyka_1_199.jpg",
+        "img": "tovarlar/Koylaklar/Balshmerka_dvoyka_1_199000.jpg",
+        "image": "tovarlar/Koylaklar/Balshmerka_dvoyka_1_199000.jpg",
         "description": "Dubayiskiy bambuk\nTepa uzunligi 95 sm",
         "sizes": [
             "Standart 54-60"
         ],
         "images": [
-            "tovarlar/Koylaklar/Balshmerka_dvoyka_1_199.jpg"
+            "tovarlar/Koylaklar/Balshmerka_dvoyka_1_199000.jpg"
         ],
         "variants": [
             {
                 "color": "Ko'k",
-                "image": "tovarlar/Koylaklar/Balshmerka_dvoyka_1_199_Ko_k.jpg"
+                "image": "tovarlar/Koylaklar/Balshmerka_dvoyka_1_199000_Ko_k.jpg"
             },
             {
                 "color": "Qora",
-                "image": "tovarlar/Koylaklar/Balshmerka_dvoyka_1_199_Qora.jpg"
+                "image": "tovarlar/Koylaklar/Balshmerka_dvoyka_1_199000_Qora.jpg"
             }
         ],
         "qoldiq": 1

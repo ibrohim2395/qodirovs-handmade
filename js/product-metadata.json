@@ -1448,25 +1448,6 @@
     "name": "Naturalka 2 Koylash lozim",
     "price": 129000
   },
-  "tovarlar/Koylaklar/Balshmerka_dvoyka_1_199.jpg": {
-    "description": "Dubayiskiy bambuk\nTepa uzunligi 95 sm",
-    "sizes": [
-      "Standart 54-60"
-    ],
-    "variants": [
-      {
-        "color": "Ko'k",
-        "image": "tovarlar/Koylaklar/Balshmerka_dvoyka_1_199_Ko_k.jpg"
-      },
-      {
-        "color": "Qora",
-        "image": "tovarlar/Koylaklar/Balshmerka_dvoyka_1_199_Qora.jpg"
-      }
-    ],
-    "qoldiq": 1,
-    "name": "Balshmerka dvoyka 1",
-    "price": 199
-  },
   "tovarlar/Koylaklar/Kashmir_dvoyka_159000.jpg": {
     "description": "Qizlar, kutgan to'plamlarimiz keldi 😍\nKo'ylagi + ishtoni bilan — tayyor obraz, o'ylab o'tirmaysiz!\n\n🤍 Nima uchun aynan shu to'plam?\n• Matosi yumshoq baxmal — kiyganda tanani siqmaydi, qulay • Ko'ylagi uzun — tizzadan pastga tushadi, chiroyli turadi • Ishtoni o'z matosidan — to'plam bo'lib zo'r ko'rinadi • Uyda, mehmanda, ko'chada — hamma joyda yarashadi",
     "sizes": [
@@ -1475,5 +1456,24 @@
     "qoldiq": 1,
     "name": "Kashmir dvoyka",
     "price": 159000
+  },
+  "tovarlar/Koylaklar/Balshmerka_dvoyka_1_199000.jpg": {
+    "description": "Dubayiskiy bambuk\nTepa uzunligi 95 sm",
+    "sizes": [
+      "Standart 54-60"
+    ],
+    "variants": [
+      {
+        "color": "Ko'k",
+        "image": "tovarlar/Koylaklar/Balshmerka_dvoyka_1_199000_Ko_k.jpg"
+      },
+      {
+        "color": "Qora",
+        "image": "tovarlar/Koylaklar/Balshmerka_dvoyka_1_199000_Qora.jpg"
+      }
+    ],
+    "qoldiq": 1,
+    "name": "Balshmerka dvoyka 1",
+    "price": 199
   }
 }
