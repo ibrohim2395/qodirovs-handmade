@@ -1452,9 +1452,9 @@ const PRODUCTS_DATA = [
         ],
         "images": [
             "tovarlar/Pastel/Pastel_5_Bambuk_69000.jpg",
-            "tovarlar/Pastel/Pastel_5_Bambuk_69000_2_2.jpg",
-            "tovarlar/Pastel/Pastel_5_Bambuk_69000_3_4.jpg",
-            "tovarlar/Pastel/Pastel_5_Bambuk_69000_4_3.jpg"
+            "tovarlar/Pastel/Pastel_5_Bambuk_69000_2_3.jpg",
+            "tovarlar/Pastel/Pastel_5_Bambuk_69000_3_3.jpg",
+            "tovarlar/Pastel/Pastel_5_Bambuk_69000_4_2.jpg"
         ],
         "qoldiq": 1
     },
@@ -1483,9 +1483,9 @@ const PRODUCTS_DATA = [
         "image": "tovarlar/Pastel/Pastel_6___Bambuk_69000.jpg",
         "images": [
             "tovarlar/Pastel/Pastel_6___Bambuk_69000.jpg",
-            "tovarlar/Pastel/Pastel_6___Bambuk_69000_2_2.jpg",
-            "tovarlar/Pastel/Pastel_6___Bambuk_69000_3_3.jpg",
-            "tovarlar/Pastel/Pastel_6___Bambuk_69000_4_2.jpg"
+            "tovarlar/Pastel/Pastel_6___Bambuk_69000_2_3.jpg",
+            "tovarlar/Pastel/Pastel_6___Bambuk_69000_3_2.jpg",
+            "tovarlar/Pastel/Pastel_6___Bambuk_69000_4_3.jpg"
         ],
         "qoldiq": 1
     },
@@ -1498,9 +1498,9 @@ const PRODUCTS_DATA = [
         "image": "tovarlar/Pastel/Pastel_7___Bambuk_69000.jpg",
         "images": [
             "tovarlar/Pastel/Pastel_7___Bambuk_69000.jpg",
-            "tovarlar/Pastel/Pastel_7___Bambuk_69000_2_2.jpg",
-            "tovarlar/Pastel/Pastel_7___Bambuk_69000_3_3.jpg",
-            "tovarlar/Pastel/Pastel_7___Bambuk_69000_4_2.jpg"
+            "tovarlar/Pastel/Pastel_7___Bambuk_69000_2_3.jpg",
+            "tovarlar/Pastel/Pastel_7___Bambuk_69000_3_2.jpg",
+            "tovarlar/Pastel/Pastel_7___Bambuk_69000_4_3.jpg"
         ],
         "qoldiq": 1
     },
@@ -1513,9 +1513,9 @@ const PRODUCTS_DATA = [
         "image": "tovarlar/Pastel/Pastel_8___Bambuk_69000.jpg",
         "images": [
             "tovarlar/Pastel/Pastel_8___Bambuk_69000.jpg",
-            "tovarlar/Pastel/Pastel_8___Bambuk_69000_2_2.jpg",
-            "tovarlar/Pastel/Pastel_8___Bambuk_69000_3_3.jpg",
-            "tovarlar/Pastel/Pastel_8___Bambuk_69000_4_3.jpg"
+            "tovarlar/Pastel/Pastel_8___Bambuk_69000_2_3.jpg",
+            "tovarlar/Pastel/Pastel_8___Bambuk_69000_3_2.jpg",
+            "tovarlar/Pastel/Pastel_8___Bambuk_69000_4_2.jpg"
         ],
         "qoldiq": 1
     },
@@ -1528,8 +1528,8 @@ const PRODUCTS_DATA = [
         "image": "tovarlar/Pastel/Pastel_9___Bambuk_69000.jpg",
         "images": [
             "tovarlar/Pastel/Pastel_9___Bambuk_69000.jpg",
-            "tovarlar/Pastel/Pastel_9___Bambuk_69000_2_3.jpg",
-            "tovarlar/Pastel/Pastel_9___Bambuk_69000_3_2.jpg"
+            "tovarlar/Pastel/Pastel_9___Bambuk_69000_2_2.jpg",
+            "tovarlar/Pastel/Pastel_9___Bambuk_69000_3_3.jpg"
         ],
         "qoldiq": 1
     },
@@ -1542,8 +1542,8 @@ const PRODUCTS_DATA = [
         "image": "tovarlar/Pastel/Pastel_10___Jatka_249000.jpg",
         "images": [
             "tovarlar/Pastel/Pastel_10___Jatka_249000.jpg",
-            "tovarlar/Pastel/Pastel_10___Jatka_249000_2_2.jpg",
-            "tovarlar/Pastel/Pastel_10___Jatka_249000_3_2.jpg"
+            "tovarlar/Pastel/Pastel_10___Jatka_249000_2_3.jpg",
+            "tovarlar/Pastel/Pastel_10___Jatka_249000_3_3.jpg"
         ],
         "qoldiq": 1
     },
@@ -1570,8 +1570,8 @@ const PRODUCTS_DATA = [
         "image": "tovarlar/Pastel/Pastel_12___Jatka_239000.jpg",
         "images": [
             "tovarlar/Pastel/Pastel_12___Jatka_239000.jpg",
-            "tovarlar/Pastel/Pastel_12___Jatka_239000_2_2.jpg",
-            "tovarlar/Pastel/Pastel_12___Jatka_239000_3_3.jpg"
+            "tovarlar/Pastel/Pastel_12___Jatka_239000_2_3.jpg",
+            "tovarlar/Pastel/Pastel_12___Jatka_239000_3_2.jpg"
         ],
         "qoldiq": 1
     },
