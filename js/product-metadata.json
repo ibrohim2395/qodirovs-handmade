@@ -1466,5 +1466,14 @@
     "qoldiq": 1,
     "name": "Balshmerka dvoyka 1",
     "price": 199
+  },
+  "tovarlar/Koylaklar/Kashmir_dvoyka_159000.jpg": {
+    "description": "Qizlar, kutgan to'plamlarimiz keldi 😍\nKo'ylagi + ishtoni bilan — tayyor obraz, o'ylab o'tirmaysiz!\n\n🤍 Nima uchun aynan shu to'plam?\n• Matosi yumshoq baxmal — kiyganda tanani siqmaydi, qulay • Ko'ylagi uzun — tizzadan pastga tushadi, chiroyli turadi • Ishtoni o'z matosidan — to'plam bo'lib zo'r ko'rinadi • Uyda, mehmanda, ko'chada — hamma joyda yarashadi",
+    "sizes": [
+      "Standart 50-56"
+    ],
+    "qoldiq": 1,
+    "name": "Kashmir dvoyka",
+    "price": 159000
   }
 }
