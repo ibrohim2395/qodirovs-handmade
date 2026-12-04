@@ -167,6 +167,24 @@
         return productViews[idStr];
     }
 
+    // Load remote stats from Vercel/GitHub API and re-render views in UI
+    window.addEventListener("DOMContentLoaded", () => {
+        fetch('/api/track')
+            .then(res => res.json())
+            .then(data => {
+                if (data && data.views && typeof data.views === 'object') {
+                    window.APP_STATS = data;
+                    Object.assign(productViews, data.views);
+                    localStorage.setItem("qodirovs-product-views", JSON.stringify(productViews));
+                    // Re-render product cards if renderProducts exists
+                    if (typeof renderProducts === 'function' && typeof filteredProducts !== 'undefined') {
+                        renderProducts(filteredProducts);
+                    }
+                }
+            })
+            .catch(err => console.log("Remote stats load skipped:", err));
+    });
+
 
 
     function incrementProductViews(productId) {
