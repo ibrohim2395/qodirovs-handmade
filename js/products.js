@@ -770,14 +770,14 @@ const PRODUCTS_DATA = [
         "category": "Ko'ylaklar",
         "name": "Naturalka 2 Koylash lozim",
         "price": 129000,
-        "img": "tovarlar/Koylaklar/Naturalka_2_Koylash_lozim_129000.jpg",
-        "image": "tovarlar/Koylaklar/Naturalka_2_Koylash_lozim_129000.jpg",
+        "img": "tovarlar/Koylaklar/Naturalka_2___koylak_lozim_129000.jpg",
+        "image": "tovarlar/Koylaklar/Naturalka_2___koylak_lozim_129000.jpg",
         "description": "To'q yashil, yumshoq naturalka materialdan tikilgan uy to'plami — ko'ylak + shim.\n\n💚 Materiali: naturalka, terini qichitmaydi, juda yumshoq va issiq\n💚 Ko'ylak oldida nafis toshli naqsh — qimmat ko'rinadi\n💚 Erkin bichim — uyda ham, mehmon kutishda ham qulay\n💚 Rangi: to'q zumrad yashil",
         "sizes": [
             "Standart 44-54"
         ],
         "images": [
-            "tovarlar/Koylaklar/Naturalka_2_Koylash_lozim_129000.jpg"
+            "tovarlar/Koylaklar/Naturalka_2___koylak_lozim_129000.jpg"
         ],
         "qoldiq": 1
     },
