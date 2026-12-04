@@ -67,7 +67,6 @@
         wishlist = new Set();
     }
 
-<<<<<<< Updated upstream
     let productViews = {};
     let sharedQuizResults = [];
     function getQuizPercentage(item) {
@@ -128,21 +127,7 @@
                     productViews[id] = Math.max(Number(productViews[id]) || 0, Number(views[id]) || 0);
                 });
                 localStorage.setItem("qodirovs-product-views", JSON.stringify(productViews));
-=======
-    const productViews = {};
 
-    // Fetch live views from stats.json / /api/track (100% unified with stats.json, ignoring local storage old numbers)
-    Promise.race([
-        fetch('/api/track').then(res => res.json()),
-        fetch('stats.json').then(res => res.json())
-    ])
-        .then(data => {
-            const views = data && data.stats ? data.stats.views : (data && data.views ? data.views : null);
-            if (views && typeof views === 'object') {
-                Object.keys(views).forEach(k => {
-                    productViews[k] = views[k];
-                });
->>>>>>> Stashed changes
                 renderProducts();
             }
             if (data && Array.isArray(data.quiz)) {
