@@ -1271,9 +1271,9 @@
     "qoldiq": 1,
     "images": [
       "tovarlar/Pastel/Pastel_5_Bambuk_69000.jpg",
-      "tovarlar/Pastel/Pastel_5_Bambuk_69000_2_2.jpg",
-      "tovarlar/Pastel/Pastel_5_Bambuk_69000_3_4.jpg",
-      "tovarlar/Pastel/Pastel_5_Bambuk_69000_4_3.jpg"
+      "tovarlar/Pastel/Pastel_5_Bambuk_69000_2_3.jpg",
+      "tovarlar/Pastel/Pastel_5_Bambuk_69000_3_3.jpg",
+      "tovarlar/Pastel/Pastel_5_Bambuk_69000_4_2.jpg"
     ]
   },
   "tovarlar/Pastel/Pastel_3_Bambuk_69000.jpg": {
@@ -1363,9 +1363,9 @@
     "price": 69000,
     "images": [
       "tovarlar/Pastel/Pastel_6___Bambuk_69000.jpg",
-      "tovarlar/Pastel/Pastel_6___Bambuk_69000_2_2.jpg",
-      "tovarlar/Pastel/Pastel_6___Bambuk_69000_3_3.jpg",
-      "tovarlar/Pastel/Pastel_6___Bambuk_69000_4_2.jpg"
+      "tovarlar/Pastel/Pastel_6___Bambuk_69000_2_3.jpg",
+      "tovarlar/Pastel/Pastel_6___Bambuk_69000_3_2.jpg",
+      "tovarlar/Pastel/Pastel_6___Bambuk_69000_4_3.jpg"
     ]
   },
   "tovarlar/Pastel/Pastel_7___Bambuk_69000.jpg": {
@@ -1374,9 +1374,9 @@
     "price": 69000,
     "images": [
       "tovarlar/Pastel/Pastel_7___Bambuk_69000.jpg",
-      "tovarlar/Pastel/Pastel_7___Bambuk_69000_2_2.jpg",
-      "tovarlar/Pastel/Pastel_7___Bambuk_69000_3_3.jpg",
-      "tovarlar/Pastel/Pastel_7___Bambuk_69000_4_2.jpg"
+      "tovarlar/Pastel/Pastel_7___Bambuk_69000_2_3.jpg",
+      "tovarlar/Pastel/Pastel_7___Bambuk_69000_3_2.jpg",
+      "tovarlar/Pastel/Pastel_7___Bambuk_69000_4_3.jpg"
     ]
   },
   "tovarlar/Pastel/Pastel_8___Bambuk_69000.jpg": {
@@ -1385,9 +1385,9 @@
     "price": 69000,
     "images": [
       "tovarlar/Pastel/Pastel_8___Bambuk_69000.jpg",
-      "tovarlar/Pastel/Pastel_8___Bambuk_69000_2_2.jpg",
-      "tovarlar/Pastel/Pastel_8___Bambuk_69000_3_3.jpg",
-      "tovarlar/Pastel/Pastel_8___Bambuk_69000_4_3.jpg"
+      "tovarlar/Pastel/Pastel_8___Bambuk_69000_2_3.jpg",
+      "tovarlar/Pastel/Pastel_8___Bambuk_69000_3_2.jpg",
+      "tovarlar/Pastel/Pastel_8___Bambuk_69000_4_2.jpg"
     ]
   },
   "tovarlar/Pastel/Pastel_9___Bambuk_69000.jpg": {
@@ -1396,8 +1396,8 @@
     "price": 69000,
     "images": [
       "tovarlar/Pastel/Pastel_9___Bambuk_69000.jpg",
-      "tovarlar/Pastel/Pastel_9___Bambuk_69000_2_3.jpg",
-      "tovarlar/Pastel/Pastel_9___Bambuk_69000_3_2.jpg"
+      "tovarlar/Pastel/Pastel_9___Bambuk_69000_2_2.jpg",
+      "tovarlar/Pastel/Pastel_9___Bambuk_69000_3_3.jpg"
     ]
   },
   "tovarlar/Pastel/Pastel_10___Jatka_249000.jpg": {
@@ -1406,8 +1406,8 @@
     "price": 249000,
     "images": [
       "tovarlar/Pastel/Pastel_10___Jatka_249000.jpg",
-      "tovarlar/Pastel/Pastel_10___Jatka_249000_2_2.jpg",
-      "tovarlar/Pastel/Pastel_10___Jatka_249000_3_2.jpg"
+      "tovarlar/Pastel/Pastel_10___Jatka_249000_2_3.jpg",
+      "tovarlar/Pastel/Pastel_10___Jatka_249000_3_3.jpg"
     ]
   },
   "tovarlar/Pastel/Pastel_12___Jatka_239000.jpg": {
@@ -1416,8 +1416,8 @@
     "price": 239000,
     "images": [
       "tovarlar/Pastel/Pastel_12___Jatka_239000.jpg",
-      "tovarlar/Pastel/Pastel_12___Jatka_239000_2_2.jpg",
-      "tovarlar/Pastel/Pastel_12___Jatka_239000_3_3.jpg"
+      "tovarlar/Pastel/Pastel_12___Jatka_239000_2_3.jpg",
+      "tovarlar/Pastel/Pastel_12___Jatka_239000_3_2.jpg"
     ]
   },
   "tovarlar/Pastel/Pastel_11___Jatka_249000_1796334920275829830.jpg": {
@@ -1475,5 +1475,37 @@
     "qoldiq": 1,
     "name": "Balshmerka dvoyka 1",
     "price": 199
+  },
+  "tovarlar/Koylaklar/Balshmerka_2___koylak_lozim_189000.jpg": {
+    "description": "Materal: Mramor \nTepa uzunligi 1m",
+    "sizes": [
+      "Standart 50-58"
+    ],
+    "qoldiq": 1,
+    "name": "Balshmerka 2 - ko'ylak lozim",
+    "price": 189000
+  },
+  "tovarlar/Koylaklar/Kashmir_dvoyka_2_149000.jpg": {
+    "description": "Materal: kashmir qalin\nYaxshi zamola ishlatilgan",
+    "sizes": [
+      "Standart 50-54"
+    ],
+    "variants": [
+      {
+        "color": "Yashil",
+        "image": "tovarlar/Koylaklar/Kashmir_dvoyka_2_149000_Yashil.jpg"
+      },
+      {
+        "color": "Jigarrang",
+        "image": "tovarlar/Koylaklar/Kashmir_dvoyka_2_149000_Jigarrang.jpg"
+      },
+      {
+        "color": "Bej (Qaymoqrang)",
+        "image": "tovarlar/Koylaklar/Kashmir_dvoyka_2_149000_Bej_Qaymoqrang.jpg"
+      }
+    ],
+    "qoldiq": 1,
+    "name": "Kashmir dvoyka 2",
+    "price": 149000
   }
 }
