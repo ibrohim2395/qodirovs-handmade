@@ -1429,5 +1429,14 @@
       "tovarlar/Pastel/Pastel_11___Jatka_249000_1796334920275829830_2.jpg",
       "tovarlar/Pastel/Pastel_11___Jatka_249000_1796334920275829830_3.jpg"
     ]
+  },
+  "tovarlar/Koylaklar/Naturalka_1_99000.jpg": {
+    "description": "Qodirov's Handmade — yangi kolleksiya ✨\n\nTo'q yashil, yumshoq naturalka materialdan tikilgan uy to'plami — ko'ylak + shim.\n\n💚 Materiali: naturalka, terini qichitmaydi, juda yumshoq va issiq\n💚 Ko'ylak oldida nafis toshli naqsh — qimmat ko'rinadi\n💚 Erkin bichim — uyda ham, mehmon kutishda ham qulay\n💚 Rangi: to'q zumrad yashil",
+    "sizes": [
+      "Standart 48-56"
+    ],
+    "qoldiq": 1,
+    "name": "Naturalka 1",
+    "price": 99000
   }
 }
