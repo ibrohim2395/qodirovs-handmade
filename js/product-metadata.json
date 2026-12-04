@@ -1271,9 +1271,9 @@
     "qoldiq": 1,
     "images": [
       "tovarlar/Pastel/Pastel_5_Bambuk_69000.jpg",
-      "tovarlar/Pastel/Pastel_5_Bambuk_69000_2_3.jpg",
-      "tovarlar/Pastel/Pastel_5_Bambuk_69000_3_3.jpg",
-      "tovarlar/Pastel/Pastel_5_Bambuk_69000_4_2.jpg"
+      "tovarlar/Pastel/Pastel_5_Bambuk_69000_2_2.jpg",
+      "tovarlar/Pastel/Pastel_5_Bambuk_69000_3_4.jpg",
+      "tovarlar/Pastel/Pastel_5_Bambuk_69000_4_3.jpg"
     ]
   },
   "tovarlar/Pastel/Pastel_3_Bambuk_69000.jpg": {
@@ -1363,9 +1363,9 @@
     "price": 69000,
     "images": [
       "tovarlar/Pastel/Pastel_6___Bambuk_69000.jpg",
-      "tovarlar/Pastel/Pastel_6___Bambuk_69000_2_3.jpg",
-      "tovarlar/Pastel/Pastel_6___Bambuk_69000_3_2.jpg",
-      "tovarlar/Pastel/Pastel_6___Bambuk_69000_4_3.jpg"
+      "tovarlar/Pastel/Pastel_6___Bambuk_69000_2_2.jpg",
+      "tovarlar/Pastel/Pastel_6___Bambuk_69000_3_3.jpg",
+      "tovarlar/Pastel/Pastel_6___Bambuk_69000_4_2.jpg"
     ]
   },
   "tovarlar/Pastel/Pastel_7___Bambuk_69000.jpg": {
@@ -1374,9 +1374,9 @@
     "price": 69000,
     "images": [
       "tovarlar/Pastel/Pastel_7___Bambuk_69000.jpg",
-      "tovarlar/Pastel/Pastel_7___Bambuk_69000_2_3.jpg",
-      "tovarlar/Pastel/Pastel_7___Bambuk_69000_3_2.jpg",
-      "tovarlar/Pastel/Pastel_7___Bambuk_69000_4_3.jpg"
+      "tovarlar/Pastel/Pastel_7___Bambuk_69000_2_2.jpg",
+      "tovarlar/Pastel/Pastel_7___Bambuk_69000_3_3.jpg",
+      "tovarlar/Pastel/Pastel_7___Bambuk_69000_4_2.jpg"
     ]
   },
   "tovarlar/Pastel/Pastel_8___Bambuk_69000.jpg": {
@@ -1385,9 +1385,9 @@
     "price": 69000,
     "images": [
       "tovarlar/Pastel/Pastel_8___Bambuk_69000.jpg",
-      "tovarlar/Pastel/Pastel_8___Bambuk_69000_2_3.jpg",
-      "tovarlar/Pastel/Pastel_8___Bambuk_69000_3_2.jpg",
-      "tovarlar/Pastel/Pastel_8___Bambuk_69000_4_2.jpg"
+      "tovarlar/Pastel/Pastel_8___Bambuk_69000_2_2.jpg",
+      "tovarlar/Pastel/Pastel_8___Bambuk_69000_3_3.jpg",
+      "tovarlar/Pastel/Pastel_8___Bambuk_69000_4_3.jpg"
     ]
   },
   "tovarlar/Pastel/Pastel_9___Bambuk_69000.jpg": {
@@ -1396,8 +1396,8 @@
     "price": 69000,
     "images": [
       "tovarlar/Pastel/Pastel_9___Bambuk_69000.jpg",
-      "tovarlar/Pastel/Pastel_9___Bambuk_69000_2_2.jpg",
-      "tovarlar/Pastel/Pastel_9___Bambuk_69000_3_3.jpg"
+      "tovarlar/Pastel/Pastel_9___Bambuk_69000_2_3.jpg",
+      "tovarlar/Pastel/Pastel_9___Bambuk_69000_3_2.jpg"
     ]
   },
   "tovarlar/Pastel/Pastel_10___Jatka_249000.jpg": {
@@ -1406,8 +1406,8 @@
     "price": 249000,
     "images": [
       "tovarlar/Pastel/Pastel_10___Jatka_249000.jpg",
-      "tovarlar/Pastel/Pastel_10___Jatka_249000_2_3.jpg",
-      "tovarlar/Pastel/Pastel_10___Jatka_249000_3_3.jpg"
+      "tovarlar/Pastel/Pastel_10___Jatka_249000_2_2.jpg",
+      "tovarlar/Pastel/Pastel_10___Jatka_249000_3_2.jpg"
     ]
   },
   "tovarlar/Pastel/Pastel_12___Jatka_239000.jpg": {
@@ -1416,8 +1416,8 @@
     "price": 239000,
     "images": [
       "tovarlar/Pastel/Pastel_12___Jatka_239000.jpg",
-      "tovarlar/Pastel/Pastel_12___Jatka_239000_2_3.jpg",
-      "tovarlar/Pastel/Pastel_12___Jatka_239000_3_2.jpg"
+      "tovarlar/Pastel/Pastel_12___Jatka_239000_2_2.jpg",
+      "tovarlar/Pastel/Pastel_12___Jatka_239000_3_3.jpg"
     ]
   },
   "tovarlar/Pastel/Pastel_11___Jatka_249000_1796334920275829830.jpg": {
@@ -1457,25 +1457,6 @@
     "name": "Kashmir dvoyka",
     "price": 159000
   },
-  "tovarlar/Koylaklar/Balshmerka_dvoyka_1_199000.jpg": {
-    "description": "Dubayiskiy bambuk\nTepa uzunligi 95 sm",
-    "sizes": [
-      "Standart 54-60"
-    ],
-    "variants": [
-      {
-        "color": "Ko'k",
-        "image": "tovarlar/Koylaklar/Balshmerka_dvoyka_1_199000_Ko_k.jpg"
-      },
-      {
-        "color": "Qora",
-        "image": "tovarlar/Koylaklar/Balshmerka_dvoyka_1_199000_Qora.jpg"
-      }
-    ],
-    "qoldiq": 1,
-    "name": "Balshmerka dvoyka 1",
-    "price": 199
-  },
   "tovarlar/Koylaklar/Balshmerka_2___koylak_lozim_189000.jpg": {
     "description": "Materal: Mramor \nTepa uzunligi 1m",
     "sizes": [
@@ -1507,5 +1488,37 @@
     "qoldiq": 1,
     "name": "Kashmir dvoyka 2",
     "price": 149000
+  },
+  "tovarlar/Koylaklar/Balshmerka_dvoyka_1_179000.jpg": {
+    "description": "Dubayiskiy bambuk\nTepa uzunligi 95 sm",
+    "sizes": [
+      "Standart 54-60"
+    ],
+    "variants": [
+      {
+        "color": "Ko'k",
+        "image": "tovarlar/Koylaklar/Balshmerka_dvoyka_1_179000_Ko_k.jpg"
+      },
+      {
+        "color": "Qora",
+        "image": "tovarlar/Koylaklar/Balshmerka_dvoyka_1_179000_Qora.jpg"
+      }
+    ],
+    "qoldiq": 1,
+    "name": "Balshmerka dvoyka 1",
+    "price": 199
+  },
+  "tovarlar/Pastel/Pastel_13___Jatka_249000.jpg": {
+    "images": [
+      "tovarlar/Pastel/Pastel_13___Jatka_249000_2.jpg",
+      "tovarlar/Pastel/Pastel_13___Jatka_249000_3.jpg"
+    ],
+    "description": "Yotoqxonangizga chiroy va qulaylik olib kiradigan choyshab to'plami.\n\nBu to'plam — uxlash uchun ham, xonangizni chiroyli ko'rsatish uchun ham mo'ljallangan. Yumshoq matosi tanangizga yoqimli tegadi, terni tortadi, uyqungizni yanada sokin qiladi.\n\nTo'plam tarkibi:\nChoyshab, ko'rpa jildi va yostiq jildlari.\n\nFarqi nimada?\nNaqshi o'chmaydi, rangi o'zgarib ketmaydi, matosi yuvilganda ham shaklini yo'qotmaydi. Har bir naqsh alohida tanlangan\n\nEslatma: Danitella firmasi maxsuloti.",
+    "sizes": [
+      "2-kishilik (200x220)"
+    ],
+    "qoldiq": 1,
+    "name": "Pastel 13 - Jatka",
+    "price": 249000
   }
 }
