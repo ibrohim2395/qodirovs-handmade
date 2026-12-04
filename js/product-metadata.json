@@ -1271,9 +1271,9 @@
     "qoldiq": 1,
     "images": [
       "tovarlar/Pastel/Pastel_5_Bambuk_69000.jpg",
-      "tovarlar/Pastel/Pastel_5_Bambuk_69000_2_3.jpg",
-      "tovarlar/Pastel/Pastel_5_Bambuk_69000_3_3.jpg",
-      "tovarlar/Pastel/Pastel_5_Bambuk_69000_4_2.jpg"
+      "tovarlar/Pastel/Pastel_5_Bambuk_69000_2_2.jpg",
+      "tovarlar/Pastel/Pastel_5_Bambuk_69000_3_4.jpg",
+      "tovarlar/Pastel/Pastel_5_Bambuk_69000_4_3.jpg"
     ]
   },
   "tovarlar/Pastel/Pastel_3_Bambuk_69000.jpg": {
@@ -1363,9 +1363,9 @@
     "price": 69000,
     "images": [
       "tovarlar/Pastel/Pastel_6___Bambuk_69000.jpg",
-      "tovarlar/Pastel/Pastel_6___Bambuk_69000_2_3.jpg",
-      "tovarlar/Pastel/Pastel_6___Bambuk_69000_3_2.jpg",
-      "tovarlar/Pastel/Pastel_6___Bambuk_69000_4_3.jpg"
+      "tovarlar/Pastel/Pastel_6___Bambuk_69000_2_2.jpg",
+      "tovarlar/Pastel/Pastel_6___Bambuk_69000_3_3.jpg",
+      "tovarlar/Pastel/Pastel_6___Bambuk_69000_4_2.jpg"
     ]
   },
   "tovarlar/Pastel/Pastel_7___Bambuk_69000.jpg": {
@@ -1374,9 +1374,9 @@
     "price": 69000,
     "images": [
       "tovarlar/Pastel/Pastel_7___Bambuk_69000.jpg",
-      "tovarlar/Pastel/Pastel_7___Bambuk_69000_2_3.jpg",
-      "tovarlar/Pastel/Pastel_7___Bambuk_69000_3_2.jpg",
-      "tovarlar/Pastel/Pastel_7___Bambuk_69000_4_3.jpg"
+      "tovarlar/Pastel/Pastel_7___Bambuk_69000_2_2.jpg",
+      "tovarlar/Pastel/Pastel_7___Bambuk_69000_3_3.jpg",
+      "tovarlar/Pastel/Pastel_7___Bambuk_69000_4_2.jpg"
     ]
   },
   "tovarlar/Pastel/Pastel_8___Bambuk_69000.jpg": {
@@ -1385,9 +1385,9 @@
     "price": 69000,
     "images": [
       "tovarlar/Pastel/Pastel_8___Bambuk_69000.jpg",
-      "tovarlar/Pastel/Pastel_8___Bambuk_69000_2_3.jpg",
-      "tovarlar/Pastel/Pastel_8___Bambuk_69000_3_2.jpg",
-      "tovarlar/Pastel/Pastel_8___Bambuk_69000_4_2.jpg"
+      "tovarlar/Pastel/Pastel_8___Bambuk_69000_2_2.jpg",
+      "tovarlar/Pastel/Pastel_8___Bambuk_69000_3_3.jpg",
+      "tovarlar/Pastel/Pastel_8___Bambuk_69000_4_3.jpg"
     ]
   },
   "tovarlar/Pastel/Pastel_9___Bambuk_69000.jpg": {
@@ -1396,8 +1396,8 @@
     "price": 69000,
     "images": [
       "tovarlar/Pastel/Pastel_9___Bambuk_69000.jpg",
-      "tovarlar/Pastel/Pastel_9___Bambuk_69000_2_2.jpg",
-      "tovarlar/Pastel/Pastel_9___Bambuk_69000_3_3.jpg"
+      "tovarlar/Pastel/Pastel_9___Bambuk_69000_2_3.jpg",
+      "tovarlar/Pastel/Pastel_9___Bambuk_69000_3_2.jpg"
     ]
   },
   "tovarlar/Pastel/Pastel_10___Jatka_249000.jpg": {
@@ -1406,8 +1406,8 @@
     "price": 249000,
     "images": [
       "tovarlar/Pastel/Pastel_10___Jatka_249000.jpg",
-      "tovarlar/Pastel/Pastel_10___Jatka_249000_2_3.jpg",
-      "tovarlar/Pastel/Pastel_10___Jatka_249000_3_3.jpg"
+      "tovarlar/Pastel/Pastel_10___Jatka_249000_2_2.jpg",
+      "tovarlar/Pastel/Pastel_10___Jatka_249000_3_2.jpg"
     ]
   },
   "tovarlar/Pastel/Pastel_12___Jatka_239000.jpg": {
@@ -1416,8 +1416,8 @@
     "price": 239000,
     "images": [
       "tovarlar/Pastel/Pastel_12___Jatka_239000.jpg",
-      "tovarlar/Pastel/Pastel_12___Jatka_239000_2_3.jpg",
-      "tovarlar/Pastel/Pastel_12___Jatka_239000_3_2.jpg"
+      "tovarlar/Pastel/Pastel_12___Jatka_239000_2_2.jpg",
+      "tovarlar/Pastel/Pastel_12___Jatka_239000_3_3.jpg"
     ]
   },
   "tovarlar/Pastel/Pastel_11___Jatka_249000_1796334920275829830.jpg": {
@@ -1515,25 +1515,6 @@
     "name": "Pastel 14 - Jatka",
     "price": 249000
   },
-  "tovarlar/Koylaklar/Balshmerka_dvoyka_1_179000.jpg": {
-    "description": "Dubayiskiy bambuk\nTepa uzunligi 95 sm",
-    "sizes": [
-      "Standart 54-60"
-    ],
-    "variants": [
-      {
-        "color": "Ko'k",
-        "image": "tovarlar/Koylaklar/Balshmerka_dvoyka_1_179000_Ko_k.jpg"
-      },
-      {
-        "color": "Qora",
-        "image": "tovarlar/Koylaklar/Balshmerka_dvoyka_1_179000_Qora.jpg"
-      }
-    ],
-    "qoldiq": 1,
-    "name": "Balshmerka dvoyka 1",
-    "price": 199
-  },
   "tovarlar/Pastel/Pastel_5_Bambuk__69000.jpg": {
     "qoldiq": 1,
     "name": "Pastel 5 Bambuk",
@@ -1543,5 +1524,444 @@
     "qoldiq": 1,
     "name": "Pastel 11 Jatka",
     "price": 249000
+  },
+  "tovarlar/Koylaklar/Balshmerka_dvoyka_1__199000.jpg": {
+    "description": "Dubayiskiy bambuk\nTepa uzunligi 95 sm",
+    "sizes": [
+      "Standart 54-60"
+    ],
+    "qoldiq": 1,
+    "name": "Balshmerka dvoyka 1",
+    "price": 199000,
+    "images": [
+      "tovarlar/Koylaklar/Balshmerka_dvoyka_1__199000.jpg"
+    ],
+    "category": "Ko'ylaklar"
+  },
+  "tovarlar/Bijuteriya/5_tali_kamplekt_qisqichlar_2_30000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Bijuteriya/5tali_kamplekt_qisqichlar_1_30000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Bijuteriya/Atlasli_toplam__bantli_rezinka_krab_kichik_zakolkalar_30000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Bijuteriya/Braslet_1_12000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Bijuteriya/Braslet_2_12000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Bijuteriya/Braslet_3_12000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Bijuteriya/Braslet_4_12000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Bijuteriya/Gilosli_zakolka_baxmal_bantiklar_30000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Bijuteriya/Nabor_zanjir_braslet_35000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Bijuteriya/PREMIUM_NABOR_1_65000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Bijuteriya/PREMIUM_NABOR_2_65000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Bijuteriya/PREMIUM_NABOR_3_50000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Bijuteriya/PREMIUM_NABOR_4_45000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Bijuteriya/PREMIUM_ZIRAK_Sirkon_toshli_1_35000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Bijuteriya/PREMIUM_ZIRAK_Sirkon_toshli_2_35000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Bijuteriya/PREMIUM_ZIRAK_Sirkon_toshli_3_35000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Bijuteriya/PREMIUM_ZIRAK_Sirkon_toshli_4_40000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Bijuteriya/PREMIUM_ZIRAK_Sirkon_toshli_5_40000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Bijuteriya/PREMIUM_ZIRAK_Sirkon_toshli_6_40000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Bijuteriya/PREMIUM_ZRAKLAR_25000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Bijuteriya/PREMIUM_ZRAKLAR_2_30000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Bijuteriya/PREMIUM_ZRAKLAR_3_25000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Bijuteriya/Qizil_3tali_qisqich_30000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Bijuteriya/Qizil_oq_bayram_to_plami_30000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Bijuteriya/Sirkonli_braslet_12000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Bijuteriya/Uzuk_10000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Bijuteriya/Zanjir__10000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Bijuteriya/Zanjir_1_10000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Bijuteriya/Zanjir_2_20000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Bijuteriya/Zanjir_Alloh_99_ism_yozilgan_20000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Bijuteriya/ZRAKLAR_1_15000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Bijuteriya/ZRAKLAR_2_15000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Bijuteriya/ZRAKLAR_3_10000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Bijuteriya/ZRAKLAR_4_30000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Bijuteriya/ZRAKLAR_5_30000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Bijuteriya/ZRAKLAR_6_25000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Bijuteriya/ZRAKLAR_7_25000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Ich_kiyim/Tursik_1_15000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Ich_kiyim/Tursik_2_15000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Ich_kiyim/Tursik_3_15000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Koylaklar/Balshmerka_2___koylak_lozim_189000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Koylaklar/Balshmerka_dvoyka_1__199000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Koylaklar/Hudiy_va_yubka_199000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Koylaklar/Kashmir_dvoyka_159000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Koylaklar/Kashmir_dvoyka_2_149000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Koylaklar/Keng_koylak_99000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Koylaklar/Naturalka_1_99000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Koylaklar/Naturalka_2___koylak_lozim_129000.webp": {
+    "qoldiq": 1,
+    "name": "Naturalka 2 - ko'ylak lozim",
+    "price": 129000
+  },
+  "tovarlar/Koylaklar/Nmcha_qishkiy_100000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Koylaklar/Qishki_koylak_100000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Koylaklar/Velikan_vishibkali_koylak_135000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Parfyumeriya/3_in_1_PALETKA_Bitta_paletkada_to_liq_makiyaj__40000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Parfyumeriya/Amber_s_Secret_60000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Parfyumeriya/Dear_Body_75000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Parfyumeriya/Dezdarant_30000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Parfyumeriya/Feramon_atir_10ml_19000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Parfyumeriya/Feramonli_atir_50000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Parfyumeriya/GABRINI_Brow_Fixing_Gel_Soap_Effect_15000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Parfyumeriya/Guruch_nabor_30000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Parfyumeriya/Huram_gilinasi_30000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Parfyumeriya/Kapsula_1_kok_60_dona_30000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Parfyumeriya/Kapsula_2__pushti_60_dona_30000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Parfyumeriya/Kitobli_ten__rtancha_40000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Parfyumeriya/Kitobli_tenlar_35000_1795943371404686700.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Parfyumeriya/Lamsa_lasion_30000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Parfyumeriya/M_Tanalka_20000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Parfyumeriya/Makyaj_sprey_60000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Parfyumeriya/Makyaj_sprey_2_60000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Parfyumeriya/Niqob_50000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Parfyumeriya/Peeling_geli_1_32000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Parfyumeriya/Peeling_geli_2_32000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Parfyumeriya/Peeling_geli_3_32000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Parfyumeriya/Pink_gel_dushi_35000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Parfyumeriya/Pink_skrab_35000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Parfyumeriya/Pink_smuzi_krem_35000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Parfyumeriya/Pink_sprey_shimmer_35000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Parfyumeriya/Qosh_teni_15000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Parfyumeriya/Qosh_va_koz_geli_20000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Parfyumeriya/SPF___50_50000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Parfyumeriya/Tush_1___Bejviy_rangli_15000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Parfyumeriya/Tush_2___Sky__Pushti_15000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Parfyumeriya/Tush_3___kulrang_20000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Parfyumeriya/Tush_4___Tilarang_20000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Parfyumeriya/Yara_feramonli_atir_50000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Parfyumeriya/YUM_YUM_OLIVE_DORRIS__100000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Parfyumeriya/ZARA_BLOOM_ORCHID__100000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Pastel/Pastel_1_Bambuk_69000.webp": {
+    "qoldiq": 1,
+    "name": "Pastel 1 Bambuk",
+    "price": 69000
+  },
+  "tovarlar/Pastel/Pastel_2_Bambuk_69000.webp": {
+    "qoldiq": 1,
+    "name": "Pastel 2 Bambuk",
+    "price": 69000
+  },
+  "tovarlar/Pastel/Pastel_3_Bambuk_69000.webp": {
+    "qoldiq": 1,
+    "name": "Pastel 3 Bambuk",
+    "price": 69000
+  },
+  "tovarlar/Pastel/Pastel_4_Bambuk__69000.webp": {
+    "qoldiq": 1,
+    "name": "Pastel 4 Bambuk",
+    "price": 69000
+  },
+  "tovarlar/Pastel/Pastel_5_Bambuk_69000.webp": {
+    "qoldiq": 1,
+    "name": "Pastel 5 Bambuk",
+    "price": 69000
+  },
+  "tovarlar/Pastel/Pastel_5_Bambuk__69000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Pastel/Pastel_6___Bambuk_69000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Pastel/Pastel_7___Bambuk_69000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Pastel/Pastel_8___Bambuk_69000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Pastel/Pastel_9___Bambuk_69000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Pastel/Pastel_10___Jatka_249000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Pastel/Pastel_11___Jatka_249000_1796334920275829830.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Pastel/Pastel_11_Jatka__249000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Pastel/Pastel_12___Jatka_239000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Pastel/Pastel_13___Jatka_249000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Pastel/Pastel_14___Jatka_249000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Pastel/Yostiq___Aloe_Vera_Yashil_160000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Pastel/Yostiq___Deep_Sleep_Kok_140000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Pastel/Yostiq___Fashion_Pillow_Tovus_patli_140000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Penuar/Body_1_50000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Penuar/Body_2_50000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Penuar/Body_3_50000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Penuar/Body_4_50000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Penuar/Penuar_1_80000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Penuar/Penuar_2_80000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Penuar/Penuar_3_80000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Penuar/Penuar_4_60000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Penuar/Penuar_5_60000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Penuar/Penuar_6__oldi_zanjirli__60000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Penuar/Penuar_7___mayda_gulli_80000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Penuar/Penuar_8___orqasi_zanjirli_99000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Penuar/Penuar_9_60000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Pijama/Love_3tali_pijama_99000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Pijama/Momiq_bantili_99000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Pijama/Momiq_pijama_1_99000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Pijama/Pijama_1___3_tali_99000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Pijama/Pijama_3___Balshimerka_120000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Pijama/Pijama_yengi_uzun_1_99000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Pijama/Velvet_pijama_Premium_Collection__99000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Pijama/Yengi_kalta_pijama_60000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Pijama/Yengi_kalta_pijama_2_99000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Pijama/Yengi_uzun_pijama_99000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/Pijama/Yengi_uzun_pijama_2_99000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/To_plam/Nabor_1_99000_1795969502273431800.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/To_plam/Nabor_2_99000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/To_plam/Nabor_3_99000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/To_plam/Nabor_4_99000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/To_plam/Nabor_5_99000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/To_plam/Nabor_6_99000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/To_plam/Nabor_7_99000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/To_plam/Nabor_8_99000.webp": {
+    "qoldiq": 1
+  },
+  "tovarlar/To_plam/Nabor_9_99000.webp": {
+    "qoldiq": 1
   }
 }

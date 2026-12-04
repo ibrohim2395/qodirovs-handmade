@@ -46,7 +46,13 @@
     const deliveryReminder = document.getElementById("delivery-reminder");
     const cart = [];
     const ITEMS_PER_PAGE = 50;
-    const newestProductThreshold = Math.max(0, Math.max(...products.map(product => Number(product.id) || 0)) - 7);
+    function isNewProduct(product) {
+        if (!product || !product.created_at) return false;
+        const createdDate = new Date(product.created_at).getTime();
+        if (isNaN(createdDate)) return false;
+        const fourteenDaysMs = 14 * 24 * 60 * 60 * 1000;
+        return (Date.now() - createdDate) <= fourteenDaysMs;
+    }
     let nextCartKey = 1;
     let activeCategory = CATEGORIES[0] || "Barchasi";
     let activePage = 1;
@@ -115,6 +121,7 @@
         console.warn("Mahsulot ko'rishlarining lokal nusxasi o'qilmadi.", error);
     }
 
+    /*
     fetch('/api/track')
         .then(response => {
             if (!response.ok) throw new Error(`Statistika API ${response.status} qaytardi.`);
@@ -135,8 +142,10 @@
             }
         })
         .catch(error => console.error("Umumiy mahsulot statistikasi yuklanmadi.", error));
+    */
 
     function sendStatsEvent(eventData) {
+        /*
         fetch('/api/track', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -153,6 +162,7 @@
                 }
             })
             .catch(error => console.error("Statistika umumiy manbaga yuborilmadi.", error));
+        */
     }
 
 
@@ -166,6 +176,7 @@
     }
 
     // Load remote stats from Vercel/GitHub API and re-render views in UI
+    /*
     window.addEventListener("DOMContentLoaded", () => {
         fetch('/api/track')
             .then(res => res.json())
@@ -182,13 +193,14 @@
             })
             .catch(err => console.log("Remote stats load skipped:", err));
     });
+    */
 
 
 
     function incrementProductViews(productId) {
         const idStr = String(productId);
-        getProductViews(idStr);
-        productViews[idStr] += 1;
+        const currentViews = getProductViews(idStr);
+        productViews[idStr] = currentViews + 1;
         localStorage.setItem("qodirovs-product-views", JSON.stringify(productViews));
         const product = products.find(item => String(item.id) === idStr);
         sendStatsEvent({
@@ -196,10 +208,21 @@
             id: productId,
             product_title: product ? product.name : ''
         });
+        if (typeof renderProducts === "function") {
+            renderProducts();
+        }
     }
 
     const formatPrice = amount => `${Number(amount || 0).toLocaleString("uz-UZ")} so'm`;
-    const imageUrl = value => encodeURI(String(value || ""));
+    const imageUrl = value => {
+        if (!value) return "";
+        let str = String(value);
+        if (str.startsWith("/")) str = str.substring(1);
+        if (str.startsWith("tovarlar/") || str.startsWith("img/")) {
+            return encodeURI("./" + str);
+        }
+        return encodeURI(str);
+    };
     const YANDEX_MAP_URL = "https://yandex.ru/maps/org/139309372609?si=ayhuqggr96uc7zv9c2k5mguq2c";
     const GOOGLE_MAP_URL = "https://www.google.com/maps/place/Qodirov's+Handmade/@41.3093936,69.1355248,20z/data=!4m6!3m5!1s0x38ae899e38bfa4c7:0xaca5daaf008e0dfa!8m2!3d41.3094523!4d69.1355343!16s%2Fg%2F11x6dhgvx8?entry=ttu";
     const deliveryMethods = {
@@ -410,11 +433,11 @@
                         <button class="product-image-button" type="button" data-action="quick-view" data-id="${Number(product.id)}"
                             aria-label="${escapeHTML(product.name)} mahsulotini ko'rish">
                             <img class="product-image" src="${escapeHTML(imageUrl(productImage))}" alt="${escapeHTML(product.name)}"
-                                loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/480x600/f6f1ef/a34f5f?text=Rasm+yo%27q'">
+                                loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://placehold.co/480x600/f6f1ef/a34f5f?text=Rasm+yo%27q'">
                         </button>
                         <span style="position: absolute; bottom: 8px; left: 8px; background: rgba(0,0,0,0.65); color: #fff; font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 10px; z-index: 2;">👁 ${getProductViews(product.id)}</span>
                         ${hasDiscount ? `<span class="sale-badge">-${discount}%</span>` : ""}
-                        ${product.top ? `<span class="top-badge">🔥 Top</span>` : (Number(product.id) >= newestProductThreshold ? `<span class="new-badge">Yangi</span>` : "")}
+                        ${product.top ? `<span class="top-badge">🔥 Top</span>` : (isNewProduct(product) ? `<span class="new-badge">Yangi</span>` : "")}
                         <button class="wishlist-button${isWishlisted ? " is-active" : ""}" type="button"
                             data-action="wishlist" data-id="${Number(product.id)}"
                             aria-label="${isWishlisted ? "Sevimlilardan olib tashlash" : "Sevimlilarga qo'shish"}"
@@ -471,7 +494,7 @@
 
         cartItems.innerHTML = cart.map(item => `
             <article class="cart-item">
-                <img class="cart-item-image" src="${escapeHTML(imageUrl(item.img))}" alt="" loading="lazy">
+                <img class="cart-item-image" src="${escapeHTML(imageUrl(item.img))}" alt="" loading="lazy" decoding="async">
                 <div class="cart-item-main">
                     <div class="cart-item-name">${escapeHTML(cartItemName(item))}</div>
                     <div class="cart-item-price">${formatPrice(item.price)}</div>
@@ -583,7 +606,7 @@
             ...chosen.map(item => `
                 <button class="recommendation-card" type="button" data-recommended-product="${item.id}"
                     aria-label="${escapeHTML(item.name)} mahsulotini ochish">
-                    <img src="${escapeHTML(imageUrl(primaryProductImage(item)))}" alt="" loading="lazy">
+                    <img src="${escapeHTML(imageUrl(primaryProductImage(item)))}" alt="" loading="lazy" decoding="async">
                     <span>${escapeHTML(item.name)}<strong>${escapeHTML(formatPrice(item.price))}</strong></span>
                 </button>
             `),
@@ -620,7 +643,7 @@
         galleryThumbnails.innerHTML = galleryImages.map((image, index) => `
             <button type="button" class="gallery-thumbnail${index === 0 ? " is-selected" : ""}"
                 data-gallery-index="${index}" aria-current="${index === 0}">
-                <img src="${escapeHTML(imageUrl(image))}" alt="${escapeHTML(product.name)} — ${index + 1}-rasm">
+                <img src="${escapeHTML(imageUrl(image))}" alt="${escapeHTML(product.name)} — ${index + 1}-rasm" loading="lazy" decoding="async">
             </button>
         `).join("");
         quickViewCategory.textContent = product.category;
@@ -636,7 +659,7 @@
             ? `<p class="color-options-title">Rangni tanlang:</p><div class="variant-thumbnail-list">${activeVariants.map((variant, index) => `
                 <button class="variant-thumbnail${index === 0 ? " is-selected" : ""}" type="button"
                     data-variant-index="${index}" aria-pressed="${index === 0}">
-                    <img src="${escapeHTML(imageUrl(variant.image))}" alt="" loading="lazy">
+                    <img src="${escapeHTML(imageUrl(variant.image))}" alt="" loading="lazy" decoding="async">
                     <span>${escapeHTML(variant.color)}</span>
                 </button>
             `).join("")}</div>`
@@ -1143,7 +1166,7 @@
     async function loadQuizQuestions() {
         if (quizDataCache) return quizDataCache;
         if (!quizDataPromise) {
-            quizDataPromise = fetch("/js/quiz_data.json")
+            quizDataPromise = fetch("js/quiz_data.json")
                 .then(response => {
                     if (!response.ok) throw new Error(`Savollar fayli ${response.status} javobini qaytardi.`);
                     return response.json();
