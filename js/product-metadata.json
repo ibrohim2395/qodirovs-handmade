@@ -1271,9 +1271,9 @@
     "qoldiq": 1,
     "images": [
       "tovarlar/Pastel/Pastel_5_Bambuk_69000.jpg",
-      "tovarlar/Pastel/Pastel_5_Bambuk_69000_2_2.jpg",
-      "tovarlar/Pastel/Pastel_5_Bambuk_69000_3_4.jpg",
-      "tovarlar/Pastel/Pastel_5_Bambuk_69000_4_3.jpg"
+      "tovarlar/Pastel/Pastel_5_Bambuk_69000_2_3.jpg",
+      "tovarlar/Pastel/Pastel_5_Bambuk_69000_3_3.jpg",
+      "tovarlar/Pastel/Pastel_5_Bambuk_69000_4_2.jpg"
     ]
   },
   "tovarlar/Pastel/Pastel_3_Bambuk_69000.jpg": {
@@ -1363,9 +1363,9 @@
     "price": 69000,
     "images": [
       "tovarlar/Pastel/Pastel_6___Bambuk_69000.jpg",
-      "tovarlar/Pastel/Pastel_6___Bambuk_69000_2_2.jpg",
-      "tovarlar/Pastel/Pastel_6___Bambuk_69000_3_3.jpg",
-      "tovarlar/Pastel/Pastel_6___Bambuk_69000_4_2.jpg"
+      "tovarlar/Pastel/Pastel_6___Bambuk_69000_2_3.jpg",
+      "tovarlar/Pastel/Pastel_6___Bambuk_69000_3_2.jpg",
+      "tovarlar/Pastel/Pastel_6___Bambuk_69000_4_3.jpg"
     ]
   },
   "tovarlar/Pastel/Pastel_7___Bambuk_69000.jpg": {
@@ -1374,9 +1374,9 @@
     "price": 69000,
     "images": [
       "tovarlar/Pastel/Pastel_7___Bambuk_69000.jpg",
-      "tovarlar/Pastel/Pastel_7___Bambuk_69000_2_2.jpg",
-      "tovarlar/Pastel/Pastel_7___Bambuk_69000_3_3.jpg",
-      "tovarlar/Pastel/Pastel_7___Bambuk_69000_4_2.jpg"
+      "tovarlar/Pastel/Pastel_7___Bambuk_69000_2_3.jpg",
+      "tovarlar/Pastel/Pastel_7___Bambuk_69000_3_2.jpg",
+      "tovarlar/Pastel/Pastel_7___Bambuk_69000_4_3.jpg"
     ]
   },
   "tovarlar/Pastel/Pastel_8___Bambuk_69000.jpg": {
@@ -1385,9 +1385,9 @@
     "price": 69000,
     "images": [
       "tovarlar/Pastel/Pastel_8___Bambuk_69000.jpg",
-      "tovarlar/Pastel/Pastel_8___Bambuk_69000_2_2.jpg",
-      "tovarlar/Pastel/Pastel_8___Bambuk_69000_3_3.jpg",
-      "tovarlar/Pastel/Pastel_8___Bambuk_69000_4_3.jpg"
+      "tovarlar/Pastel/Pastel_8___Bambuk_69000_2_3.jpg",
+      "tovarlar/Pastel/Pastel_8___Bambuk_69000_3_2.jpg",
+      "tovarlar/Pastel/Pastel_8___Bambuk_69000_4_2.jpg"
     ]
   },
   "tovarlar/Pastel/Pastel_9___Bambuk_69000.jpg": {
@@ -1396,8 +1396,8 @@
     "price": 69000,
     "images": [
       "tovarlar/Pastel/Pastel_9___Bambuk_69000.jpg",
-      "tovarlar/Pastel/Pastel_9___Bambuk_69000_2_3.jpg",
-      "tovarlar/Pastel/Pastel_9___Bambuk_69000_3_2.jpg"
+      "tovarlar/Pastel/Pastel_9___Bambuk_69000_2_2.jpg",
+      "tovarlar/Pastel/Pastel_9___Bambuk_69000_3_3.jpg"
     ]
   },
   "tovarlar/Pastel/Pastel_10___Jatka_249000.jpg": {
@@ -1406,8 +1406,8 @@
     "price": 249000,
     "images": [
       "tovarlar/Pastel/Pastel_10___Jatka_249000.jpg",
-      "tovarlar/Pastel/Pastel_10___Jatka_249000_2_2.jpg",
-      "tovarlar/Pastel/Pastel_10___Jatka_249000_3_2.jpg"
+      "tovarlar/Pastel/Pastel_10___Jatka_249000_2_3.jpg",
+      "tovarlar/Pastel/Pastel_10___Jatka_249000_3_3.jpg"
     ]
   },
   "tovarlar/Pastel/Pastel_12___Jatka_239000.jpg": {
@@ -1416,8 +1416,8 @@
     "price": 239000,
     "images": [
       "tovarlar/Pastel/Pastel_12___Jatka_239000.jpg",
-      "tovarlar/Pastel/Pastel_12___Jatka_239000_2_2.jpg",
-      "tovarlar/Pastel/Pastel_12___Jatka_239000_3_3.jpg"
+      "tovarlar/Pastel/Pastel_12___Jatka_239000_2_3.jpg",
+      "tovarlar/Pastel/Pastel_12___Jatka_239000_3_2.jpg"
     ]
   },
   "tovarlar/Pastel/Pastel_11___Jatka_249000_1796334920275829830.jpg": {
@@ -1438,15 +1438,6 @@
     "qoldiq": 1,
     "name": "Naturalka 1",
     "price": 99000
-  },
-  "tovarlar/Koylaklar/Naturalka_2___koylak_lozim_129000.jpg": {
-    "description": "To'q yashil, yumshoq naturalka materialdan tikilgan uy to'plami — ko'ylak + shim.\n\n💚 Materiali: naturalka, terini qichitmaydi, juda yumshoq va issiq\n💚 Ko'ylak oldida nafis toshli naqsh — qimmat ko'rinadi\n💚 Erkin bichim — uyda ham, mehmon kutishda ham qulay\n💚 Rangi: to'q zumrad yashil",
-    "sizes": [
-      "Standart 44-54"
-    ],
-    "qoldiq": 1,
-    "name": "Naturalka 2 Koylash lozim",
-    "price": 129000
   },
   "tovarlar/Koylaklar/Kashmir_dvoyka_159000.jpg": {
     "description": "Qizlar, kutgan to'plamlarimiz keldi 😍\nKo'ylagi + ishtoni bilan — tayyor obraz, o'ylab o'tirmaysiz!\n\n🤍 Nima uchun aynan shu to'plam?\n• Matosi yumshoq baxmal — kiyganda tanani siqmaydi, qulay • Ko'ylagi uzun — tizzadan pastga tushadi, chiroyli turadi • Ishtoni o'z matosidan — to'plam bo'lib zo'r ko'rinadi • Uyda, mehmanda, ko'chada — hamma joyda yarashadi",
@@ -1514,35 +1505,6 @@
     "qoldiq": 1,
     "name": "Pastel 14 - Jatka",
     "price": 249000
-  },
-  "tovarlar/Pastel/Pastel_5_Bambuk__69000.jpg": {
-    "qoldiq": 1,
-    "name": "Pastel 5 Bambuk",
-    "price": 69000
-  },
-  "tovarlar/Pastel/Pastel_11_Jatka__249000.jpg": {
-    "qoldiq": 1,
-    "name": "Pastel 11 Jatka",
-    "price": 249000
-  },
-  "tovarlar/Koylaklar/Balshmerka_dvoyka_1_179000.jpg": {
-    "description": "Dubayiskiy bambuk\nTepa uzunligi 95 sm",
-    "sizes": [
-      "Standart 54-60"
-    ],
-    "variants": [
-      {
-        "color": "Ko'k",
-        "image": "tovarlar/Koylaklar/Balshmerka_dvoyka_1_179000_Ko_k.jpg"
-      },
-      {
-        "color": "Qora",
-        "image": "tovarlar/Koylaklar/Balshmerka_dvoyka_1_179000_Qora.jpg"
-      }
-    ],
-    "qoldiq": 1,
-    "name": "Balshmerka dvoyka 1",
-    "price": 199
   },
   "tovarlar/Pastel/Pastel_5_Bambuk__69000.jpg": {
     "qoldiq": 1,
@@ -1992,5 +1954,14 @@
   },
   "tovarlar/To_plam/Nabor_9_99000.webp": {
     "qoldiq": 1
+  },
+  "tovarlar/Koylaklar/Naturalka_2_Koylak_lozim_129000.jpg": {
+    "description": "To'q yashil, yumshoq naturalka materialdan tikilgan uy to'plami — ko'ylak + shim.\n\n💚 Materiali: naturalka, terini qichitmaydi, juda yumshoq va issiq\n💚 Ko'ylak oldida nafis toshli naqsh — qimmat ko'rinadi\n💚 Erkin bichim — uyda ham, mehmon kutishda ham qulay\n💚 Rangi: to'q zumrad yashil",
+    "sizes": [
+      "Standart 44-54"
+    ],
+    "qoldiq": 1,
+    "name": "Naturalka 2 Koylash lozim",
+    "price": 129000
   }
 }
