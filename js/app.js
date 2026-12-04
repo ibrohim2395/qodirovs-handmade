@@ -67,6 +67,7 @@
         wishlist = new Set();
     }
 
+<<<<<<< Updated upstream
     let productViews = {};
     let sharedQuizResults = [];
     function getQuizPercentage(item) {
@@ -127,6 +128,21 @@
                     productViews[id] = Math.max(Number(productViews[id]) || 0, Number(views[id]) || 0);
                 });
                 localStorage.setItem("qodirovs-product-views", JSON.stringify(productViews));
+=======
+    const productViews = {};
+
+    // Fetch live views from stats.json / /api/track (100% unified with stats.json, ignoring local storage old numbers)
+    Promise.race([
+        fetch('/api/track').then(res => res.json()),
+        fetch('stats.json').then(res => res.json())
+    ])
+        .then(data => {
+            const views = data && data.stats ? data.stats.views : (data && data.views ? data.views : null);
+            if (views && typeof views === 'object') {
+                Object.keys(views).forEach(k => {
+                    productViews[k] = views[k];
+                });
+>>>>>>> Stashed changes
                 renderProducts();
             }
             if (data && Array.isArray(data.quiz)) {
@@ -159,12 +175,9 @@
         const idStr = String(productId);
         const count = Number(productViews[idStr]);
         if (!Number.isFinite(count) || count < 0) {
-            productViews[idStr] = 0;
-            localStorage.setItem("qodirovs-product-views", JSON.stringify(productViews));
-        } else {
-            productViews[idStr] = count;
+            return 0;
         }
-        return productViews[idStr];
+        return count;
     }
 
     // Load remote stats from Vercel/GitHub API and re-render views in UI
@@ -384,7 +397,6 @@
         filtered = [...filtered].sort((a, b) => {
             if (sort === "price-asc") return Number(a.price) - Number(b.price);
             if (sort === "price-desc") return Number(b.price) - Number(a.price);
-            if (a.top !== b.top) return a.top ? -1 : 1;
             return Number(b.id) - Number(a.id);
         });
 
