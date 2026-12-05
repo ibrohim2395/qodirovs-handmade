@@ -144,25 +144,80 @@
         .catch(error => console.error("Umumiy mahsulot statistikasi yuklanmadi.", error));
     */
 
+    /* --- LIVE VISITOR LOG LOGIC --- */
+    const getVisitorId = () => {
+        let id = localStorage.getItem("qodirovs_visitor_id");
+        if (!id) {
+            id = "Mehmon #" + Math.floor(100000 + Math.random() * 900000);
+            localStorage.setItem("qodirovs_visitor_id", id);
+        }
+        return id;
+    };
+
+    const getDeviceType = () => {
+        const ua = navigator.userAgent;
+        if (/iphone/i.test(ua)) return "iPhone";
+        if (/ipad/i.test(ua)) return "iPad";
+        if (/android/i.test(ua)) return "Android";
+        if (/windows/i.test(ua)) return "Windows";
+        if (/macintosh|mac os x/i.test(ua)) return "Mac";
+        if (/linux/i.test(ua)) return "Linux";
+        return "Boshqa";
+    };
+
+    const visitorId = getVisitorId();
+    const deviceType = getDeviceType();
+
+    function trackAction(action, detail = "") {
+        const eventData = {
+            type: 'live_log',
+            visitorId: visitorId,
+            device: deviceType,
+            action: action,
+            detail: detail,
+            path: window.location.pathname + window.location.search
+        };
+        
+        sendStatsEvent(eventData);
+    }
+
+    // Initial session track
+    window.addEventListener("DOMContentLoaded", () => {
+        if (!sessionStorage.getItem("qodirovs_session_logged")) {
+            trackAction("Saytga kirdi");
+            sessionStorage.setItem("qodirovs_session_logged", "true");
+        }
+    });
+
+    // Track category change
+    function onCategoryChange(cat) {
+        trackAction("Kategoriya tanladi", cat);
+    }
+    /* --- END LIVE LOGIC --- */
+
     function sendStatsEvent(eventData) {
-        /*
-        fetch('/api/track', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(eventData),
-            keepalive: true
-        })
-            .then(response => {
-                if (!response.ok) throw new Error(`Statistika API ${response.status} qaytardi.`);
-                return response.json();
+        try {
+            fetch('/api/track', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(eventData),
+                keepalive: true
             })
+            .then(response => response.ok ? response.json() : null)
             .then(data => {
-                if (data && Array.isArray(data.quiz)) {
-                    mergeSharedQuizResults(data.quiz);
-                }
+        if (data && eventData.type === 'quiz') {
+            if (data.views) {
+                Object.assign(productViews, data.views);
+                localStorage.setItem("qodirovs-product-views", JSON.stringify(productViews));
+            }
+            if (data.quiz) {
+                mergeSharedQuizResults(data.quiz);
+                localStorage.setItem("qodirovs_quiz_leaderboard", JSON.stringify(data.quiz));
+            }
+        }
             })
-            .catch(error => console.error("Statistika umumiy manbaga yuborilmadi.", error));
-        */
+            .catch(() => {});
+        } catch (e) {}
     }
 
 
@@ -202,12 +257,29 @@
         const currentViews = getProductViews(idStr);
         productViews[idStr] = currentViews + 1;
         localStorage.setItem("qodirovs-product-views", JSON.stringify(productViews));
-        const product = products.find(item => String(item.id) === idStr);
-        sendStatsEvent({
-            type: 'view',
-            id: productId,
-            product_title: product ? product.name : ''
-        });
+        
+        // 1 та сессияда 1 товар учун 1 мартагина серверга view юбориш (Vercel лимитини тежаш)
+        let sessionViewed = [];
+        try {
+            sessionViewed = JSON.parse(sessionStorage.getItem("qodirovs_session_viewed") || "[]");
+        } catch (_) {
+            sessionViewed = [];
+        }
+        
+        if (!sessionViewed.includes(idStr)) {
+            sessionViewed.push(idStr);
+            try {
+                sessionStorage.setItem("qodirovs_session_viewed", JSON.stringify(sessionViewed));
+            } catch (_) {}
+            
+            const product = products.find(item => String(item.id) === idStr);
+            sendStatsEvent({
+                type: 'view',
+                id: productId,
+                product_title: product ? product.name : ''
+            });
+        }
+        
         if (typeof renderProducts === "function") {
             renderProducts();
         }
@@ -405,6 +477,11 @@
         filtered = [...filtered].sort((a, b) => {
             if (sort === "price-asc") return Number(a.price) - Number(b.price);
             if (sort === "price-desc") return Number(b.price) - Number(a.price);
+            const timeA = a.created_at ? new Date(a.created_at).getTime() : 0;
+            const timeB = b.created_at ? new Date(b.created_at).getTime() : 0;
+            if (timeA !== timeB) {
+                return timeB - timeA;
+            }
             return Number(b.id) - Number(a.id);
         });
 
@@ -632,11 +709,12 @@
         selectedSize = activeSizes.find(size => !soldOutSizes.has(size)) || "";
         const primaryImage = primaryProductImage(product);
         const productImages = Array.isArray(product.images) ? product.images : [];
-        galleryImages = [
+        galleryImages = Array.from(new Set([
             primaryImage,
-            ...productImages.filter(image => image !== primaryImage)
-        ].filter((image, index, list) => image && list.indexOf(image) === index);
+            ...productImages
+        ].filter(Boolean)));
         galleryIndex = 0;
+        trackAction("Mahsulotni ko'rdi", product.name);
         quickViewImage.src = imageUrl(galleryImages[0] || primaryImage);
         quickViewImage.alt = product.name;
         galleryThumbnails.hidden = galleryImages.length <= 1;
@@ -917,11 +995,7 @@
     let quizDataCache = null;
     let quizDataPromise = null;
     let quizPlayerName = localStorage.getItem("qodirovs_quiz_name") || "";
-    let quizPlayerId = localStorage.getItem("qodirovs_quiz_id") || "";
-    if (!quizPlayerId) {
-        quizPlayerId = "user_" + Math.random().toString(36).substring(2, 9);
-        localStorage.setItem("qodirovs_quiz_id", quizPlayerId);
-    }
+    let quizPlayerId = visitorId;
 
     const openTopReytingBtn = document.getElementById("open-top-reyting-btn");
     if (openTopReytingBtn && quizPanel) {

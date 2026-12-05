@@ -16,7 +16,7 @@ MAX_BODY_SIZE = 64 * 1024
 
 
 def empty_stats():
-    return {"views": {}, "quiz": []}
+    return {"views": {}, "quiz": [], "visitors_log": []}
 
 
 def _headers(token=None):
@@ -34,9 +34,14 @@ def _decode_stats(data):
         raise ValueError("stats.json JSON obyekt bo'lishi kerak.")
     views = data.get("views", {})
     quiz = data.get("quiz", [])
-    if not isinstance(views, dict) or not isinstance(quiz, list):
-        raise ValueError("stats.json views obyekt va quiz ro'yxatidan iborat bo'lishi kerak.")
-    return {"views": views, "quiz": [item for item in quiz if isinstance(item, dict)]}
+    visitors_log = data.get("visitors_log", [])
+    if not isinstance(views, dict) or not isinstance(quiz, list) or not isinstance(visitors_log, list):
+        raise ValueError("stats.json formati noto'g'ri.")
+    return {
+        "views": views, 
+        "quiz": [item for item in quiz if isinstance(item, dict)],
+        "visitors_log": [item for item in visitors_log if isinstance(item, dict)]
+    }
 
 
 def _load_public_stats():
@@ -104,7 +109,20 @@ def _validated_event(payload):
             "date": datetime.now(timezone.utc).isoformat(),
             "timestamp": int(time.time() * 1000),
         }
-    raise ValueError("Statistika turi 'view' yoki 'quiz' bo'lishi kerak.")
+    if event_type == "live_log":
+        visitor_id = str(payload.get("visitorId", payload.get("id", "Mehmon"))).strip()[:60] or "Mehmon"
+        device = str(payload.get("device", "Noma'lum")).strip()[:40]
+        action = str(payload.get("action", "Amal")).strip()[:80]
+        detail = str(payload.get("detail", "")).strip()[:150]
+        return {
+            "type": "live_log",
+            "id": visitor_id,
+            "device": device,
+            "action": action,
+            "detail": detail,
+            "date": datetime.now(timezone.utc).isoformat(),
+        }
+    raise ValueError("Statistika turi 'view', 'quiz' yoki 'live_log' bo'lishi kerak.")
 
 
 def _apply_event(stats, event):
@@ -115,6 +133,33 @@ def _apply_event(stats, event):
         except (TypeError, ValueError):
             current_count = 0
         stats["views"][product_id] = current_count + 1
+        return
+
+    if event["type"] == "live_log":
+        entry = {key: value for key, value in event.items() if key != "type"}
+        if "visitors_log" not in stats or not isinstance(stats["visitors_log"], list):
+            stats["visitors_log"] = []
+        stats["visitors_log"].insert(0, entry)
+        # Oxirgi 30 kunlik va maksimal 1000 ta yozuvni saqlash
+        now = datetime.now(timezone.utc)
+        filtered_logs = []
+        for item in stats["visitors_log"]:
+            if not isinstance(item, dict):
+                continue
+            item_date_str = item.get("date")
+            if item_date_str:
+                try:
+                    item_dt = datetime.fromisoformat(item_date_str.replace("Z", "+00:00"))
+                    if item_dt.tzinfo is None:
+                        item_dt = item_dt.replace(tzinfo=timezone.utc)
+                    if (now - item_dt).total_seconds() > 30 * 86400:
+                        continue
+                except Exception:
+                    pass
+            filtered_logs.append(item)
+            if len(filtered_logs) >= 1000:
+                break
+        stats["visitors_log"] = filtered_logs
         return
 
     entry = {key: value for key, value in event.items() if key != "type"}
