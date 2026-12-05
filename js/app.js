@@ -144,15 +144,35 @@
         .catch(error => console.error("Umumiy mahsulot statistikasi yuklanmadi.", error));
     */
 
+// ... existing code ...
     /* --- LIVE VISITOR LOG LOGIC --- */
     const getVisitorId = () => {
-        let id = localStorage.getItem("qodirovs_visitor_id");
+        let id = localStorage.getItem("qodirov_permanent_user_id");
         if (!id) {
-            id = "Mehmon #" + Math.floor(100000 + Math.random() * 900000);
-            localStorage.setItem("qodirovs_visitor_id", id);
+            // Serverdan yangi ID olishni kutish
+            return null;
         }
         return id;
     };
+
+    // ID ni serverdan olish
+    async function initializeVisitor() {
+        if (localStorage.getItem("qodirovs_permanent_user_id")) return;
+        
+        try {
+            const response = await fetch('/api/get-user-id');
+            const data = await response.json();
+            if (data.userId) {
+                localStorage.setItem("qodirovs_permanent_user_id", data.userId);
+            }
+        } catch (err) {
+            console.error("ID olishda xatolik:", err);
+            // Zaxira ID
+            localStorage.setItem("qodirovs_permanent_user_id", "user_" + Math.floor(1000 + Math.random() * 9000));
+        }
+    }
+    
+    // ... rest of the code ...
 
     const getDeviceType = () => {
         const ua = navigator.userAgent;
