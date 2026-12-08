@@ -2047,6 +2047,17 @@ const PRODUCTS_DATA = [
     {
         "id": 128,
         "category": "To'plamlar",
+        "name": "123123",
+        "price": 123321,
+        "img": "tovarlar/To_plam/123123_123321.webp",
+        "created_at": "2026-12-08T14:45:07",
+        "description": "123123123",
+        "images": [],
+        "qoldiq": 1
+    },
+    {
+        "id": 129,
+        "category": "To'plamlar",
         "name": "Nabor 1",
         "price": 99000,
         "img": "tovarlar/To_plam/Nabor_1_99000_1795969502273431800.webp",
@@ -2056,7 +2067,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 129,
+        "id": 130,
         "category": "To'plamlar",
         "name": "Nabor 2",
         "price": 99000,
@@ -2067,7 +2078,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 130,
+        "id": 131,
         "category": "To'plamlar",
         "name": "Nabor 3",
         "price": 99000,
@@ -2078,7 +2089,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 131,
+        "id": 132,
         "category": "To'plamlar",
         "name": "Nabor 4",
         "price": 99000,
@@ -2089,7 +2100,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 132,
+        "id": 133,
         "category": "To'plamlar",
         "name": "Nabor 5",
         "price": 99000,
@@ -2100,7 +2111,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 133,
+        "id": 134,
         "category": "To'plamlar",
         "name": "Nabor 6",
         "price": 99000,
@@ -2111,7 +2122,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 134,
+        "id": 135,
         "category": "To'plamlar",
         "name": "Nabor 7",
         "price": 99000,
@@ -2122,7 +2133,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 135,
+        "id": 136,
         "category": "To'plamlar",
         "name": "Nabor 8",
         "price": 99000,
@@ -2133,7 +2144,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 136,
+        "id": 137,
         "category": "To'plamlar",
         "name": "Nabor 9",
         "price": 99000,

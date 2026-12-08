@@ -2113,5 +2113,13 @@
       "Bej (Qaymoqrang)",
       "Qora"
     ]
+  },
+  "tovarlar/To_plam/123123_123321.webp": {
+    "name": "123123",
+    "category": "To'plamlar",
+    "price": 123321,
+    "created_at": "2026-12-08T14:45:07",
+    "description": "123123123",
+    "qoldiq": 1
   }
 }
