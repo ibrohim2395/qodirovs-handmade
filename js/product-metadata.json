@@ -2113,5 +2113,20 @@
       "Bej (Qaymoqrang)",
       "Qora"
     ]
+  },
+  "tovarlar/Parfyumeriya/Massaj_yog_i_65000.webp": {
+    "description": "Oyoq uchun massaj moyi 320 g, terini yumshatish va namlash uchun",
+    "sizes": [
+      "320 ml"
+    ],
+    "qoldiq": 1,
+    "name": "Massaj yog i 65000",
+    "price": 0
+  },
+  "tovarlar/To_plam/123_12313.webp": {
+    "description": "123123",
+    "qoldiq": 1,
+    "name": "123 12313",
+    "price": 0
   }
 }
