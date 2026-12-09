@@ -141,11 +141,8 @@ def _validated_event(payload):
 def _apply_event(stats, event):
     if event["type"] == "view":
         product_id = event["id"]
-        try:
-            current_count = max(0, int(stats["views"].get(product_id, 0)))
-        except (TypeError, ValueError):
-            current_count = 0
-        stats["views"][product_id] = current_count + 1
+        # Har doim image path (img) ni id sifatida qabul qilish
+        stats["views"][product_id] = stats["views"].get(product_id, 0) + 1
         return
 
     if event["type"] == "live_log":
