@@ -709,10 +709,15 @@
         selectedSize = activeSizes.find(size => !soldOutSizes.has(size)) || "";
         const primaryImage = primaryProductImage(product);
         const productImages = Array.isArray(product.images) ? product.images : [];
-        galleryImages = Array.from(new Set([
-            primaryImage,
-            ...productImages
-        ].filter(Boolean)));
+        
+        let gallerySet = new Set();
+        if (primaryImage) gallerySet.add(primaryImage);
+        productImages.forEach(img => gallerySet.add(img));
+        galleryImages = Array.from(gallerySet);
+        if (primaryImage && galleryImages.indexOf(primaryImage) !== 0) {
+            galleryImages.splice(galleryImages.indexOf(primaryImage), 1);
+            galleryImages.unshift(primaryImage);
+        }
         galleryIndex = 0;
         trackAction("Mahsulotni ko'rdi", product.name);
         quickViewImage.src = imageUrl(galleryImages[0] || primaryImage);
