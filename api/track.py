@@ -153,7 +153,7 @@ def _apply_event(stats, event):
         if "visitors_log" not in stats or not isinstance(stats["visitors_log"], list):
             stats["visitors_log"] = []
         stats["visitors_log"].insert(0, entry)
-        # Oxirgi 30 kunlik va maksimal 1000 ta yozuvni saqlash
+        # Oxirgi 30 kunlik va maksimal 10000 ta yozuvni saqlash
         now = datetime.now(timezone.utc)
         filtered_logs = []
         for item in stats["visitors_log"]:
