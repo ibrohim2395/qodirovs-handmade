@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler
 
 
-REPOSITORY = "ibrohim2395/qodirovs-vercel-public"
+REPOSITORY = "ibrohim2395/qodirovs-handmade"
 STATS_PATH = "stats.json"
 RAW_STATS_URL = f"https://raw.githubusercontent.com/{REPOSITORY}/main/{STATS_PATH}"
 CONTENTS_URL = f"https://api.github.com/repos/{REPOSITORY}/contents/{STATS_PATH}"
@@ -45,7 +45,20 @@ def _decode_stats(data):
 
 
 def _load_public_stats():
-    request = urllib.request.Request(RAW_STATS_URL, headers=_headers())
+    token = (os.environ.get("GITHUB_TOKEN") or "").strip()
+    try:
+        request = urllib.request.Request(CONTENTS_URL, headers=_headers(token))
+        with urllib.request.urlopen(request, timeout=8) as response:
+            content_file = json.loads(response.read().decode("utf-8"))
+        content = content_file.get("content", "")
+        decoded = base64.b64decode(content).decode("utf-8")
+        return _decode_stats(json.loads(decoded))
+    except Exception:
+        pass
+
+    url = f"{RAW_STATS_URL}?_={int(time.time())}"
+    headers = {**_headers(token), "Cache-Control": "no-cache, no-store, must-revalidate", "Pragma": "no-cache"}
+    request = urllib.request.Request(url, headers=headers)
     try:
         with urllib.request.urlopen(request, timeout=8) as response:
             data = json.loads(response.read().decode("utf-8"))
