@@ -1601,7 +1601,7 @@ const PRODUCTS_DATA = [
         "category": "Pastel",
         "name": "Pastel 16 - Jatka",
         "price": 249000,
-        "img": "tovarlar/Pastel/Pastel_16_Jatka__249000.webp",
+        "img": "tovarlar/Pastel/Pastel_16_-_Jatka_249000_1796834128737048942.jpg",
         "created_at": "2026-12-09T15:12:47",
         "description": "Yotoqxonangizga chiroy va qulaylik olib kiradigan choyshab to'plami.\n\nBu to'plam — uxlash uchun ham, xonangizni chiroyli ko'rsatish uchun ham mo'ljallangan. Yumshoq matosi tanangizga yoqimli tegadi, terni tortadi, uyqungizni yanada sokin qiladi.\n\nTo'plam tarkibi:\nChoyshab, ko'rpa jildi va yostiq jildlari.\n\nFarqi nimada?\nNaqshi o'chmaydi, rangi o'zgarib ketmaydi, matosi yuvilganda ham shaklini yo'qotmaydi. Har bir naqsh alohida tanlangan\n\nEslatma: Danitella firmasi maxsuloti.",
         "sizes": [
@@ -1617,7 +1617,7 @@ const PRODUCTS_DATA = [
         "category": "Pastel",
         "name": "Pastel 17 - Jatka",
         "price": 249000,
-        "img": "tovarlar/Pastel/Pastel_17_Jatka__249000.webp",
+        "img": "tovarlar/Pastel/Pastel_17_-_Jatka_249000_1796834215185676281.jpg",
         "created_at": "2026-12-09T15:15:27",
         "description": "Yotoqxonangizga chiroy va qulaylik olib kiradigan choyshab to'plami.\n\nBu to'plam — uxlash uchun ham, xonangizni chiroyli ko'rsatish uchun ham mo'ljallangan. Yumshoq matosi tanangizga yoqimli tegadi, terni tortadi, uyqungizni yanada sokin qiladi.\n\nTo'plam tarkibi:\nChoyshab, ko'rpa jildi va yostiq jildlari.\n\nFarqi nimada?\nNaqshi o'chmaydi, rangi o'zgarib ketmaydi, matosi yuvilganda ham shaklini yo'qotmaydi. Har bir naqsh alohida tanlangan\n\nEslatma: Danitella firmasi maxsuloti.",
         "sizes": [
