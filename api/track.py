@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler
 
 
-REPOSITORY = "ibrohim2395/qodirovs-handmade"
+REPOSITORY = "ibrohim2395/qodirovs-vercel-public"
 STATS_PATH = "stats.json"
 RAW_STATS_URL = f"https://raw.githubusercontent.com/{REPOSITORY}/main/{STATS_PATH}"
 CONTENTS_URL = f"https://api.github.com/repos/{REPOSITORY}/contents/{STATS_PATH}"
