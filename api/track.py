@@ -4,6 +4,7 @@ import os
 import time
 import urllib.error
 import urllib.request
+import urllib.parse
 from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler
 
@@ -13,6 +14,25 @@ STATS_PATH = "stats.json"
 RAW_STATS_URL = f"https://raw.githubusercontent.com/{REPOSITORY}/main/{STATS_PATH}"
 CONTENTS_URL = f"https://api.github.com/repos/{REPOSITORY}/contents/{STATS_PATH}"
 MAX_BODY_SIZE = 64 * 1024
+
+BOT_KEYWORDS = {
+    'bot', 'crawler', 'spider', 'headless', 'lighthouse', 'vercel', 'yandex',
+    'googlebot', 'telegrambot', 'pingdom', 'uptime', 'python', 'curl', 'wget',
+    'ahrefs', 'semrush', 'dotbot', 'petalsbot', 'monitoring'
+}
+
+PHONE_MODELS = {
+    "SM-A125F": "Samsung Galaxy A12", "SM-A105F": "Samsung Galaxy A10", "SM-A515F": "Samsung Galaxy A51",
+    "SM-A525F": "Samsung Galaxy A52", "SM-A536B": "Samsung Galaxy A53 5G", "SM-A546B": "Samsung Galaxy A54 5G",
+    "SM-G991B": "Samsung Galaxy S21 5G", "SM-G998B": "Samsung Galaxy S21 Ultra 5G",
+    "SM-S901B": "Samsung Galaxy S22", "SM-S908B": "Samsung Galaxy S22 Ultra",
+    "SM-S911B": "Samsung Galaxy S23", "SM-S918B": "Samsung Galaxy S23 Ultra",
+    "SM-S921B": "Samsung Galaxy S24", "SM-S928B": "Samsung Galaxy S24 Ultra",
+    "2602BPC18G": "POCO X8 Pro", "2201117PG": "Redmi Note 11S", "2201116SG": "Redmi Note 11 Pro",
+    "21091116UG": "Xiaomi 11T", "2311DRK48G": "POCO X6 Pro", "M2007J20CG": "POCO X3 NFC",
+    "M2101K6G": "Redmi Note 10 Pro", "M2102J20SG": "POCO X3 Pro", "22011211G": "Xiaomi 12T Pro",
+    "CPH2471": "OPPO A78", "CPH2387": "OPPO A57", "V2202": "vivo V25", "V2204": "vivo V25 Pro"
+}
 
 
 def empty_stats():
@@ -35,19 +55,29 @@ def _decode_stats(data):
     views = data.get("views", {})
     quiz = data.get("quiz", [])
     visitors_log = data.get("visitors_log", [])
-    if not isinstance(views, dict) or not isinstance(quiz, list) or not isinstance(visitors_log, list):
-        raise ValueError("stats.json formati noto'g'ri.")
+    
+    # Filter bots from historical log
+    clean_logs = []
+    for item in visitors_log:
+        if not isinstance(item, dict): continue
+        device = str(item.get("device", "")).lower()
+        action = str(item.get("action", ""))
+        # Filter obvious Linux-only pings or vercel health checks
+        if "linux" in device and action == "Saytga kirdi": continue
+        clean_logs.append(item)
+
     return {
         "views": views, 
         "quiz": [item for item in quiz if isinstance(item, dict)],
-        "visitors_log": [item for item in visitors_log if isinstance(item, dict)]
+        "visitors_log": clean_logs
     }
 
 
 def _load_public_stats():
     token = (os.environ.get("GITHUB_TOKEN") or "").strip()
+    # Always try GitHub API first for fresh data (cache-free)
     try:
-        request = urllib.request.Request(CONTENTS_URL, headers=_headers(token))
+        request = urllib.request.Request(f"{CONTENTS_URL}?_={int(time.time())}", headers=_headers(token))
         with urllib.request.urlopen(request, timeout=8) as response:
             content_file = json.loads(response.read().decode("utf-8"))
         content = content_file.get("content", "")
@@ -56,6 +86,7 @@ def _load_public_stats():
     except Exception:
         pass
 
+    # Fallback to RAW but it might be cached
     url = f"{RAW_STATS_URL}?_={int(time.time())}"
     headers = {**_headers(token), "Cache-Control": "no-cache, no-store, must-revalidate", "Pragma": "no-cache"}
     request = urllib.request.Request(url, headers=headers)
@@ -83,7 +114,25 @@ def _load_stats_for_update(token):
     return _decode_stats(json.loads(decoded)), content_file.get("sha")
 
 
-def _validated_event(payload):
+def _is_bot(ua):
+    if not ua: return True
+    ua = ua.lower()
+    return any(keyword in ua for keyword in BOT_KEYWORDS)
+
+
+def _format_device(device_raw):
+    # Try to map model code to name
+    for code, name in PHONE_MODELS.items():
+        if code in device_raw:
+            return device_raw.replace(code, name)
+    return device_raw
+
+
+def _validated_event(payload, headers):
+    ua = headers.get("User-Agent", headers.get("user-agent", ""))
+    if _is_bot(ua):
+        raise ValueError("Botlar uchun statistika yuritilmaydi.")
+
     event_type = payload.get("type")
     if event_type == "view":
         product_id = payload.get("id")
@@ -124,15 +173,26 @@ def _validated_event(payload):
         }
     if event_type == "live_log":
         visitor_id = str(payload.get("visitorId", payload.get("id", "Mehmon"))).strip()[:60] or "Mehmon"
-        device = str(payload.get("device", "Noma'lum")).strip()[:40]
+        device = _format_device(str(payload.get("device", "Noma'lum")).strip()[:80])
         action = str(payload.get("action", "Amal")).strip()[:80]
         detail = str(payload.get("detail", "")).strip()[:150]
+        
+        # GeoIP from Vercel headers
+        city = urllib.parse.unquote(headers.get("x-vercel-ip-city", "Tashkent"))
+        if city == "Tashkent": 
+             region = urllib.parse.unquote(headers.get("x-vercel-ip-country-region", ""))
+             if region and region != "UZ": city = region
+        
+        source = str(payload.get("source", "To'g'ridan-to'g'ri")).strip()[:40]
+
         return {
             "type": "live_log",
             "id": visitor_id,
             "device": device,
             "action": action,
             "detail": detail,
+            "city": city,
+            "source": source,
             "date": datetime.now(timezone.utc).isoformat(),
         }
     raise ValueError("Statistika turi 'view', 'quiz' yoki 'live_log' bo'lishi kerak.")
@@ -153,6 +213,11 @@ def _apply_event(stats, event):
         entry = {key: value for key, value in event.items() if key != "type"}
         if "visitors_log" not in stats or not isinstance(stats["visitors_log"], list):
             stats["visitors_log"] = []
+        
+        # Double check for bot-like behavior in real-time
+        if "linux" in str(entry.get("device", "")).lower() and entry.get("action") == "Saytga kirdi":
+             return
+
         stats["visitors_log"].insert(0, entry)
         # Oxirgi 30 kunlik va maksimal 2000 ta yozuvni saqlash
         now = datetime.now(timezone.utc)
@@ -269,11 +334,18 @@ class handler(BaseHTTPRequestHandler):
             payload = json.loads(self.rfile.read(length).decode("utf-8"))
             if not isinstance(payload, dict):
                 raise ValueError("So'rov JSON obyekt bo'lishi kerak.")
-            event = _validated_event(payload)
+            
+            # Pass all headers to _validated_event to check for bots and get IP info
+            header_dict = {k: v for k, v in self.headers.items()}
+            event = _validated_event(payload, header_dict)
             stats = _save_event(event)
             self._send_json(200, {"ok": True, **stats})
         except (UnicodeDecodeError, json.JSONDecodeError, ValueError) as error:
-            self._send_json(400, {"error": str(error)})
+            # Silent skip for bots
+            if "Botlar" in str(error):
+                self._send_json(200, {"ok": True, "message": "Bot detected"})
+            else:
+                self._send_json(400, {"error": str(error)})
         except (OSError, RuntimeError) as error:
             self._send_json(502, {"error": str(error)})
 

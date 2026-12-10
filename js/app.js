@@ -225,17 +225,35 @@
     const visitorId = getVisitorId();
     const deviceType = getDeviceType();
 
+    const getSource = () => {
+        const ref = document.referrer;
+        if (!ref) return "To'g'ridan-to'g'ri";
+        if (ref.includes("t.me")) return "Telegram";
+        if (ref.includes("instagram")) return "Instagram";
+        if (ref.includes("google")) return "Google";
+        return "Boshqa";
+    };
+
     function trackAction(action, detail = "") {
         if (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1") {
             console.log("Localhost: tracking skipped", {action, detail});
             return;
         }
+
+        // Bot detection in JS
+        const ua = navigator.userAgent.toLowerCase();
+        const bots = ['bot', 'crawler', 'spider', 'headless', 'lighthouse', 'vercel', 'yandex', 'googlebot', 'telegrambot', 'pingdom', 'uptime'];
+        if (bots.some(b => ua.includes(b)) || navigator.webdriver) {
+            return;
+        }
+
         const eventData = {
             type: 'live_log',
             visitorId: visitorId,
             device: deviceType,
             action: action,
             detail: detail,
+            source: getSource(),
             path: window.location.pathname + window.location.search
         };
         
