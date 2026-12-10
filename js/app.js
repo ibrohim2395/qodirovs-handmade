@@ -83,16 +83,20 @@
     }
 
     function isNewerQuizResult(candidate, current) {
+        const candPct = getQuizPercentage(candidate);
+        const currPct = getQuizPercentage(current);
+        const candScore = Number(candidate.score || 0);
+        const currScore = Number(current.score || 0);
+        if (candPct > currPct) return true;
+        if (candPct < currPct) return false;
+        if (candScore > currScore) return true;
+        if (candScore < currScore) return false;
         const candidateDate = Date.parse(candidate.date || "");
         const currentDate = Date.parse(current.date || "");
         if (Number.isFinite(candidateDate) && Number.isFinite(currentDate)) {
             return candidateDate >= currentDate;
         }
-        if (Number.isFinite(candidateDate)) return true;
-        if (Number.isFinite(currentDate)) return false;
-        return getQuizPercentage(candidate) > getQuizPercentage(current)
-            || (getQuizPercentage(candidate) === getQuizPercentage(current)
-                && Number(candidate.score || 0) >= Number(current.score || 0));
+        return false;
     }
 
     function compareQuizResults(a, b) {
@@ -102,14 +106,14 @@
     }
 
     function mergeSharedQuizResults(results) {
-        const latestByMode = new Map();
+        const latestByPlayer = new Map();
         [...sharedQuizResults, ...results].forEach(item => {
             if (!item || item.id === undefined || item.id === null) return;
-            const key = `${item.id}:${item.mode || item.total || 0}`;
-            const current = latestByMode.get(key);
-            if (!current || isNewerQuizResult(item, current)) latestByMode.set(key, item);
+            const key = String(item.id);
+            const current = latestByPlayer.get(key);
+            if (!current || isNewerQuizResult(item, current)) latestByPlayer.set(key, item);
         });
-        sharedQuizResults = [...latestByMode.values()];
+        sharedQuizResults = [...latestByPlayer.values()];
     }
 
     try {
@@ -282,11 +286,37 @@
     const deviceType = getDeviceType();
 
     const getSource = () => {
-        const ref = document.referrer;
+        const ref = (document.referrer || "").toLowerCase();
+        const search = window.location.search || "";
+        const urlParams = new URLSearchParams(search);
+        const ua = (navigator.userAgent || "").toLowerCase();
+
+        // 1. Telegram tekshiruvi (WebviewProxy, WebApp platform, UA, URL params yoki referrer)
+        const isTelegram = (
+            typeof window.TelegramWebviewProxy !== "undefined"
+            || Boolean(window.Telegram?.WebApp?.platform)
+            || ua.includes("telegram")
+            || urlParams.get("ref") === "tg"
+            || urlParams.get("utm_source") === "telegram"
+            || /[\?&](ref=tg|utm_source=telegram)/i.test(search)
+            || ref.includes("t.me")
+            || ref.includes("telegram")
+        );
+        if (isTelegram) return "Telegram";
+
+        // 2. Instagram
+        if (
+            ref.includes("instagram")
+            || urlParams.get("utm_source") === "instagram"
+            || urlParams.get("ref") === "ig"
+            || ua.includes("instagram")
+        ) return "Instagram";
+
+        // 3. Google
+        if (ref.includes("google") || urlParams.get("utm_source") === "google") return "Google";
+
+        // 4. To'g'ridan-to'g'ri yoki Boshqa
         if (!ref) return "To'g'ridan-to'g'ri";
-        if (ref.includes("t.me")) return "Telegram";
-        if (ref.includes("instagram")) return "Instagram";
-        if (ref.includes("google")) return "Google";
         return "Boshqa";
     };
 
@@ -318,6 +348,49 @@
         
         sendStatsEvent(eventData);
     }
+
+    const ANALYTICS_ACTION_TITLES = {
+        add_to_cart: "Savatga qo'shdi",
+        order_submit: "Buyurtma berdi",
+        share_product: "Ulashdi",
+        quiz_complete: "Viktorina yakunlandi",
+        pwa_install: "Ilova o'rnatildi"
+    };
+
+    function trackAnalyticsEvent(eventName, details = {}) {
+        const actionTitle = ANALYTICS_ACTION_TITLES[eventName] || eventName;
+        const detailStr = typeof details === "string"
+            ? details
+            : (details?.name || (details?.score !== undefined ? `${details.score}/${details.total} (${details.percentage}%)` : "") || JSON.stringify(details));
+
+        // 1) /api/track orqali Admin Panel jonli tarixiga yozish
+        try {
+            trackAction(actionTitle, detailStr);
+        } catch (err) {
+            console.warn("trackAction xatosi:", err);
+        }
+
+        // 2) Yandex Metrica reachGoal
+        try {
+            if (typeof window.ym === "function") {
+                const ymPayload = typeof details === "object" ? details : { detail: detailStr };
+                window.ym(114752808, "reachGoal", eventName, ymPayload);
+            }
+        } catch (err) {
+            console.warn("Yandex Metrica reachGoal xatosi:", err);
+        }
+
+        // 3) Microsoft Clarity
+        try {
+            if (typeof window.clarity === "function") {
+                window.clarity("set", "last_action", eventName);
+                window.clarity("event", eventName);
+            }
+        } catch (err) {
+            console.warn("Microsoft Clarity xatosi:", err);
+        }
+    }
+    window.trackAnalyticsEvent = trackAnalyticsEvent;
 
     // Initial session track
     window.addEventListener("DOMContentLoaded", () => {
@@ -744,6 +817,13 @@
             qty: 1
         });
         updateCart();
+        trackAnalyticsEvent("add_to_cart", {
+            id: product.id,
+            name: product.name,
+            price: product.price,
+            variant: color || null,
+            size: selectedSize || null
+        });
     }
 
     function openPanel(panel) {
@@ -1047,6 +1127,7 @@
     quickViewShare.addEventListener("click", async () => {
         const product = products.find(item => Number(item.id) === Number(quickViewProductId));
         if (!product) return;
+        trackAnalyticsEvent("share_product", { id: product.id, name: product.name });
         const url = `${window.location.origin}${window.location.pathname}?id=${encodeURIComponent(product.id)}`;
         const shareData = { title: product.name, text: product.name, url };
         if (navigator.share) {
@@ -1108,7 +1189,14 @@
             lines.push(`${index + 1}. ${cartItemName(item)} (${item.qty} dona) — ${formatPrice(item.price * item.qty)}`);
         });
         lines.push("", `Jami: ${formatPrice(cartAmount())}`, "", "Qodirov's Handmade");
-        if (typeof ym === 'function') { ym(114752808, 'reachGoal', 'order'); }
+        trackAnalyticsEvent("order_submit", {
+            name: name,
+            phone: phone,
+            address: address,
+            total: cartAmount(),
+            itemsCount: cart.length,
+            delivery: method.label
+        });
         window.location.href = `https://t.me/Sabriya_31?text=${encodeURIComponent(lines.join("\n"))}`;
     });
 
@@ -1394,16 +1482,12 @@
     function renderQuizResult(finalScore, totalCount) {
         const playerName = localStorage.getItem("qodirovs_quiz_name") || "Mehmon";
         const result = saveQuizResultToLeaderboard(playerName, finalScore, totalCount);
-        sendStatsEvent({
-            type: 'quiz',
+        trackAnalyticsEvent("quiz_complete", {
             name: playerName,
-            id: quizPlayerId,
             score: finalScore,
             total: totalCount,
             percentage: result.percentage,
-            mode: totalCount,
-            yonalish: quizCategory,
-            date: result.date
+            yonalish: quizCategory
         });
         const rank = getPlayerRank(finalScore, totalCount);
         const percentage = Math.round((finalScore / totalCount) * 100);

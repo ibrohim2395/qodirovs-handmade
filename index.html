@@ -22,7 +22,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="css/style.css">
-    <!-- Microsoft Clarity counter -->
     <script type="text/javascript">
         (function(c,l,a,r,i,t,y){
             c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -30,7 +29,6 @@
             y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
         })(window, document, "clarity", "script", "zlt7qxgic2");
     </script>
-    <!-- /Microsoft Clarity counter -->
     <!-- Yandex.Metrika counter -->
     <script type="text/javascript">
         (function(m,e,t,r,i,k,a){
@@ -540,6 +538,9 @@
             window.addEventListener('appinstalled', () => {
                 hideBanner();
                 deferredPrompt = null;
+                if (typeof window.trackAnalyticsEvent === 'function') {
+                    window.trackAnalyticsEvent('pwa_install', { action: "PWA o'rnatildi" });
+                }
             });
         })();
     </script>

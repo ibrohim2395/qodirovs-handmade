@@ -193,7 +193,8 @@ def _format_device(device_raw):
     return decode_phone_model(device_raw)
 
 
-def _validated_event(payload, headers):
+def _validated_event(payload, headers=None):
+    headers = headers or {}
     ua = headers.get("User-Agent", headers.get("user-agent", ""))
     if _is_bot(ua):
         raise ValueError("Botlar uchun statistika yuritilmaydi.")
@@ -213,9 +214,10 @@ def _validated_event(payload, headers):
         try:
             score = int(payload.get("score"))
             total = int(payload.get("total"))
-            mode = int(payload.get("mode"))
+            mode = int(payload.get("mode", total))
         except (TypeError, ValueError) as error:
             raise ValueError("Viktorina natijasi sonli formatda bo'lishi kerak.") from error
+        yonalish = str(payload.get("yonalish", payload.get("category", "Umumiy"))).strip()[:80] or "Umumiy"
         if (
             player_id is None
             or len(str(player_id)) > 120
@@ -225,15 +227,18 @@ def _validated_event(payload, headers):
             or score > total
         ):
             raise ValueError("Viktorina natijasi noto'g'ri.")
+        percentage = round(score / total * 100) if total > 0 else 0
+        date_str = str(payload.get("date") or datetime.now(timezone.utc).isoformat())
         return {
             "type": "quiz",
             "id": str(player_id),
             "name": name,
+            "yonalish": yonalish,
             "score": score,
             "total": total,
             "mode": mode,
-            "percentage": round(score / total * 100),
-            "date": datetime.now(timezone.utc).isoformat(),
+            "percentage": percentage,
+            "date": date_str,
             "timestamp": int(time.time() * 1000),
         }
     if event_type == "live_log":
@@ -327,23 +332,41 @@ def _apply_event(stats, event):
         stats["visitors_log"] = filtered_logs
         return
 
-    entry = {key: value for key, value in event.items() if key != "type"}
-    for index, existing in enumerate(stats["quiz"]):
-        try:
-            existing_mode = int(existing.get("mode", 0) or 0)
-        except (TypeError, ValueError):
-            continue
-        if str(existing.get("id")) != entry["id"] or existing_mode != entry["mode"]:
-            continue
-        try:
-            old_score = int(existing.get("score", 0) or 0)
-            old_total = int(existing.get("total", entry["total"]) or entry["total"])
-        except (TypeError, ValueError):
-            old_score, old_total = -1, entry["total"]
-        if entry["score"] * old_total >= old_score * entry["total"]:
-            stats["quiz"][index] = entry
+    if event["type"] == "quiz":
+        entry = {key: value for key, value in event.items() if key != "type"}
+        if "quiz" not in stats or not isinstance(stats["quiz"], list):
+            stats["quiz"] = []
+        
+        found_idx = -1
+        for index, existing in enumerate(stats["quiz"]):
+            if not isinstance(existing, dict):
+                continue
+            if str(existing.get("id")) == str(entry["id"]):
+                found_idx = index
+                break
+                
+        if found_idx >= 0:
+            existing = stats["quiz"][found_idx]
+            try:
+                old_score = int(existing.get("score", 0) or 0)
+                old_total = int(existing.get("total", entry["total"]) or entry["total"])
+                old_pct = int(existing.get("percentage", round(old_score / old_total * 100 if old_total > 0 else 0)))
+            except (TypeError, ValueError):
+                old_score, old_total, old_pct = -1, entry["total"], -1
+            
+            new_score = int(entry.get("score", 0))
+            new_pct = int(entry.get("percentage", 0))
+            
+            # Agar yangi natija yuqoriroq yoki teng bo'lsa yangilaymiz
+            if (new_pct > old_pct) or (new_pct == old_pct and new_score >= old_score):
+                stats["quiz"][found_idx] = entry
+            else:
+                # Aks holda eng yuqori natijani saqlab qolamiz
+                if entry.get("name") and entry["name"] != "Mehmon":
+                    existing["name"] = entry["name"]
+        else:
+            stats["quiz"].append(entry)
         return
-    stats["quiz"].append(entry)
 
 
 def _save_event(event):
