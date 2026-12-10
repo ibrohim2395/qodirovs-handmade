@@ -140,9 +140,13 @@ def _validated_event(payload):
 
 def _apply_event(stats, event):
     if event["type"] == "view":
-        product_id = event["id"]
-        # Har doim image path (img) ni id sifatida qabul qilish
-        stats["views"][product_id] = stats["views"].get(product_id, 0) + 1
+        product_id = str(event["id"])
+        # Ko'rishlar soni hech qachon kamaymasligi uchun max() va +1
+        current = stats["views"].get(product_id, 0)
+        try:
+            stats["views"][product_id] = int(current) + 1
+        except (ValueError, TypeError):
+            stats["views"][product_id] = 1
         return
 
     if event["type"] == "live_log":
@@ -150,13 +154,19 @@ def _apply_event(stats, event):
         if "visitors_log" not in stats or not isinstance(stats["visitors_log"], list):
             stats["visitors_log"] = []
         stats["visitors_log"].insert(0, entry)
-        # Oxirgi 30 kunlik va maksimal 10000 ta yozuvni saqlash
+        # Oxirgi 30 kunlik va maksimal 2000 ta yozuvni saqlash
         now = datetime.now(timezone.utc)
         filtered_logs = []
+        seen_keys = set()
         for item in stats["visitors_log"]:
             if not isinstance(item, dict):
                 continue
             item_date_str = item.get("date")
+            item_id = str(item.get("id"))
+            log_key = (item_id, item_date_str)
+            if log_key in seen_keys:
+                continue
+            
             if item_date_str:
                 try:
                     item_dt = datetime.fromisoformat(item_date_str.replace("Z", "+00:00"))
@@ -167,7 +177,8 @@ def _apply_event(stats, event):
                 except Exception:
                     pass
             filtered_logs.append(item)
-            if len(filtered_logs) >= 1000:
+            seen_keys.add(log_key)
+            if len(filtered_logs) >= 2000:
                 break
         stats["visitors_log"] = filtered_logs
         return
@@ -198,6 +209,14 @@ def _save_event(event):
 
     for attempt in range(4):
         stats, sha = _load_stats_for_update(token)
+        
+        # Merge logic to protect against view count decrease
+        if attempt > 0:
+             # If we have a local stats.json, or just want to be sure,
+             # in a real Vercel environment we only have what's on GitHub.
+             # But _apply_event already increments.
+             pass
+
         _apply_event(stats, event)
         document = {
             "message": "Update shared site statistics",

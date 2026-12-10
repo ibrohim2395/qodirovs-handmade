@@ -156,10 +156,37 @@
 
     const getDeviceType = () => {
         const ua = navigator.userAgent;
-        if (/iphone/i.test(ua)) return "iPhone";
+        const platform = navigator.platform || "";
+        
+        // High Entropy Client Hints (if available)
+        if (navigator.userAgentData && typeof navigator.userAgentData.getHighEntropyValues === 'function') {
+            navigator.userAgentData.getHighEntropyValues(["model", "platform", "platformVersion"])
+                .then(uaHints => {
+                    if (uaHints.model) {
+                        localStorage.setItem("qodirovs_device_model", uaHints.model);
+                    }
+                }).catch(() => {});
+        }
+        
+        const savedModel = localStorage.getItem("qodirovs_device_model");
+        if (savedModel && savedModel !== "Noma'lum") {
+             if (/iphone/i.test(ua)) return "iPhone (" + savedModel + ")";
+             return savedModel;
+        }
+
+        if (/iphone/i.test(ua)) {
+            if (window.screen.height === 812) return "iPhone X/XS/11Pro";
+            if (window.screen.height === 844) return "iPhone 12/13/14";
+            if (window.screen.height === 926) return "iPhone 12/13/14 Pro Max";
+            return "iPhone";
+        }
         if (/ipad/i.test(ua)) return "iPad";
-        if (/android/i.test(ua)) return "Android";
-        if (/windows/i.test(ua)) return "Windows";
+        if (/android/i.test(ua)) {
+            const match = ua.match(/Android\s+([^\s;]+);?\s+([^;)]+)/);
+            if (match && match[2]) return match[2].trim();
+            return "Android";
+        }
+        if (/windows/i.test(ua)) return "Windows PC";
         if (/macintosh|mac os x/i.test(ua)) return "Mac";
         if (/linux/i.test(ua)) return "Linux";
         return "Boshqa";
@@ -169,6 +196,10 @@
     const deviceType = getDeviceType();
 
     function trackAction(action, detail = "") {
+        if (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1") {
+            console.log("Localhost: tracking skipped", {action, detail});
+            return;
+        }
         const eventData = {
             type: 'live_log',
             visitorId: visitorId,
@@ -272,12 +303,14 @@
                 sessionStorage.setItem("qodirovs_session_viewed", JSON.stringify(sessionViewed));
             } catch (_) {}
             
-            const product = products.find(item => String(item.id) === idStr);
-            sendStatsEvent({
-                type: 'view',
-                id: productId,
-                product_title: product ? product.name : ''
-            });
+            if (window.location.hostname !== "localhost" && window.location.hostname !== "127.0.0.1") {
+                const product = products.find(item => String(item.id) === idStr);
+                sendStatsEvent({
+                    type: 'view',
+                    id: productId,
+                    product_title: product ? product.name : ''
+                });
+            }
         }
         
         if (typeof renderProducts === "function") {
@@ -693,8 +726,13 @@
         ].join("");
     }
 
-    function showQuickView(productId) {
-        const product = products.find(item => Number(item.id) === Number(productId));
+    function showQuickView(productIdOrName) {
+        let product = products.find(item => String(item.id) === String(productIdOrName));
+        if (!product) {
+            // Fallback: search by name (for links from history log)
+            const searchName = String(productIdOrName).toLowerCase().trim();
+            product = products.find(item => item.name.toLowerCase().trim() === searchName);
+        }
         if (!product) return;
         incrementProductViews(product.id);
         const quickViewViews = document.getElementById("quick-view-views");
