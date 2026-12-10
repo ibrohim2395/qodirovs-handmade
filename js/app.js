@@ -121,28 +121,58 @@
         console.warn("Mahsulot ko'rishlarining lokal nusxasi o'qilmadi.", error);
     }
 
-    /*
-    fetch('/api/track')
-        .then(response => {
-            if (!response.ok) throw new Error(`Statistika API ${response.status} qaytardi.`);
-            return response.json();
-        })
-        .then(data => {
-            const views = data && data.stats ? data.stats.views : (data && data.views ? data.views : null);
-            if (views && typeof views === 'object') {
-                Object.keys(views).forEach(id => {
-                    productViews[id] = Math.max(Number(productViews[id]) || 0, Number(views[id]) || 0);
-                });
-                localStorage.setItem("qodirovs-product-views", JSON.stringify(productViews));
+    function syncRemoteViews() {
+        const statsUrl = (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1")
+            ? 'https://raw.githubusercontent.com/ibrohim2395/qodirovs-handmade/main/stats.json'
+            : '/api/track';
+        fetch(statsUrl)
+            .then(response => {
+                if (!response.ok) throw new Error(`Statistika API ${response.status} qaytardi.`);
+                return response.json();
+            })
+            .then(data => {
+                const views = data && data.stats ? data.stats.views : (data && data.views ? data.views : null);
+                if (views && typeof views === 'object') {
+                    // Сервердаги ягона кўришлар сони устун туради (localStorage'ни сервердаги билан тўлиқ янгилаймиз)
+                    productViews = {};
+                    Object.keys(views).forEach(id => {
+                        productViews[String(id)] = Number(views[id]) || 0;
+                    });
+                    localStorage.setItem("qodirovs-product-views", JSON.stringify(productViews));
 
-                renderProducts();
-            }
-            if (data && Array.isArray(data.quiz)) {
-                mergeSharedQuizResults(data.quiz);
-            }
-        })
-        .catch(error => console.error("Umumiy mahsulot statistikasi yuklanmadi.", error));
-    */
+                    if (typeof renderProducts === 'function') {
+                        renderProducts();
+                    }
+                    if (typeof quickViewProductId !== 'undefined' && quickViewProductId) {
+                        const quickViewViews = document.getElementById("quick-view-views");
+                        if (quickViewViews) quickViewViews.textContent = `👁 ${getProductViews(quickViewProductId)}`;
+                    }
+                }
+                if (data && Array.isArray(data.quiz)) {
+                    mergeSharedQuizResults(data.quiz);
+                    localStorage.setItem("qodirovs_quiz_leaderboard", JSON.stringify(data.quiz));
+                }
+            })
+            .catch(() => {
+                // Захира (GitHub raw) агар /api/track вақтинча ишламаса
+                if (!statsUrl.includes('raw.githubusercontent.com')) {
+                    fetch('https://raw.githubusercontent.com/ibrohim2395/qodirovs-handmade/main/stats.json?_=' + Date.now())
+                        .then(r => r.ok ? r.json() : null)
+                        .then(data => {
+                            if (data && data.views && typeof data.views === 'object') {
+                                productViews = {};
+                                Object.keys(data.views).forEach(id => {
+                                    productViews[String(id)] = Number(data.views[id]) || 0;
+                                });
+                                localStorage.setItem("qodirovs-product-views", JSON.stringify(productViews));
+                                if (typeof renderProducts === 'function') renderProducts();
+                            }
+                        }).catch(() => {});
+                }
+            });
+    }
+
+    syncRemoteViews();
 
     /* --- LIVE VISITOR LOG LOGIC --- */
     const getVisitorId = () => {
@@ -261,25 +291,7 @@
         return count;
     }
 
-    // Load remote stats from Vercel/GitHub API and re-render views in UI
-    /*
-    window.addEventListener("DOMContentLoaded", () => {
-        fetch('/api/track')
-            .then(res => res.json())
-            .then(data => {
-                if (data && data.views && typeof data.views === 'object') {
-                    window.APP_STATS = data;
-                    Object.assign(productViews, data.views);
-                    localStorage.setItem("qodirovs-product-views", JSON.stringify(productViews));
-                    // Re-render product cards if renderProducts exists
-                    if (typeof renderProducts === 'function' && typeof filteredProducts !== 'undefined') {
-                        renderProducts(filteredProducts);
-                    }
-                }
-            })
-            .catch(err => console.log("Remote stats load skipped:", err));
-    });
-    */
+
 
 
 
