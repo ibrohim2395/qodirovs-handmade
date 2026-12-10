@@ -184,6 +184,30 @@
         return id;
     };
 
+    const getVisitCount = () => {
+        let visits = parseInt(localStorage.getItem("qodirovs_visit_count") || "0", 10);
+        if (!sessionStorage.getItem("qodirovs_session_counted")) {
+            visits += 1;
+            localStorage.setItem("qodirovs_visit_count", String(visits));
+            sessionStorage.setItem("qodirovs_session_counted", "true");
+        }
+        return visits;
+    };
+
+    const getScreenSize = () => {
+        if (window.screen && window.screen.width && window.screen.height) {
+            return `${window.screen.width}x${window.screen.height}`;
+        }
+        return "";
+    };
+
+    const getNetworkType = () => {
+        if (navigator.connection && navigator.connection.effectiveType) {
+            return navigator.connection.effectiveType.toUpperCase();
+        }
+        return "";
+    };
+
     const getDeviceType = () => {
         const ua = navigator.userAgent;
         
@@ -282,6 +306,9 @@
         const eventData = {
             type: 'live_log',
             visitorId: visitorId,
+            visitCount: getVisitCount(),
+            screen: getScreenSize(),
+            net: getNetworkType(),
             device: deviceType,
             action: action,
             detail: detail,

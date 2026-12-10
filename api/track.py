@@ -21,30 +21,87 @@ BOT_KEYWORDS = {
     'ahrefs', 'semrush', 'dotbot', 'petalsbot', 'monitoring'
 }
 
+import re
+
 PHONE_MODELS = {
-    "SM-A125F": "Samsung Galaxy A12", "SM-A105F": "Samsung Galaxy A10", "SM-A515F": "Samsung Galaxy A51",
-    "SM-A525F": "Samsung Galaxy A52", "SM-A536B": "Samsung Galaxy A53 5G", "SM-A546B": "Samsung Galaxy A54 5G",
-    "SM-G991B": "Samsung Galaxy S21 5G", "SM-G998B": "Samsung Galaxy S21 Ultra 5G",
-    "SM-S901B": "Samsung Galaxy S22", "SM-S908B": "Samsung Galaxy S22 Ultra",
-    "SM-S911B": "Samsung Galaxy S23", "SM-S918B": "Samsung Galaxy S23 Ultra",
-    "SM-S921B": "Samsung Galaxy S24", "SM-S928B": "Samsung Galaxy S24 Ultra",
+    # Samsung Galaxy S series
+    "SM-S938B": "Samsung Galaxy S25 Ultra", "SM-S936B": "Samsung Galaxy S25+", "SM-S931B": "Samsung Galaxy S25",
+    "SM-S928B": "Samsung Galaxy S24 Ultra", "SM-S926B": "Samsung Galaxy S24+", "SM-S921B": "Samsung Galaxy S24",
+    "SM-S918B": "Samsung Galaxy S23 Ultra", "SM-S916B": "Samsung Galaxy S23+", "SM-S911B": "Samsung Galaxy S23",
+    "SM-S711B": "Samsung Galaxy S23 FE", "SM-G998B": "Samsung Galaxy S21 Ultra", "SM-G991B": "Samsung Galaxy S21",
+    "SM-S908B": "Samsung Galaxy S22 Ultra", "SM-S906B": "Samsung Galaxy S22+", "SM-S901B": "Samsung Galaxy S22",
+    
+    # Samsung Galaxy A & M & Z series
+    "SM-A556B": "Samsung Galaxy A55 5G", "SM-A546B": "Samsung Galaxy A54 5G", "SM-A536B": "Samsung Galaxy A53 5G",
+    "SM-A525F": "Samsung Galaxy A52", "SM-A515F": "Samsung Galaxy A51", "SM-A356B": "Samsung Galaxy A35 5G",
+    "SM-A346B": "Samsung Galaxy A34 5G", "SM-A256B": "Samsung Galaxy A25 5G", "SM-A155F": "Samsung Galaxy A15",
+    "SM-A145F": "Samsung Galaxy A14", "SM-A125F": "Samsung Galaxy A12", "SM-A105F": "Samsung Galaxy A10",
+    "SM-F946B": "Samsung Galaxy Z Fold 5", "SM-F731B": "Samsung Galaxy Z Flip 5",
+    "SM-F956B": "Samsung Galaxy Z Fold 6", "SM-F741B": "Samsung Galaxy Z Flip 6",
+
+    # Xiaomi / Redmi / POCO
     "2602BPC18G": "POCO X8 Pro Max", "2601BPC18G": "POCO X8 Pro Max",
-    "SM-A125F": "Samsung Galaxy A12", "SM-A105F": "Samsung Galaxy A10", "SM-A515F": "Samsung Galaxy A51",
-    "SM-A525F": "Samsung Galaxy A52", "SM-A536B": "Samsung Galaxy A53 5G", "SM-A546B": "Samsung Galaxy A54 5G",
-    "SM-G991B": "Samsung Galaxy S21 5G", "SM-G998B": "Samsung Galaxy S21 Ultra 5G",
-    "SM-S901B": "Samsung Galaxy S22", "SM-S908B": "Samsung Galaxy S22 Ultra",
-    "SM-S911B": "Samsung Galaxy S23", "SM-S918B": "Samsung Galaxy S23 Ultra",
-    "SM-S921B": "Samsung Galaxy S24", "SM-S928B": "Samsung Galaxy S24 Ultra",
-    "SM-S931B": "Samsung Galaxy S25", "SM-S938B": "Samsung Galaxy S25 Ultra",
-    "2201117PG": "Redmi Note 11S", "2201116SG": "Redmi Note 11 Pro",
-    "21091116UG": "Xiaomi 11T", "2311DRK48G": "POCO X6 Pro", "2401PCV11G": "POCO X6",
-    "23122PCD1G": "POCO F6", "24069PC21G": "POCO F6 Pro", "2412DPC0AG": "POCO X7 Pro",
-    "2312FPCA6G": "POCO M6 Pro", "M2007J20CG": "POCO X3 NFC",
-    "M2101K6G": "Redmi Note 10 Pro", "M2102J20SG": "POCO X3 Pro", "22011211G": "Xiaomi 12T Pro",
-    "2306EPN60G": "Xiaomi 13T Pro", "23127PN0CG": "Xiaomi 14", "24030PN60G": "Xiaomi 14 Ultra",
+    "2412DPC0AG": "POCO X7 Pro", "2311DRK48G": "POCO X6 Pro", "2401PCV11G": "POCO X6",
+    "23122PCD1G": "POCO F6", "24069PC21G": "POCO F6 Pro", "2312FPCA6G": "POCO M6 Pro",
+    "M2007J20CG": "POCO X3 NFC", "M2102J20SG": "POCO X3 Pro",
     "24090RN4AD": "Redmi Note 14 Pro", "24094RNADG": "Redmi Note 14",
-    "CPH2471": "OPPO A78", "CPH2387": "OPPO A57", "V2202": "vivo V25", "V2204": "vivo V25 Pro"
+    "2312DRA50G": "Redmi Note 13 Pro 5G", "23124RN87G": "Redmi Note 13",
+    "2201117PG": "Redmi Note 11S", "2201116SG": "Redmi Note 11 Pro", "M2101K6G": "Redmi Note 10 Pro",
+    "24030PN60G": "Xiaomi 14 Ultra", "23127PN0CG": "Xiaomi 14", "2306EPN60G": "Xiaomi 13T Pro",
+    "22011211G": "Xiaomi 12T Pro", "21091116UG": "Xiaomi 11T",
+
+    # Oppo / Vivo / Realme / Honor
+    "CPH2581": "OPPO Reno11 Pro", "CPH2471": "OPPO A78", "CPH2387": "OPPO A57",
+    "V2303": "vivo V30 Pro", "V2202": "vivo V25", "V2204": "vivo V25 Pro",
+    "RMX3840": "Realme 12 Pro+", "RMX3771": "Realme 11 Pro+", "RMX3710": "Realme C55",
+    "ANY-NX1": "Honor 90 Lite", "LLY-LX1": "Honor X8b", "BBN-LX3": "Honor X7a"
 }
+
+def decode_phone_model(device_raw):
+    if not device_raw:
+        return "Noma'lum"
+    
+    # Direct dictionary lookup first
+    for code, commercial_name in PHONE_MODELS.items():
+        if code in device_raw:
+            return device_raw.replace(code, commercial_name)
+
+    # Regex dynamic decoders for Samsung
+    samsung_s_match = re.search(r"SM-S(9\d{2}|7\d{2})([A-Z]?)", device_raw)
+    if samsung_s_match:
+        num = samsung_s_match.group(1)
+        gen = num[0]  # 9 for main S, 7 for FE
+        series_num = num[1] # 1 -> S21/S23 FE, 2 -> S22, 3 -> S23, 4 -> S24, 5 -> S25
+        type_code = num[2] # 1 -> base, 6 -> +, 8 -> Ultra
+        
+        gen_map = {"1": "S21", "2": "S22", "3": "S23", "4": "S24", "5": "S25"}
+        model_name = gen_map.get(series_num, f"S{series_num}")
+        if gen == "7":
+            model_name += " FE"
+        elif type_code == "8":
+            model_name += " Ultra"
+        elif type_code == "6":
+            model_name += "+"
+            
+        return device_raw.replace(samsung_s_match.group(0), f"Samsung Galaxy {model_name}")
+
+    samsung_a_match = re.search(r"SM-A(\d{2})(\d)([A-Z]?)", device_raw)
+    if samsung_a_match:
+        series_num = samsung_a_match.group(1) # e.g. 54, 55, 15, 35
+        return device_raw.replace(samsung_a_match.group(0), f"Samsung Galaxy A{series_num}")
+
+    # Regex decoder for Redmi/POCO/Xiaomi 10-character code pattern
+    xiaomi_match = re.search(r"\b(\d{5}[A-Z0-9]{4,5}[A-Z])\b", device_raw)
+    if xiaomi_match:
+        code = xiaomi_match.group(1)
+        if "PC" in code:
+            return device_raw.replace(code, f"POCO ({code})")
+        if "RN" in code:
+            return device_raw.replace(code, f"Redmi Note ({code})")
+        if "PN" in code:
+            return device_raw.replace(code, f"Xiaomi ({code})")
+
+    return device_raw
 
 
 def empty_stats():
@@ -133,11 +190,7 @@ def _is_bot(ua):
 
 
 def _format_device(device_raw):
-    # Try to map model code to name
-    for code, name in PHONE_MODELS.items():
-        if code in device_raw:
-            return device_raw.replace(code, name)
-    return device_raw
+    return decode_phone_model(device_raw)
 
 
 def _validated_event(payload, headers):
@@ -185,24 +238,36 @@ def _validated_event(payload, headers):
         }
     if event_type == "live_log":
         visitor_id = str(payload.get("visitorId", payload.get("id", "Mehmon"))).strip()[:60] or "Mehmon"
-        device = _format_device(str(payload.get("device", "Noma'lum")).strip()[:80])
+        visit_count = str(payload.get("visitCount", "1"))
+        screen = str(payload.get("screen", "")).strip()[:20]
+        net = str(payload.get("net", "")).strip()[:10]
+
+        device_raw = str(payload.get("device", "Noma'lum")).strip()[:100]
+        if screen and screen not in device_raw:
+            device_raw += f" • {screen}"
+        if net and net not in device_raw:
+            device_raw += f" • {net}"
+
+        device = _format_device(device_raw)
         action = str(payload.get("action", "Amal")).strip()[:80]
         detail = str(payload.get("detail", "")).strip()[:150]
         
         # GeoIP from Vercel headers
+        country = urllib.parse.unquote(headers.get("x-vercel-ip-country", "UZ"))
+        region = urllib.parse.unquote(headers.get("x-vercel-ip-country-region", "TK"))
         city = urllib.parse.unquote(headers.get("x-vercel-ip-city", "Tashkent"))
-        if city == "Tashkent": 
-             region = urllib.parse.unquote(headers.get("x-vercel-ip-country-region", ""))
-             if region and region != "UZ": city = region
         
         source = str(payload.get("source", "To'g'ridan-to'g'ri")).strip()[:40]
 
         return {
             "type": "live_log",
             "id": visitor_id,
+            "visitCount": visit_count,
             "device": device,
             "action": action,
             "detail": detail,
+            "country": country,
+            "region": region,
             "city": city,
             "source": source,
             "date": datetime.now(timezone.utc).isoformat(),
