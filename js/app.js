@@ -235,7 +235,7 @@
         if (navigator.userAgentData && typeof navigator.userAgentData.getHighEntropyValues === 'function') {
             try {
                 const uaHints = await navigator.userAgentData.getHighEntropyValues(["model", "platform", "platformVersion"]);
-                if (uaHints.model && uaHints.model !== "K") {
+                if (uaHints.model && uaHints.model !== "K" && uaHints.model.trim() !== "") {
                     model = uaHints.model;
                 }
             } catch (e) {
@@ -244,23 +244,23 @@
         }
         
         const savedModel = localStorage.getItem("qodirovs_device_model");
-        if (savedModel && savedModel !== "Noma'lum") {
+        if (savedModel && savedModel !== "Noma'lum" && savedModel !== "K") {
              return savedModel;
         }
 
         if (model) {
+            if (model === "K" || model.trim() === "") model = "Android Telefon";
+            if (model.includes("SM-S711B")) model = "Samsung Galaxy S23 FE";
             return `${model} • ${browserName}`;
         }
 
         if (/windows/i.test(ua)) {
             let winVer = "Windows 10";
             if (/windows nt 10\.0/i.test(ua)) {
-                // Check if build >= 22000 for Windows 11
                 const buildMatch = ua.match(/windows nt 10\.0;\s*(?:win64;\s*x64|wow64)?.*?build\/(\d+)/i);
                 if (buildMatch && parseInt(buildMatch[1], 10) >= 22000) {
                     winVer = "Windows 11";
                 } else if (!ua.includes("build") && window.matchMedia && window.matchMedia('(min-resolution: 2dppx)').matches) {
-                    // Default modern windows heuristic if build not in UA
                     winVer = "Windows 11";
                 }
             }
@@ -279,12 +279,13 @@
             const match = ua.match(/Android\s+([^\s;]+);?\s+([^;)]+)/);
             let model = match && match[2] ? match[2].trim() : "Android";
             if (model === "K" || model.length <= 1) model = "Android Telefon";
+            if (model.includes("SM-S711B")) model = "Samsung Galaxy S23 FE";
             if (model.includes("2602BPC18G") || model.includes("2601BPC18G")) model = "POCO X8 Pro Max";
             return `${model} • ${browserName}`;
         }
         if (/macintosh|mac os x/i.test(ua)) return `Mac • ${browserName}`;
         if (/linux/i.test(ua)) return `Linux • ${browserName}`;
-        return `Boshqa • ${browserName}`;
+        return `Android Telefon • ${browserName}`;
     };
 
     const visitorId = getVisitorId();
@@ -1274,7 +1275,7 @@
         return [...latestByPlayer.values()];
     }
 
-    function saveQuizResultToLeaderboard(name, score, total) {
+    function saveQuizResultToLeaderboard(name, score, total, deviceLabel = "") {
         const percentage = Math.round((score / total) * 100);
         const entry = {
             id: quizPlayerId,
@@ -1283,7 +1284,9 @@
             total: total,
             percentage: percentage,
             yonalish: quizCategory,
-            date: new Date().toISOString()
+            date: new Date().toISOString(),
+            device: deviceLabel || "",
+            source: getSource()
         };
         const list = getLocalTopReytingList().filter(item => String(item.id) !== quizPlayerId);
         list.push(entry);
@@ -1485,15 +1488,32 @@
         }
     }
 
-    function renderQuizResult(finalScore, totalCount) {
+    async function renderQuizResult(finalScore, totalCount) {
         const playerName = localStorage.getItem("qodirovs_quiz_name") || "Mehmon";
-        const result = saveQuizResultToLeaderboard(playerName, finalScore, totalCount);
+        const deviceType = await getDeviceType();
+        const net = getNetworkType();
+        const deviceLabel = net ? `${deviceType} • ${net}` : deviceType;
+        const result = saveQuizResultToLeaderboard(playerName, finalScore, totalCount, deviceLabel);
+
+        sendStatsEvent({
+            type: 'quiz',
+            id: quizPlayerId,
+            name: playerName,
+            score: finalScore,
+            total: totalCount,
+            mode: totalCount,
+            yonalish: quizCategory,
+            device: deviceLabel,
+            source: getSource()
+        });
+
         trackAnalyticsEvent("quiz_complete", {
             name: playerName,
             score: finalScore,
             total: totalCount,
             percentage: result.percentage,
-            yonalish: quizCategory
+            yonalish: quizCategory,
+            device: deviceLabel
         });
         const rank = getPlayerRank(finalScore, totalCount);
         const percentage = Math.round((finalScore / totalCount) * 100);

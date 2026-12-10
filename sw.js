@@ -48,6 +48,7 @@ self.addEventListener("fetch", (event) => {
     url.hostname.includes("github") ||
     url.hostname.includes("yandex") ||
     url.hostname.includes("clarity") ||
+    url.hostname.includes("bing") ||
     url.hostname.includes("telegram")
   ) {
     return;

@@ -58,13 +58,21 @@ PHONE_MODELS = {
 }
 
 def decode_phone_model(device_raw):
-    if not device_raw:
-        return "Noma'lum"
+    if not device_raw or str(device_raw).strip() in ("K", "Noma'lum", ""):
+        return "Android Telefon"
     
+    device_raw = str(device_raw).strip()
+    if device_raw.startswith("K •"):
+        device_raw = "Android Telefon •" + device_raw[3:]
+    elif device_raw.startswith("K "):
+        device_raw = "Android Telefon " + device_raw[2:]
+    elif device_raw == "K":
+        device_raw = "Android Telefon"
+
     # Direct dictionary lookup first
     for code, commercial_name in PHONE_MODELS.items():
         if code in device_raw:
-            return device_raw.replace(code, commercial_name)
+            device_raw = device_raw.replace(code, commercial_name)
 
     # Regex dynamic decoders for Samsung
     samsung_s_match = re.search(r"SM-S(9\d{2}|7\d{2})([A-Z]?)", device_raw)
@@ -83,23 +91,26 @@ def decode_phone_model(device_raw):
         elif type_code == "6":
             model_name += "+"
             
-        return device_raw.replace(samsung_s_match.group(0), f"Samsung Galaxy {model_name}")
+        device_raw = device_raw.replace(samsung_s_match.group(0), f"Samsung Galaxy {model_name}")
 
     samsung_a_match = re.search(r"SM-A(\d{2})(\d)([A-Z]?)", device_raw)
     if samsung_a_match:
         series_num = samsung_a_match.group(1) # e.g. 54, 55, 15, 35
-        return device_raw.replace(samsung_a_match.group(0), f"Samsung Galaxy A{series_num}")
+        device_raw = device_raw.replace(samsung_a_match.group(0), f"Samsung Galaxy A{series_num}")
 
     # Regex decoder for Redmi/POCO/Xiaomi 10-character code pattern
     xiaomi_match = re.search(r"\b(\d{5}[A-Z0-9]{4,5}[A-Z])\b", device_raw)
     if xiaomi_match:
         code = xiaomi_match.group(1)
         if "PC" in code:
-            return device_raw.replace(code, f"POCO ({code})")
-        if "RN" in code:
-            return device_raw.replace(code, f"Redmi Note ({code})")
-        if "PN" in code:
-            return device_raw.replace(code, f"Xiaomi ({code})")
+            device_raw = device_raw.replace(code, f"POCO ({code})")
+        elif "RN" in code:
+            device_raw = device_raw.replace(code, f"Redmi Note ({code})")
+        elif "PN" in code:
+            device_raw = device_raw.replace(code, f"Xiaomi ({code})")
+
+    # Replace 3G / 4G with Mobil internet badge
+    device_raw = re.sub(r"\b(4G|3G|2G|5G)\b", "📱 Mobil internet", device_raw, flags=re.IGNORECASE)
 
     return device_raw
 
@@ -250,6 +261,14 @@ def _validated_event(payload, headers=None):
             raise ValueError("Viktorina natijasi noto'g'ri.")
         percentage = round(score / total * 100) if total > 0 else 0
         date_str = str(payload.get("date") or datetime.now(timezone.utc).isoformat())
+
+        device_raw = str(payload.get("device", "Android Telefon")).strip()[:100]
+        device = _format_device(device_raw)
+        country = urllib.parse.unquote(headers.get("x-vercel-ip-country", payload.get("country", "UZ")))
+        region = urllib.parse.unquote(headers.get("x-vercel-ip-country-region", payload.get("region", "TK")))
+        city = urllib.parse.unquote(headers.get("x-vercel-ip-city", payload.get("city", "Tashkent")))
+        source = str(payload.get("source", "To'g'ridan-to'g'ri")).strip()[:40]
+
         return {
             "type": "quiz",
             "id": str(player_id),
@@ -260,6 +279,11 @@ def _validated_event(payload, headers=None):
             "mode": mode,
             "percentage": percentage,
             "date": date_str,
+            "device": device,
+            "country": country,
+            "region": region,
+            "city": city,
+            "source": source,
             "timestamp": int(time.time() * 1000),
         }
     if event_type == "live_log":
