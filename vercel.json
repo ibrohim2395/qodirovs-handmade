@@ -6,6 +6,11 @@
     { "source": "/js/(.*)", "destination": "/js/$1" },
     { "source": "/img/(.*)", "destination": "/img/$1" },
     { "source": "/tovarlar/(.*)", "destination": "/tovarlar/$1" },
+    { "source": "/manifest.json", "destination": "/manifest.json" },
+    { "source": "/sw.js", "destination": "/sw.js" },
+    { "source": "/favicon.png", "destination": "/favicon.png" },
+    { "source": "/favicon.ico", "destination": "/favicon.ico" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
+
