@@ -28,9 +28,21 @@ PHONE_MODELS = {
     "SM-S901B": "Samsung Galaxy S22", "SM-S908B": "Samsung Galaxy S22 Ultra",
     "SM-S911B": "Samsung Galaxy S23", "SM-S918B": "Samsung Galaxy S23 Ultra",
     "SM-S921B": "Samsung Galaxy S24", "SM-S928B": "Samsung Galaxy S24 Ultra",
-    "2602BPC18G": "POCO X8 Pro", "2201117PG": "Redmi Note 11S", "2201116SG": "Redmi Note 11 Pro",
-    "21091116UG": "Xiaomi 11T", "2311DRK48G": "POCO X6 Pro", "M2007J20CG": "POCO X3 NFC",
+    "2602BPC18G": "POCO X8 Pro Max", "2601BPC18G": "POCO X8 Pro Max",
+    "SM-A125F": "Samsung Galaxy A12", "SM-A105F": "Samsung Galaxy A10", "SM-A515F": "Samsung Galaxy A51",
+    "SM-A525F": "Samsung Galaxy A52", "SM-A536B": "Samsung Galaxy A53 5G", "SM-A546B": "Samsung Galaxy A54 5G",
+    "SM-G991B": "Samsung Galaxy S21 5G", "SM-G998B": "Samsung Galaxy S21 Ultra 5G",
+    "SM-S901B": "Samsung Galaxy S22", "SM-S908B": "Samsung Galaxy S22 Ultra",
+    "SM-S911B": "Samsung Galaxy S23", "SM-S918B": "Samsung Galaxy S23 Ultra",
+    "SM-S921B": "Samsung Galaxy S24", "SM-S928B": "Samsung Galaxy S24 Ultra",
+    "SM-S931B": "Samsung Galaxy S25", "SM-S938B": "Samsung Galaxy S25 Ultra",
+    "2201117PG": "Redmi Note 11S", "2201116SG": "Redmi Note 11 Pro",
+    "21091116UG": "Xiaomi 11T", "2311DRK48G": "POCO X6 Pro", "2401PCV11G": "POCO X6",
+    "23122PCD1G": "POCO F6", "24069PC21G": "POCO F6 Pro", "2412DPC0AG": "POCO X7 Pro",
+    "2312FPCA6G": "POCO M6 Pro", "M2007J20CG": "POCO X3 NFC",
     "M2101K6G": "Redmi Note 10 Pro", "M2102J20SG": "POCO X3 Pro", "22011211G": "Xiaomi 12T Pro",
+    "2306EPN60G": "Xiaomi 13T Pro", "23127PN0CG": "Xiaomi 14", "24030PN60G": "Xiaomi 14 Ultra",
+    "24090RN4AD": "Redmi Note 14 Pro", "24094RNADG": "Redmi Note 14",
     "CPH2471": "OPPO A78", "CPH2387": "OPPO A57", "V2202": "vivo V25", "V2204": "vivo V25 Pro"
 }
 
@@ -201,12 +213,14 @@ def _validated_event(payload, headers):
 def _apply_event(stats, event):
     if event["type"] == "view":
         product_id = str(event["id"])
-        # Ko'rishlar soni hech qachon kamaymasligi uchun max() va +1
+        if "views" not in stats or not isinstance(stats["views"], dict):
+            stats["views"] = {}
         current = stats["views"].get(product_id, 0)
         try:
-            stats["views"][product_id] = int(current) + 1
+            old_val = int(current)
         except (ValueError, TypeError):
-            stats["views"][product_id] = 1
+            old_val = 0
+        stats["views"][product_id] = max(old_val, old_val) + 1
         return
 
     if event["type"] == "live_log":

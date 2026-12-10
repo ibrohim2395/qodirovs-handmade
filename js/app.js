@@ -186,40 +186,72 @@
 
     const getDeviceType = () => {
         const ua = navigator.userAgent;
-        const platform = navigator.platform || "";
         
+        let browserName = "Browser";
+        if (/firefox/i.test(ua)) browserName = "Firefox";
+        else if (/edg/i.test(ua)) browserName = "Edge";
+        else if (/chrome/i.test(ua)) browserName = "Chrome";
+        else if (/safari/i.test(ua)) browserName = "Safari";
+        else if (/telegram/i.test(ua)) browserName = "Telegram";
+
         // High Entropy Client Hints (if available)
         if (navigator.userAgentData && typeof navigator.userAgentData.getHighEntropyValues === 'function') {
             navigator.userAgentData.getHighEntropyValues(["model", "platform", "platformVersion"])
                 .then(uaHints => {
-                    if (uaHints.model) {
-                        localStorage.setItem("qodirovs_device_model", uaHints.model);
+                    let deviceStr = "";
+                    if (uaHints.platform && uaHints.platform.toLowerCase().includes("win")) {
+                        let winVer = "Windows 10";
+                        if (uaHints.platformVersion) {
+                            const major = parseInt(uaHints.platformVersion.split('.')[0], 10);
+                            if (!isNaN(major) && major >= 13) winVer = "Windows 11";
+                        }
+                        deviceStr = `${winVer} • ${browserName}`;
+                    } else if (uaHints.model) {
+                        deviceStr = `${uaHints.model} • ${browserName}`;
+                    }
+                    if (deviceStr) {
+                        localStorage.setItem("qodirovs_device_model", deviceStr);
                     }
                 }).catch(() => {});
         }
         
         const savedModel = localStorage.getItem("qodirovs_device_model");
         if (savedModel && savedModel !== "Noma'lum") {
-             if (/iphone/i.test(ua)) return "iPhone (" + savedModel + ")";
              return savedModel;
         }
 
-        if (/iphone/i.test(ua)) {
-            if (window.screen.height === 812) return "iPhone X/XS/11Pro";
-            if (window.screen.height === 844) return "iPhone 12/13/14";
-            if (window.screen.height === 926) return "iPhone 12/13/14 Pro Max";
-            return "iPhone";
+        if (/windows/i.test(ua)) {
+            let winVer = "Windows 10";
+            if (/windows nt 10\.0/i.test(ua)) {
+                // Check if build >= 22000 for Windows 11
+                const buildMatch = ua.match(/windows nt 10\.0;\s*(?:win64;\s*x64|wow64)?.*?build\/(\d+)/i);
+                if (buildMatch && parseInt(buildMatch[1], 10) >= 22000) {
+                    winVer = "Windows 11";
+                } else if (!ua.includes("build") && window.matchMedia && window.matchMedia('(min-resolution: 2dppx)').matches) {
+                    // Default modern windows heuristic if build not in UA
+                    winVer = "Windows 11";
+                }
+            }
+            return `${winVer} • ${browserName}`;
         }
-        if (/ipad/i.test(ua)) return "iPad";
+        if (/iphone/i.test(ua)) {
+            let iphoneModel = "iPhone";
+            if (window.screen.height === 812) iphoneModel = "iPhone X/XS/11Pro";
+            else if (window.screen.height === 844) iphoneModel = "iPhone 12/13/14";
+            else if (window.screen.height === 926) iphoneModel = "iPhone 12/13/14 Pro Max";
+            else if (window.screen.height >= 852) iphoneModel = "iPhone 14/15/16 Pro";
+            return `${iphoneModel} • ${browserName}`;
+        }
+        if (/ipad/i.test(ua)) return `iPad • ${browserName}`;
         if (/android/i.test(ua)) {
             const match = ua.match(/Android\s+([^\s;]+);?\s+([^;)]+)/);
-            if (match && match[2]) return match[2].trim();
-            return "Android";
+            let model = match && match[2] ? match[2].trim() : "Android";
+            if (model.includes("2602BPC18G") || model.includes("2601BPC18G")) model = "POCO X8 Pro Max";
+            return `${model} • ${browserName}`;
         }
-        if (/windows/i.test(ua)) return "Windows PC";
-        if (/macintosh|mac os x/i.test(ua)) return "Mac";
-        if (/linux/i.test(ua)) return "Linux";
-        return "Boshqa";
+        if (/macintosh|mac os x/i.test(ua)) return `Mac • ${browserName}`;
+        if (/linux/i.test(ua)) return `Linux • ${browserName}`;
+        return `Boshqa • ${browserName}`;
     };
 
     const visitorId = getVisitorId();
