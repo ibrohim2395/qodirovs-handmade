@@ -200,19 +200,27 @@
 
     const getScreenSize = () => {
         if (window.screen && window.screen.width && window.screen.height) {
-            return `${window.screen.width}x${window.screen.height}`;
+            const dpr = window.devicePixelRatio || 1;
+            const width = Math.round(window.screen.width * dpr);
+            const height = Math.round(window.screen.height * dpr);
+            return `${width}x${height}`;
         }
         return "";
     };
 
     const getNetworkType = () => {
-        if (navigator.connection && navigator.connection.effectiveType) {
-            return navigator.connection.effectiveType.toUpperCase();
+        if (navigator.connection && navigator.connection.type) {
+            const connType = navigator.connection.type.toLowerCase();
+            if (connType === 'wifi' || connType === 'ethernet') {
+                return 'Wi-Fi';
+            } else if (connType === 'cellular') {
+                return 'Mobil internet';
+            }
         }
         return "";
     };
 
-    const getDeviceType = () => {
+    const getDeviceType = async () => {
         const ua = navigator.userAgent;
         
         let browserName = "Browser";
@@ -222,30 +230,26 @@
         else if (/safari/i.test(ua)) browserName = "Safari";
         else if (/telegram/i.test(ua)) browserName = "Telegram";
 
-        // High Entropy Client Hints (if available)
+        // High Entropy Client Hints (if available) - await for model
+        let model = null;
         if (navigator.userAgentData && typeof navigator.userAgentData.getHighEntropyValues === 'function') {
-            navigator.userAgentData.getHighEntropyValues(["model", "platform", "platformVersion"])
-                .then(uaHints => {
-                    let deviceStr = "";
-                    if (uaHints.platform && uaHints.platform.toLowerCase().includes("win")) {
-                        let winVer = "Windows 10";
-                        if (uaHints.platformVersion) {
-                            const major = parseInt(uaHints.platformVersion.split('.')[0], 10);
-                            if (!isNaN(major) && major >= 13) winVer = "Windows 11";
-                        }
-                        deviceStr = `${winVer} • ${browserName}`;
-                    } else if (uaHints.model) {
-                        deviceStr = `${uaHints.model} • ${browserName}`;
-                    }
-                    if (deviceStr) {
-                        localStorage.setItem("qodirovs_device_model", deviceStr);
-                    }
-                }).catch(() => {});
+            try {
+                const uaHints = await navigator.userAgentData.getHighEntropyValues(["model", "platform", "platformVersion"]);
+                if (uaHints.model && uaHints.model !== "K") {
+                    model = uaHints.model;
+                }
+            } catch (e) {
+                console.warn("getHighEntropyValues failed:", e);
+            }
         }
         
         const savedModel = localStorage.getItem("qodirovs_device_model");
         if (savedModel && savedModel !== "Noma'lum") {
              return savedModel;
+        }
+
+        if (model) {
+            return `${model} • ${browserName}`;
         }
 
         if (/windows/i.test(ua)) {
@@ -274,6 +278,7 @@
         if (/android/i.test(ua)) {
             const match = ua.match(/Android\s+([^\s;]+);?\s+([^;)]+)/);
             let model = match && match[2] ? match[2].trim() : "Android";
+            if (model === "K" || model.length <= 1) model = "Android Telefon";
             if (model.includes("2602BPC18G") || model.includes("2601BPC18G")) model = "POCO X8 Pro Max";
             return `${model} • ${browserName}`;
         }
@@ -283,7 +288,6 @@
     };
 
     const visitorId = getVisitorId();
-    const deviceType = getDeviceType();
 
     const getSource = () => {
         const ref = (document.referrer || "").toLowerCase();
@@ -320,7 +324,7 @@
         return "Boshqa";
     };
 
-    function trackAction(action, detail = "") {
+    async function trackAction(action, detail = "") {
         if (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1") {
             console.log("Localhost: tracking skipped", {action, detail});
             return;
@@ -332,6 +336,8 @@
         if (bots.some(b => ua.includes(b)) || navigator.webdriver) {
             return;
         }
+
+        const deviceType = await getDeviceType();
 
         const eventData = {
             type: 'live_log',

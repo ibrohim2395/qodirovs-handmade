@@ -104,7 +104,28 @@ def decode_phone_model(device_raw):
     return device_raw
 
 
-def empty_stats():
+def detect_network_provider(ip, client_net=""):
+    if client_net in ("Wi-Fi", "Mobil internet"):
+        return client_net
+    if not ip or ip in ("127.0.0.1", "localhost", "::1"):
+        return "📶 Wi-Fi"
+    
+    # Fast Geo/ISP API lookup with 1.2s timeout
+    try:
+        url = f"http://ip-api.com/json/{ip}?fields=isp,org,mobile"
+        req = urllib.request.Request(url, headers={"User-Agent": "QodirovsNetDetect"})
+        with urllib.request.urlopen(req, timeout=1.2) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+            if data.get("mobile") is True:
+                return "📱 Mobil internet"
+            provider = f"{data.get('isp', '')} {data.get('org', '')}".lower()
+            mobile_keywords = ["uzmobile", "ucell", "beeline", "mobiuz", "humans", "perfectum", "coscom", "unitel"]
+            if any(kw in provider for kw in mobile_keywords):
+                return "📱 Mobil internet"
+            return "📶 Wi-Fi"
+    except Exception:
+        pass
+    return "📶 Wi-Fi"
     return {"views": {}, "quiz": [], "visitors_log": []}
 
 
@@ -250,8 +271,11 @@ def _validated_event(payload, headers=None):
         device_raw = str(payload.get("device", "Noma'lum")).strip()[:100]
         if screen and screen not in device_raw:
             device_raw += f" • {screen}"
-        if net and net not in device_raw:
-            device_raw += f" • {net}"
+
+        client_ip = (headers.get("x-forwarded-for") or headers.get("x-real-ip") or "").split(",")[0].strip()
+        net_label = detect_network_provider(client_ip, net)
+        if net_label and net_label not in device_raw:
+            device_raw += f" • {net_label}"
 
         device = _format_device(device_raw)
         action = str(payload.get("action", "Amal")).strip()[:80]
