@@ -11,6 +11,7 @@ from http.server import BaseHTTPRequestHandler
 
 REPOSITORY = "ibrohim2395/qodirovs-handmade"
 STATS_PATH = "stats.json"
+DEVICE_MODELS_CACHE_PATH = "device_models_cache.json"
 RAW_STATS_URL = f"https://raw.githubusercontent.com/{REPOSITORY}/main/{STATS_PATH}"
 CONTENTS_URL = f"https://api.github.com/repos/{REPOSITORY}/contents/{STATS_PATH}"
 MAX_BODY_SIZE = 64 * 1024
@@ -115,6 +116,122 @@ def decode_phone_model(device_raw):
     return device_raw
 
 
+DEVICE_MODELS_CACHE_PATH = "device_models_cache.json"
+
+
+def _get_device_models_cache():
+    """Read device_models_cache.json from disk."""
+    try:
+        if os.path.exists(DEVICE_MODELS_CACHE_PATH):
+            with open(DEVICE_MODELS_CACHE_PATH, 'r', encoding='utf-8') as f:
+                return json.load(f)
+    except Exception:
+        pass
+    return {}
+
+
+def _save_device_models_cache(cache):
+    """Save cache to device_models_cache.json."""
+    try:
+        with open(DEVICE_MODELS_CACHE_PATH, 'w', encoding='utf-8') as f:
+            json.dump(cache, f, ensure_ascii=False, indent=2)
+    except Exception:
+        pass
+
+
+def _search_device_model_duckduckgo(device_code):
+    """
+    Search for device model on DuckDuckGo HTML (Lite version) with 2s timeout.
+    Returns commercial phone name or None if not found.
+    """
+    if not device_code or not isinstance(device_code, str):
+        return None
+    device_code = str(device_code).strip()
+    if not device_code or len(device_code) < 3:
+        return None
+
+    cache = _get_device_models_cache()
+    cached_result = cache.get("models", {}).get(device_code)
+    if cached_result:
+        cache["last_used"] = int(time.time())
+        _save_device_models_cache(cache)
+        return cached_result
+
+    try:
+        search_url = f"https://duckduckgo.com/html/?q={urllib.parse.quote(device_code + ' phone model')}"
+        req = urllib.request.Request(search_url, headers={"User-Agent": "Mozilla/5.0 (X11; Linux x86_64)"}, timeout=2)
+        with urllib.request.urlopen(req, timeout=2) as resp:
+            html = resp.read().decode('utf-8', errors='ignore')
+        import re
+        title_match = re.search(r'<title[^>]*>([^<]+)</title>', html, re.IGNORECASE)
+        title = title_match.group(1).strip() if title_match else ""
+        for x in list(title):
+            if ord(x) > 127:
+                title = title.replace(x, '')
+        desc_match = re.search(r'<meta name="description"[^>]*content="([^"]*)"', html, re.IGNORECASE)
+        desc = desc_match.group(1).strip() if desc_match else ""
+        noise = ['[url=', '[/url]', '&amp;', '&#x27;', '&#39;', '&#x22;', '&quot;', 'Reviews', 'specs', 'setup', 'Find out more', 'Read more']
+        for marker in noise:
+            desc = desc.replace(marker, '')
+        for x in list(desc):
+            if ord(x) > 127:
+                desc = desc.replace(x, '')
+        phrases = [p.strip() for p in [title, desc] if p]
+        if 'DuckDuckGo' in phrases:
+            phrases.remove('DuckDuckGo')
+        for model in phrases[:10]:
+            words = re.findall(r'\b[A-Za-z]{3,}\b', model)
+            if len(words) >= 2:
+                return model
+    except Exception:
+        pass
+    return None
+
+
+def _lookup_device_model(device_raw):
+    """Lookup phone model using cache and search for unknown codes."""
+    if not device_raw or str(device_raw).strip() in ("K", "Noma'lum", ""):
+        return "Android Telefon"
+    device_raw = str(device_raw).strip()
+    if device_raw.startswith("K •"):
+        device_raw = "Android Telefon •" + device_raw[3:]
+    elif device_raw.startswith("K "):
+        device_raw = "Android Telefon " + device_raw[2:]
+    elif device_raw == "K":
+        device_raw = "Android Telefon"
+
+    cache = _get_device_models_cache()
+    cached_result = cache.get("models", {}).get(device_raw)
+    if cached_result:
+        cache["last_used"] = int(time.time())
+        _save_device_models_cache(cache)
+
+    for code, commercial_name in PHONE_MODELS.items():
+        if code in device_raw:
+            return commercial_name
+
+    import re
+    xiaomi_match = re.search(r"\b(\d{5}[A-Z0-9]{4,5}[A-Z])\b", device_raw)
+    if xiaomi_match:
+        code = xiaomi_match.group(1)
+        if "PC" in code:
+            return f"POCO ({code})"
+        elif "RN" in code:
+            return f"Redmi Note ({code})"
+        elif "PN" in code:
+            return f"Xiaomi ({code})"
+
+    samsung_s_match = re.search(r"SM-S(9\d{2}|7\d{2})([A-Z]?)", device_raw)
+    if samsung_s_match:
+        num = samsung_s_match.group(1)
+        gen = num[0]
+        gen_map = {"1": "S21", "2": "S22", "3": "S23", "4": "S24", "5": "S25"}
+        if gen == "7":
+            num += "FE"
+        return f"Samsung Galaxy {gen_map.get(num[0], f'S{num[0]}')}{num[1:]}"
+    return device_raw
+
+
 def detect_network_provider(ip, client_net=""):
     if client_net in ("Wi-Fi", "Mobil internet"):
         return client_net
@@ -150,11 +267,95 @@ def _headers(token=None):
     return headers
 
 
+def _merge_quiz_list(existing_list, new_items):
+    """
+    Append-Only Merge for quiz leaderboard.
+    Keeps the best score for each player (by id and name), never deletes records.
+    """
+    merged_map = {}
+    for item in existing_list + new_items:
+        if not isinstance(item, dict):
+            continue
+        # Use player id as primary key, or name if id is missing/generic
+        qid = str(item.get("id", "")).strip()
+        qname = str(item.get("name", "")).strip().lower()
+        key = qid if qid and qid != "Mehmon" else (f"name_{qname}" if qname and qname != "mehmon" else f"entry_{len(merged_map)}")
+        
+        current = merged_map.get(key)
+        if not current:
+            merged_map[key] = dict(item)
+        else:
+            try:
+                curr_pct = int(current.get("percentage", 0) or 0)
+                item_pct = int(item.get("percentage", 0) or 0)
+                curr_score = int(current.get("score", 0) or 0)
+                item_score = int(item.get("score", 0) or 0)
+            except (ValueError, TypeError):
+                curr_pct, item_pct, curr_score, item_score = 0, 0, 0, 0
+
+            # If new result is better or equal score, update stats
+            if item_pct > curr_pct or (item_pct == curr_pct and item_score >= curr_score):
+                updated = dict(item)
+                # Keep earlier metadata if missing in new
+                for field in ("device", "country", "city", "location", "source"):
+                    if not updated.get(field) and current.get(field):
+                        updated[field] = current[field]
+                merged_map[key] = updated
+            else:
+                # Keep better score, but update name if new has a real name
+                if item.get("name") and item["name"] != "Mehmon" and current.get("name") == "Mehmon":
+                    current["name"] = item["name"]
+    return list(merged_map.values())
+
+
+def _extract_quiz_from_logs(visitors_log):
+    """Extract any quiz events that were recorded in visitors_log."""
+    extracted = []
+    for item in visitors_log:
+        if not isinstance(item, dict):
+            continue
+        action = str(item.get("action", ""))
+        detail = str(item.get("detail", ""))
+        if "viktorina" in action.lower() or "quiz" in action.lower():
+            # Try to parse detail: e.g. "IBROXIM: 8/10 (80%)" or "8/10 (80%)"
+            import re
+            m = re.search(r'(\d+)\s*/\s*(\d+)', detail)
+            score = int(m.group(1)) if m else 0
+            total = int(m.group(2)) if m else 10
+            pct_m = re.search(r'(\d+)%', detail)
+            percentage = int(pct_m.group(1)) if pct_m else (round(score / total * 100) if total > 0 else 0)
+            # Try to extract name
+            name = "Mehmon"
+            name_m = re.search(r'^([^:(]+)', detail)
+            if name_m:
+                cand = name_m.group(1).strip()
+                if cand and cand != "Viktorina yakunlandi" and not cand.isdigit():
+                    name = cand
+            extracted.append({
+                "id": str(item.get("id", "Mehmon")),
+                "name": name,
+                "yonalish": "Umumiy",
+                "score": score,
+                "total": total,
+                "mode": total,
+                "percentage": percentage,
+                "date": item.get("date", datetime.now(timezone.utc).isoformat()),
+                "device": item.get("device", ""),
+                "country": item.get("country", "UZ"),
+                "region": item.get("region", "TK"),
+                "city": item.get("city", "Tashkent"),
+                "location": f"{item.get('country', 'UZ')} • {item.get('city', 'Tashkent')}",
+                "source": item.get("source", "To'g'ridan-to'g'ri"),
+            })
+    return extracted
+
+
 def _decode_stats(data):
     if not isinstance(data, dict):
         raise ValueError("stats.json JSON obyekt bo'lishi kerak.")
     views = data.get("views", {})
     quiz = data.get("quiz", [])
+    quiz_lb = data.get("quiz_leaderboard", [])
     visitors_log = data.get("visitors_log", [])
     
     # Filter bots from historical log
@@ -167,9 +368,14 @@ def _decode_stats(data):
         if "linux" in device and action == "Saytga kirdi": continue
         clean_logs.append(item)
 
+    # Merge quiz, quiz_leaderboard and any quiz found in visitors_log
+    log_quizzes = _extract_quiz_from_logs(clean_logs)
+    merged_quiz = _merge_quiz_list(quiz + quiz_lb, log_quizzes)
+
     return {
         "views": views, 
-        "quiz": [item for item in quiz if isinstance(item, dict)],
+        "quiz": merged_quiz,
+        "quiz_leaderboard": merged_quiz,
         "visitors_log": clean_logs
     }
 
@@ -222,7 +428,7 @@ def _is_bot(ua):
 
 
 def _format_device(device_raw):
-    return decode_phone_model(device_raw)
+    return _lookup_device_model(device_raw)
 
 
 def _validated_event(payload, headers=None):
@@ -241,32 +447,32 @@ def _validated_event(payload, headers=None):
             "id": str(product_id),
         }
     if event_type == "quiz":
-        player_id = payload.get("id")
+        player_id = payload.get("id") or f"user_{int(time.time()*1000)}"
         name = str(payload.get("name", "")).strip()[:80] or "Mehmon"
         try:
-            score = int(payload.get("score"))
-            total = int(payload.get("total"))
-            mode = int(payload.get("mode", total))
+            score = int(payload.get("score", 0))
+            total = int(payload.get("total", 0))
+            mode = int(payload.get("mode", total or 10))
         except (TypeError, ValueError) as error:
             raise ValueError("Viktorina natijasi sonli formatda bo'lishi kerak.") from error
         yonalish = str(payload.get("yonalish", payload.get("category", "Umumiy"))).strip()[:80] or "Umumiy"
-        if (
-            player_id is None
-            or len(str(player_id)) > 120
-            or mode not in (20, 50, 100)
-            or total != mode
-            or score < 0
-            or score > total
-        ):
-            raise ValueError("Viktorina natijasi noto'g'ri.")
-        percentage = round(score / total * 100) if total > 0 else 0
+        if total <= 0:
+            total = max(mode, 10)
+        if mode <= 0:
+            mode = total
+        if score < 0:
+            score = 0
+        if score > total:
+            score = total
+        percentage = int(payload.get("percentage", round(score / total * 100) if total > 0 else 0))
         date_str = str(payload.get("date") or datetime.now(timezone.utc).isoformat())
 
         device_raw = str(payload.get("device", "Android Telefon")).strip()[:100]
         device = _format_device(device_raw)
-        country = urllib.parse.unquote(headers.get("x-vercel-ip-country", payload.get("country", "UZ")))
+        country = urllib.parse.unquote(headers.get("x-vercel-ip-country", payload.get("country", payload.get("location", "UZ"))))
         region = urllib.parse.unquote(headers.get("x-vercel-ip-country-region", payload.get("region", "TK")))
         city = urllib.parse.unquote(headers.get("x-vercel-ip-city", payload.get("city", "Tashkent")))
+        location = str(payload.get("location") or (f"{country} • {city}" if country and city else "UZ"))
         source = str(payload.get("source", "To'g'ridan-to'g'ri")).strip()[:40]
 
         return {
@@ -283,6 +489,7 @@ def _validated_event(payload, headers=None):
             "country": country,
             "region": region,
             "city": city,
+            "location": location,
             "source": source,
             "timestamp": int(time.time() * 1000),
         }
@@ -382,38 +589,8 @@ def _apply_event(stats, event):
 
     if event["type"] == "quiz":
         entry = {key: value for key, value in event.items() if key != "type"}
-        if "quiz" not in stats or not isinstance(stats["quiz"], list):
-            stats["quiz"] = []
-        
-        found_idx = -1
-        for index, existing in enumerate(stats["quiz"]):
-            if not isinstance(existing, dict):
-                continue
-            if str(existing.get("id")) == str(entry["id"]):
-                found_idx = index
-                break
-                
-        if found_idx >= 0:
-            existing = stats["quiz"][found_idx]
-            try:
-                old_score = int(existing.get("score", 0) or 0)
-                old_total = int(existing.get("total", entry["total"]) or entry["total"])
-                old_pct = int(existing.get("percentage", round(old_score / old_total * 100 if old_total > 0 else 0)))
-            except (TypeError, ValueError):
-                old_score, old_total, old_pct = -1, entry["total"], -1
-            
-            new_score = int(entry.get("score", 0))
-            new_pct = int(entry.get("percentage", 0))
-            
-            # Agar yangi natija yuqoriroq yoki teng bo'lsa yangilaymiz
-            if (new_pct > old_pct) or (new_pct == old_pct and new_score >= old_score):
-                stats["quiz"][found_idx] = entry
-            else:
-                # Aks holda eng yuqori natijani saqlab qolamiz
-                if entry.get("name") and entry["name"] != "Mehmon":
-                    existing["name"] = entry["name"]
-        else:
-            stats["quiz"].append(entry)
+        stats["quiz"] = _merge_quiz_list(stats.get("quiz", []), [entry])
+        stats["quiz_leaderboard"] = _merge_quiz_list(stats.get("quiz_leaderboard", []), [entry])
         return
 
 

@@ -291,34 +291,53 @@
     const visitorId = getVisitorId();
 
     const getSource = () => {
+        // Agar ushbu sessiyada avval Telegram yoki boshqa manba aniqlangan bo'lsa, uni saqlab qolamiz
+        const savedSource = sessionStorage.getItem("qodirovs_traffic_source");
+        if (savedSource === "Telegram") return "Telegram";
+
         const ref = (document.referrer || "").toLowerCase();
         const search = window.location.search || "";
         const urlParams = new URLSearchParams(search);
         const ua = (navigator.userAgent || "").toLowerCase();
 
-        // 1. Telegram tekshiruvi (WebviewProxy, WebApp platform, UA, URL params yoki referrer)
+        // 1. Telegram tekshiruvi (WebviewProxy, WebApp platform, UA, URL params yoki referrer, tgWebAppData)
         const isTelegram = (
             typeof window.TelegramWebviewProxy !== "undefined"
             || Boolean(window.Telegram?.WebApp?.platform)
+            || Boolean(window.TelegramWebviewProxy)
             || ua.includes("telegram")
             || urlParams.get("ref") === "tg"
             || urlParams.get("utm_source") === "telegram"
-            || /[\?&](ref=tg|utm_source=telegram)/i.test(search)
+            || /[\?&](ref=tg|utm_source=telegram|tgWebAppData)/i.test(search)
+            || window.location.hash.includes("tgWebAppData")
             || ref.includes("t.me")
             || ref.includes("telegram")
         );
-        if (isTelegram) return "Telegram";
+        if (isTelegram) {
+            sessionStorage.setItem("qodirovs_traffic_source", "Telegram");
+            return "Telegram";
+        }
 
         // 2. Instagram
-        if (
+        const isInstagram = (
             ref.includes("instagram")
             || urlParams.get("utm_source") === "instagram"
             || urlParams.get("ref") === "ig"
+            || /[\?&](ref=ig|utm_source=instagram)/i.test(search)
             || ua.includes("instagram")
-        ) return "Instagram";
+        );
+        if (isInstagram) {
+            sessionStorage.setItem("qodirovs_traffic_source", "Instagram");
+            return "Instagram";
+        }
+
+        if (savedSource) return savedSource;
 
         // 3. Google
-        if (ref.includes("google") || urlParams.get("utm_source") === "google") return "Google";
+        if (ref.includes("google") || urlParams.get("utm_source") === "google") {
+            sessionStorage.setItem("qodirovs_traffic_source", "Google");
+            return "Google";
+        }
 
         // 4. To'g'ridan-to'g'ri yoki Boshqa
         if (!ref) return "To'g'ridan-to'g'ri";
