@@ -688,7 +688,7 @@
         });
 
         if (!filtered.length) {
-            grid.innerHTML = `<div class="empty-state"><i class="fa-solid fa-box-open" aria-hidden="true"></i>Bu kategoriyada mahsulot topilmadi.</div>`;
+            grid.innerHTML = `<div class="empty-state"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#e8cfd4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M9 3v18"/><path d="M15 3v18"/><path d="M3 9h18"/><path d="M3 15h18"/></svg>Bu kategoriyada mahsulot topilmadi.</div>`;
             renderPagination(0);
             return;
         }
@@ -739,7 +739,7 @@
                                 ? `<span class="sold-status">Sotilgan</span>`
                                 : `<button class="add-button" type="button" data-action="add" data-id="${Number(product.id)}"
                                     aria-label="${escapeHTML(product.name)} savatga qo'shish">
-                                    <i class="fa-solid fa-plus" aria-hidden="true"></i>
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
                                 </button>`}
                         </div>
                         ${variants.length > 1 ? `<p class="product-color-count">${variants.length} xil rangda</p>` : ""}
@@ -767,7 +767,7 @@
         stickyCart.hidden = quantity === 0;
 
         if (!cart.length) {
-            cartItems.innerHTML = `<div class="cart-empty"><div><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i><p>Savatingiz hozircha bo'sh.</p></div></div>`;
+            cartItems.innerHTML = `<div class="cart-empty"><div><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#e8cfd4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.3 6.3V7a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V6.3A2 2 0 0 1 8.5 4.7a5.5 5.5 0 0 1 7 0 2 2 0 0 1 1.8 1.6ZM9 10V6.5a7.5 7.5 0 0 1 6 0V10a3 3 0 0 0-3 3v2h-2v-2a3 3 0 0 0-3-3Z"/></svg><p>Savatingiz hozircha bo'sh.</p></div></div>`;
             return;
         }
 
@@ -784,7 +784,7 @@
                     </div>
                 </div>
                 <button class="remove-item" type="button" data-action="remove" data-cart-key="${Number(item.cartKey)}" aria-label="${escapeHTML(cartItemName(item))}ni o'chirish">
-                    <i class="fa-solid fa-trash-can" aria-hidden="true"></i>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b8aaad" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
                 </button>
             </article>
         `).join("");
