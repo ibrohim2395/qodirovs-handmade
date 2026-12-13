@@ -291,16 +291,50 @@
     const visitorId = getVisitorId();
 
     const getSource = () => {
-        // Agar ushbu sessiyada avval Telegram yoki boshqa manba aniqlangan bo'lsa, uni saqlab qolamiz
+        // 0. Standalone / PWA tekshiruvi (eng yuqori ustuvorlik)
+        const isStandalone = window.matchMedia('(display-mode: standalone)').matches
+            || window.navigator.standalone === true
+            || document.referrer.includes('android-app://');
+        if (isStandalone) {
+            return "Ilova (PWA)";
+        }
+
+        // Agar ushbu sessiyada avval manba aniqlangan bo'lsa, uni saqlab qolamiz
         const savedSource = sessionStorage.getItem("qodirovs_traffic_source");
-        if (savedSource === "Telegram") return "Telegram";
+        if (savedSource === "Telegram" || savedSource === "Instagram Target" || savedSource === "Ulashilgan link") {
+            return savedSource;
+        }
 
         const ref = (document.referrer || "").toLowerCase();
         const search = window.location.search || "";
         const urlParams = new URLSearchParams(search);
         const ua = (navigator.userAgent || "").toLowerCase();
 
-        // 1. Telegram tekshiruvi (WebviewProxy, WebApp platform, UA, URL params yoki referrer, tgWebAppData)
+        // 1. Instagram Target (fbclid, ?ref=ig, utm_source=instagram)
+        const isInstagramTarget = (
+            urlParams.has("fbclid")
+            || urlParams.get("ref") === "ig"
+            || /[\?&](ref=ig|fbclid|utm_source=instagram)/i.test(search)
+            || ref.includes("instagram")
+            || ua.includes("instagram")
+        );
+        if (isInstagramTarget) {
+            sessionStorage.setItem("qodirovs_traffic_source", "Instagram Target");
+            return "Instagram Target";
+        }
+
+        // 2. Ulashilgan link (?ref=share, ?shared=, utm_source=share)
+        const isSharedLink = (
+            urlParams.get("ref") === "share"
+            || urlParams.has("shared")
+            || /[\?&](ref=share|utm_source=share)/i.test(search)
+        );
+        if (isSharedLink) {
+            sessionStorage.setItem("qodirovs_traffic_source", "Ulashilgan link");
+            return "Ulashilgan link";
+        }
+
+        // 3. Telegram tekshiruvi (WebviewProxy, WebApp platform, UA, URL params yoki referrer, tgWebAppData)
         const isTelegram = (
             typeof window.TelegramWebviewProxy !== "undefined"
             || Boolean(window.Telegram?.WebApp?.platform)
@@ -318,28 +352,20 @@
             return "Telegram";
         }
 
-        // 2. Instagram
-        const isInstagram = (
-            ref.includes("instagram")
-            || urlParams.get("utm_source") === "instagram"
-            || urlParams.get("ref") === "ig"
-            || /[\?&](ref=ig|utm_source=instagram)/i.test(search)
-            || ua.includes("instagram")
-        );
-        if (isInstagram) {
-            sessionStorage.setItem("qodirovs_traffic_source", "Instagram");
-            return "Instagram";
-        }
-
         if (savedSource) return savedSource;
 
-        // 3. Google
-        if (ref.includes("google") || urlParams.get("utm_source") === "google") {
-            sessionStorage.setItem("qodirovs_traffic_source", "Google");
-            return "Google";
+        // 4. Google / Qidiruv (google, yandex)
+        if (
+            ref.includes("google")
+            || ref.includes("yandex")
+            || urlParams.get("utm_source") === "google"
+            || urlParams.get("utm_source") === "yandex"
+        ) {
+            sessionStorage.setItem("qodirovs_traffic_source", "Google / Qidiruv");
+            return "Google / Qidiruv";
         }
 
-        // 4. To'g'ridan-to'g'ri yoki Boshqa
+        // 5. To'g'ridan-to'g'ri yoki Boshqa
         if (!ref) return "To'g'ridan-to'g'ri";
         return "Boshqa";
     };
