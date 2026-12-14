@@ -1142,6 +1142,18 @@
         activePage = 1;
         renderProducts();
     });
+
+        let searchTimeout;
+        searchInput.addEventListener("input", () => {
+            clearTimeout(searchTimeout);
+            searchTimeout = setTimeout(() => {
+                const q = searchInput.value.trim();
+                if (q.length >= 2) {
+                    trackAnalyticsEvent('search_query', { query: q });
+                }
+            }, 1500);
+        });
+
     sortSelect.addEventListener("change", () => {
         activePage = 1;
         renderProducts();
