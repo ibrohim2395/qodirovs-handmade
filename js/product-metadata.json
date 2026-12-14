@@ -2328,5 +2328,41 @@
     "created_at": "2026-12-14T10:55:53",
     "description": "Uyda ham chiroyli ko'rinishni xohlaydigan qizlar uchun 😍\n✔️ Mato yengil, yumshoq, tanada qulay turadi\n✔️ Gavdaga chiroyli o'tiradi, siqmaydi\n✔️ Uyda, maxsus kunda — har joyda o'zingizni chiroyli his qilasiz",
     "qoldiq": 1
+  },
+  "tovarlar/Penuar/Penuar_12_80000.webp": {
+    "name": "Penuar 12",
+    "category": "Penuar",
+    "price": 80000,
+    "created_at": "2026-12-14T10:59:02",
+    "description": "Uyda ham chiroyli ko'rinishni xohlaydigan qizlar uchun 😍\n✔️ Mato yengil, yumshoq, tanada qulay turadi\n✔️ Gavdaga chiroyli o'tiradi, siqmaydi\n✔️ Uyda, maxsus kunda — har joyda o'zingizni chiroyli his qilasiz",
+    "variants": [
+      {
+        "color": "Qora",
+        "image": "tovarlar/Penuar/Penuar_12_80000_Qora.jpg"
+      },
+      {
+        "color": "Qizil",
+        "image": "tovarlar/Penuar/Penuar_12_80000_Qizil.jpg"
+      }
+    ],
+    "qoldiq": 1
+  },
+  "tovarlar/Penuar/Penuar_12_80000_2.webp": {
+    "name": "Penuar 12",
+    "category": "Penuar",
+    "price": 80000,
+    "created_at": "2026-12-14T11:01:57",
+    "description": "Uyda ham chiroyli ko'rinishni xohlaydigan qizlar uchun 😍\n✔️ Mato yengil, yumshoq, tanada qulay turadi\n✔️ Gavdaga chiroyli o'tiradi, siqmaydi\n✔️ Uyda, maxsus kunda — har joyda o'zingizni chiroyli his qilasiz",
+    "variants": [
+      {
+        "color": "Qizil",
+        "image": "tovarlar/Penuar/Penuar_12_80000_2_Qizil.jpg"
+      },
+      {
+        "color": "Qora",
+        "image": "tovarlar/Penuar/Penuar_12_80000_2_Qora.jpg"
+      }
+    ],
+    "qoldiq": 1
   }
 }
