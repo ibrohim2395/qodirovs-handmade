@@ -1,34 +1,3 @@
-import os
-import json
-import time
-import urllib.error
-import urllib.request
-import urllib.parse
-from datetime import datetime, timezone
-import re
-
-BOT_KEYWORDS = {
-    'bot', 'crawler', 'spider', 'headless', 'lighthouse', 'vercel', 'yandex',
-    'googlebot', 'telegrambot', 'pingdom', 'uptime', 'python', 'curl', 'wget',
-    'ahrefs', 'semrush', 'dotbot', 'petalsbot', 'monitoring'
-}
-
-REPOSITORY = "ibrohim2395/qodirovs-handmade"
-STATS_PATH = "stats.json"
-DEVICE_MODELS_CACHE_PATH = "device_models_cache.json"
-RAW_STATS_URL = f"https://raw.githubusercontent.com/{REPOSITORY}/main/{STATS_PATH}"
-CONTENTS_URL = f"https://api.github.com/repos/{REPOSITORY}/contents/{STATS_PATH}"
-MAX_BODY_SIZE = 64 * 1024
-
-OPEN_ANDROID_DEVICES_JSON_URL = "https://raw.githubusercontent.com/jaredrummler/AndroidDeviceNames/master/json/devices.json"
-
-API_MIRROR_URLS = [
-    "https://api.mobilegud.com/v6/specs-phoneinfo-api/all?_=",
-    "https://mydevice.io/api/getDevice?modelCode={code}&_=",
-    "https://www.devicespecifications.com/en/rjs/model_list.json?_=",
-    "https://mobilespecs.net/api/v1/devices?_="
-]
-
 import base64
 import json
 import os
@@ -38,7 +7,6 @@ import urllib.request
 import urllib.parse
 from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler
-import re
 
 
 REPOSITORY = "ibrohim2395/qodirovs-handmade"
@@ -53,6 +21,8 @@ BOT_KEYWORDS = {
     'googlebot', 'telegrambot', 'pingdom', 'uptime', 'python', 'curl', 'wget',
     'ahrefs', 'semrush', 'dotbot', 'petalsbot', 'monitoring'
 }
+
+import re
 
 PHONE_MODELS = {
     # Samsung Galaxy S series
