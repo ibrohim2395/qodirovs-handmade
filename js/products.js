@@ -1837,7 +1837,7 @@ const PRODUCTS_DATA = [
         "name": "Body 15",
         "price": 60000,
         "img": "tovarlar/Penuar/Body_15__60000.webp",
-        "created_at": "2026-12-14T05:32:28+00:00",
+        "created_at": "2026-12-14T07:23:48+00:00",
         "description": "✔️ Mato cho'ziluvchan, gavdaga chiroyli o'tiradi\n✔️ Yengil, qulay, siqmaydi\n✔️ Rasmda qanday bo'lsa — jonli ham shunaqa",
         "images": [],
         "qoldiq": 1
@@ -1857,7 +1857,7 @@ const PRODUCTS_DATA = [
         "id": 124,
         "category": "Penuar",
         "name": "Body 17",
-        "price": 60000,
+        "price": 80000,
         "img": "tovarlar/Penuar/Body_17_80000.webp",
         "created_at": "2026-12-13T17:18:58",
         "description": "✔️ Mato cho'ziluvchan, gavdaga chiroyli o'tiradi\n✔️ Yengil, qulay, siqmaydi\n✔️ Rasmda qanday bo'lsa — jonli ham shunaqa",
