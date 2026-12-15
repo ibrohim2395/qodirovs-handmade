@@ -1837,7 +1837,7 @@ const PRODUCTS_DATA = [
         "name": "Body 15",
         "price": 60000,
         "img": "tovarlar/Penuar/Body_15__60000.webp",
-        "created_at": "2026-12-14T10:54:50.411651+00:00",
+        "created_at": "2026-12-15T13:45:57+00:00",
         "description": "✔️ Mato cho'ziluvchan, gavdaga chiroyli o'tiradi\n✔️ Yengil, qulay, siqmaydi\n✔️ Rasmda qanday bo'lsa — jonli ham shunaqa",
         "images": [],
         "qoldiq": 1
@@ -2076,6 +2076,36 @@ const PRODUCTS_DATA = [
     {
         "id": 139,
         "category": "Penuar",
+        "name": "Penuar 13",
+        "price": 80000,
+        "img": "tovarlar/Penuar/Penuar_13_80000.webp",
+        "created_at": "2026-12-15T15:48:55",
+        "description": "Uyda ham chiroyli ko'rinishni xohlaydigan qizlar uchun 😍\n✔️ Mato yengil, yumshoq, tanada qulay turadi\n✔️ Gavdaga chiroyli o'tiradi, siqmaydi\n✔️ Uyda, maxsus kunda — har joyda o'zingizni chiroyli his qilasiz",
+        "images": [],
+        "variants": [
+            {
+                "color": "Havorang",
+                "image": "tovarlar/Penuar/Penuar_13_80000_Havorang.jpg"
+            },
+            {
+                "color": "Qora",
+                "image": "tovarlar/Penuar/Penuar_13_80000_Qora.jpg"
+            },
+            {
+                "color": "Qizil",
+                "image": "tovarlar/Penuar/Penuar_13_80000_Qizil.jpg"
+            }
+        ],
+        "colors": [
+            "Havorang",
+            "Qora",
+            "Qizil"
+        ],
+        "qoldiq": 1
+    },
+    {
+        "id": 140,
+        "category": "Penuar",
         "name": "Pinuar 10",
         "price": 80000,
         "img": "tovarlar/Penuar/Pinuar_10_80000.webp",
@@ -2087,7 +2117,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 140,
+        "id": 141,
         "category": "Penuar",
         "name": "Pinuar 11",
         "price": 99000,
@@ -2098,7 +2128,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 141,
+        "id": 142,
         "category": "Pijamalar",
         "name": "Love 3 tali pijama",
         "price": 99000,
@@ -2109,7 +2139,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 142,
+        "id": 143,
         "category": "Pijamalar",
         "name": "Momiq bantili",
         "price": 99000,
@@ -2149,7 +2179,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 143,
+        "id": 144,
         "category": "Pijamalar",
         "name": "Momiq pijama 1",
         "price": 99000,
@@ -2160,7 +2190,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 144,
+        "id": 145,
         "category": "Pijamalar",
         "name": "Pijama 1 - 3 tali",
         "price": 99000,
@@ -2190,7 +2220,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 145,
+        "id": 146,
         "category": "Pijamalar",
         "name": "Pijama 3 - Balshimerka",
         "price": 120000,
@@ -2220,7 +2250,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 146,
+        "id": 147,
         "category": "Pijamalar",
         "name": "Pijama yengi uzun 1",
         "price": 99000,
@@ -2231,7 +2261,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 147,
+        "id": 148,
         "category": "Pijamalar",
         "name": "Velvet pijama Premium Collection",
         "price": 99000,
@@ -2261,7 +2291,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 148,
+        "id": 149,
         "category": "Pijamalar",
         "name": "Yengi kalta pijama",
         "price": 60000,
@@ -2296,7 +2326,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 149,
+        "id": 150,
         "category": "Pijamalar",
         "name": "Yengi kalta pijama 2",
         "price": 99000,
@@ -2326,7 +2356,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 150,
+        "id": 151,
         "category": "Pijamalar",
         "name": "Yengi uzun pijama",
         "price": 99000,
@@ -2337,7 +2367,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 151,
+        "id": 152,
         "category": "Pijamalar",
         "name": "Yengi uzun pijama 2",
         "price": 99000,
@@ -2348,95 +2378,95 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 152,
+        "id": 153,
         "category": "To'plamlar",
         "name": "Nabor 1",
         "price": 99000,
         "img": "tovarlar/To_plam/Nabor_1_99000_1795969502273431800.webp",
         "created_at": "2026-12-04T14:42:26.432977+00:00",
-        "description": "2 kishilik pastel to'plam. Material — Xitoy palant, yumshoq va silliq.\n\nTo'plamda: penuar + mers tursik.\n\nSovg'a sifatida feromon atir qo'shib beriladi.",
-        "images": [],
-        "qoldiq": 1
-    },
-    {
-        "id": 153,
-        "category": "To'plamlar",
-        "name": "Nabor 2",
-        "price": 99000,
-        "img": "tovarlar/To_plam/Nabor_2_99000.webp",
-        "created_at": "2026-12-04T14:42:26.779051+00:00",
-        "description": "2 kishilik pastel to'plam. Material — Xitoy palant, yumshoq va silliq.\n\nTo'plamda: penuar + mers tursik.\n (Yoki bodiy )\nSovg'a sifatida feromon atir qo'shib beriladi.",
+        "description": "2 kishilik pastel to'plam. Material — Xitoy palant, yumshoq va silliq.\n\nTo'plamda: penuvar + mers tursik.\n\nSovg'a sifatida feromon atir qo'shib beriladi.",
         "images": [],
         "qoldiq": 1
     },
     {
         "id": 154,
         "category": "To'plamlar",
-        "name": "Nabor 3",
+        "name": "Nabor 2",
         "price": 99000,
-        "img": "tovarlar/To_plam/Nabor_3_99000.webp",
-        "created_at": "2026-12-04T14:42:27.168011+00:00",
-        "description": "2 kishilik pastel to'plam. Material — Xitoy palant, yumshoq va silliq.\n\nTo'plamda: penuar + mers tursik.\nYoki bodiy\n\nSovg'a sifatida feromon atir qo'shib beriladi.",
+        "img": "tovarlar/To_plam/Nabor_2_99000.webp",
+        "created_at": "2026-12-04T14:42:26.779051+00:00",
+        "description": "2 kishilik pastel to'plam. Material — Xitoy palant, yumshoq va silliq.\n\nTo'plamda: penuvar + mers tursik.\n (Yoki bodiy )\nSovg'a sifatida feromon atir qo'shib beriladi.",
         "images": [],
         "qoldiq": 1
     },
     {
         "id": 155,
         "category": "To'plamlar",
-        "name": "Nabor 4",
+        "name": "Nabor 3",
         "price": 99000,
-        "img": "tovarlar/To_plam/Nabor_4_99000.webp",
-        "created_at": "2026-12-04T14:42:27.584082+00:00",
-        "description": "2 kishilik pastel to'plam. Material — Xitoy palant, yumshoq va silliq.\n\nTo'plamda: XB pijama (100% paxta) yoki penuar + mers tursik yoki bodiy\n\n\nSovg'a sifatida feromon atir 1ta qo'shib beriladi.",
+        "img": "tovarlar/To_plam/Nabor_3_99000.webp",
+        "created_at": "2026-12-04T14:42:27.168011+00:00",
+        "description": "2 kishilik pastel to'plam. Material — Xitoy palant, yumshoq va silliq.\n\nTo'plamda: penuvar + mers tursik.\nYoki bodiy\n\nSovg'a sifatida feromon atir qo'shib beriladi.",
         "images": [],
         "qoldiq": 1
     },
     {
         "id": 156,
         "category": "To'plamlar",
-        "name": "Nabor 5",
+        "name": "Nabor 4",
         "price": 99000,
-        "img": "tovarlar/To_plam/Nabor_5_99000.webp",
-        "created_at": "2026-12-04T14:42:27.966569+00:00",
-        "description": "2 kishilik pastel to'plam. Material — Xitoy palant, yumshoq va silliq.\n\nTo'plamda: penuar + mers tursik.\nYoki bodiy \n\nSovg'a sifatida feromon atir qo'shib beriladi.",
+        "img": "tovarlar/To_plam/Nabor_4_99000.webp",
+        "created_at": "2026-12-04T14:42:27.584082+00:00",
+        "description": "2 kishilik pastel to'plam. Material — Xitoy palant, yumshoq va silliq.\n\nTo'plamda:hb pijama yoki penuvar + mers tursik yoki bodiy\n\n\nSovg'a sifatida feromon atir 1ta qo'shib beriladi.",
         "images": [],
         "qoldiq": 1
     },
     {
         "id": 157,
         "category": "To'plamlar",
-        "name": "Nabor 6",
+        "name": "Nabor 5",
         "price": 99000,
-        "img": "tovarlar/To_plam/Nabor_6_99000.webp",
-        "created_at": "2026-12-04T14:42:28.351540+00:00",
-        "description": "2 kishilik pastel to'plam. Material — Xitoy palant, yumshoq va silliq.\n\nTo'plamda: penuar + mers tursik.\nYoki bodiy \n\nSovg'a sifatida feromon atir 1ta qo'shib beriladi.",
+        "img": "tovarlar/To_plam/Nabor_5_99000.webp",
+        "created_at": "2026-12-04T14:42:27.966569+00:00",
+        "description": "2 kishilik pastel to'plam. Material — Xitoy palant, yumshoq va silliq.\n\nTo'plamda: penuvar + mers tursik.\nYoki bodiy \n\nSovg'a sifatida feromon atir qo'shib beriladi.",
         "images": [],
         "qoldiq": 1
     },
     {
         "id": 158,
         "category": "To'plamlar",
-        "name": "Nabor 7",
+        "name": "Nabor 6",
         "price": 99000,
-        "img": "tovarlar/To_plam/Nabor_7_99000.webp",
-        "created_at": "2026-12-04T14:42:28.757669+00:00",
-        "description": "2 kishilik pastel to'plam. Material — Xitoy palant, yumshoq va silliq.\n\nTo'plamda: XB pijama (100% paxta) yoki penuar + mers tursik yoki bodiy \n\nSovg'a sifatida feromon atir 1ta qo'shib beriladi.",
+        "img": "tovarlar/To_plam/Nabor_6_99000.webp",
+        "created_at": "2026-12-04T14:42:28.351540+00:00",
+        "description": "2 kishilik pastel to'plam. Material — Xitoy palant, yumshoq va silliq.\n\nTo'plamda: penuvar + mers tursik.\nYoki bodiy \n\nSovg'a sifatida feromon atir 1ta qo'shib beriladi.",
         "images": [],
         "qoldiq": 1
     },
     {
         "id": 159,
         "category": "To'plamlar",
-        "name": "Nabor 8",
+        "name": "Nabor 7",
         "price": 99000,
-        "img": "tovarlar/To_plam/Nabor_8_99000.webp",
-        "created_at": "2026-12-04T14:42:29.167573+00:00",
-        "description": "2 kishilik pastel to'plam. Material — Xitoy palant, yumshoq va silliq.\n\nTo'plamda: XB pijama (100% paxta) yoki penuar + mers tursik yoki bodiy\n\nSovg'a sifatida feromon atir 1ta qo'shib beriladi.",
+        "img": "tovarlar/To_plam/Nabor_7_99000.webp",
+        "created_at": "2026-12-04T14:42:28.757669+00:00",
+        "description": "2 kishilik pastel to'plam. Material — Xitoy palant, yumshoq va silliq.\n\nTo'plamda: hb pijama yoki penuvar + mers tursik yoki bodiy \n\nSovg'a sifatida feromon atir 1ta qo'shib beriladi.",
         "images": [],
         "qoldiq": 1
     },
     {
         "id": 160,
+        "category": "To'plamlar",
+        "name": "Nabor 8",
+        "price": 99000,
+        "img": "tovarlar/To_plam/Nabor_8_99000.webp",
+        "created_at": "2026-12-04T14:42:29.167573+00:00",
+        "description": "2 kishilik pastel to'plam. Material — Xitoy palant, yumshoq va silliq.\n\nTo'plamda:hb pijama yoki penuvar + mers tursik yoki bodiy\n\nSovg'a sifatida feromon atir 1ta qo'shib beriladi.",
+        "images": [],
+        "qoldiq": 1
+    },
+    {
+        "id": 161,
         "category": "To'plamlar",
         "name": "Nabor 9",
         "price": 99000,
