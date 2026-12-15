@@ -1,10 +1,15 @@
 import base64
+import io
 import json
 import os
+import sqlite3
 import time
 import urllib.error
 import urllib.request
 import urllib.parse
+import tempfile
+import threading
+import zipfile
 from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler
 
@@ -12,6 +17,10 @@ from http.server import BaseHTTPRequestHandler
 REPOSITORY = "ibrohim2395/qodirovs-handmade"
 STATS_PATH = "stats.json"
 DEVICE_MODELS_CACHE_PATH = "device_models_cache.json"
+_ANDROID_DEVICE_DB_PATH = None
+_UNRESOLVED_DEVICE_CODES = set()
+_DEVICE_CACHE_LOCK = threading.Lock()
+_DEVICE_DB_LOCK = threading.Lock()
 RAW_STATS_URL = f"https://raw.githubusercontent.com/{REPOSITORY}/main/{STATS_PATH}"
 CONTENTS_URL = f"https://api.github.com/repos/{REPOSITORY}/contents/{STATS_PATH}"
 MAX_BODY_SIZE = 64 * 1024
@@ -19,7 +28,8 @@ MAX_BODY_SIZE = 64 * 1024
 BOT_KEYWORDS = {
     'bot', 'crawler', 'spider', 'headless', 'lighthouse', 'vercel', 'yandex',
     'googlebot', 'telegrambot', 'pingdom', 'uptime', 'python', 'curl', 'wget',
-    'ahrefs', 'semrush', 'dotbot', 'petalsbot', 'monitoring'
+    'ahrefs', 'semrush', 'dotbot', 'petalsbot', 'monitoring', 'electron',
+    'headlesschrome', 'playwright', 'puppeteer'
 }
 
 import re
@@ -130,59 +140,196 @@ def _get_device_models_cache():
     return {}
 
 
-def _save_device_models_cache(cache):
+def _save_device_models_cache(cache, model_updates=None):
     """Save cache to device_models_cache.json."""
     try:
-        with open(DEVICE_MODELS_CACHE_PATH, 'w', encoding='utf-8') as f:
-            json.dump(cache, f, ensure_ascii=False, indent=2)
+        with _DEVICE_CACHE_LOCK:
+            latest = _get_device_models_cache()
+            if model_updates:
+                latest.setdefault("models", {}).update(model_updates)
+            latest["last_updated"] = int(time.time())
+            latest["last_source"] = cache.get("last_source") or latest.get("last_source") or "cache"
+            with open(DEVICE_MODELS_CACHE_PATH, 'w', encoding='utf-8') as f:
+                json.dump(latest, f, ensure_ascii=False, indent=2)
     except Exception:
         pass
 
 
-def _search_device_model_duckduckgo(device_code):
-    """
-    Search for device model on DuckDuckGo HTML (Lite version) with 2s timeout.
-    Returns commercial phone name or None if not found.
-    """
-    if not device_code or not isinstance(device_code, str):
+def _load_env_file():
+    values = {}
+    try:
+        with open(".env", "r", encoding="utf-8") as env_file:
+            for raw_line in env_file:
+                line = raw_line.strip()
+                if not line or line.startswith("#") or "=" not in line:
+                    continue
+                key, value = line.split("=", 1)
+                values[key.strip()] = value.strip().strip("\"'")
+    except OSError:
+        pass
+    return values
+
+
+def _env_value(name):
+    return os.environ.get(name) or _load_env_file().get(name)
+
+
+def _valid_model_name(value):
+    name = re.sub(r"\s+", " ", str(value or "").strip())
+    if not name or len(name) > 80 or name.lower() in {"unknown", "n/a", "none", "null"}:
         return None
-    device_code = str(device_code).strip()
-    if not device_code or len(device_code) < 3:
+    if re.fullmatch(r"[A-Z0-9._-]+", name):
+        return None
+    if not re.search(r"[A-Za-z]", name):
+        return None
+    return name
+
+
+def _extract_device_code(device_raw):
+    raw = str(device_raw or "").strip()
+    if not raw:
+        return None
+    code = raw.split(" • ", 1)[0].strip()
+    if code in {"K", "Noma'lum", "Android", "Android Telefon", "PC", "Linux", "Windows", "Windows 10"}:
+        return None
+    if not re.fullmatch(r"[A-Za-z0-9_-]{3,30}", code):
+        return None
+    return code
+
+
+def _lookup_android_device_database(device_code):
+    global _ANDROID_DEVICE_DB_PATH
+    if not device_code:
+        return None
+    url = "https://raw.githubusercontent.com/jaredrummler/AndroidDeviceNames/master/database/android-devices.zip"
+    try:
+        with _DEVICE_DB_LOCK:
+            if not _ANDROID_DEVICE_DB_PATH or not os.path.exists(_ANDROID_DEVICE_DB_PATH):
+                with urllib.request.urlopen(url, timeout=6) as response:
+                    archive = zipfile.ZipFile(io.BytesIO(response.read()))
+                with tempfile.NamedTemporaryFile(suffix=".db", delete=False) as temp_file:
+                    _ANDROID_DEVICE_DB_PATH = temp_file.name
+                    temp_file.write(archive.read("database/android-devices.db"))
+        connection = sqlite3.connect(_ANDROID_DEVICE_DB_PATH)
+        try:
+            row = connection.execute(
+                "SELECT name, model FROM devices WHERE model = ? OR codename = ? LIMIT 1",
+                (device_code, device_code),
+            ).fetchone()
+        finally:
+            connection.close()
+        if row:
+            return _valid_model_name(row[0] or row[1])
+    except Exception:
+        return None
+    return None
+
+
+def _gemini_device_lookup(device_code):
+    api_key = _env_value("GEMINI_API_KEY")
+    if not api_key:
+        return None
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key={urllib.parse.quote(api_key)}"
+    payload = {
+        "contents": [{"parts": [{"text": f"Exact commercial phone brand and model name for code {device_code}? Reply ONLY the full model name"}]}],
+        "generationConfig": {"temperature": 0, "maxOutputTokens": 40},
+    }
+    try:
+        request = urllib.request.Request(
+            url,
+            data=json.dumps(payload).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(request, timeout=8) as response:
+            data = json.loads(response.read().decode("utf-8"))
+        text = data.get("candidates", [{}])[0].get("content", {}).get("parts", [{}])[0].get("text", "")
+        return _valid_model_name(text)
+    except Exception:
         return None
 
-    cache = _get_device_models_cache()
-    cached_result = cache.get("models", {}).get(device_code)
-    if cached_result:
-        cache["last_used"] = int(time.time())
-        _save_device_models_cache(cache)
-        return cached_result
+
+def _fallback_ai_device_lookup(device_code):
+    providers = (
+        ("OPENROUTER_API_KEY", "https://openrouter.ai/api/v1/chat/completions", "openai/gpt-4o-mini"),
+        ("OPENAI_API_KEY", "https://api.openai.com/v1/chat/completions", "gpt-4o-mini"),
+        ("GROQ_API_KEY", "https://api.groq.com/openai/v1/chat/completions", "llama-3.1-8b-instant"),
+    )
+    prompt = f"Exact commercial phone brand and model name for code {device_code}? Reply ONLY the full model name"
+    for env_name, url, model in providers:
+        api_key = _env_value(env_name)
+        if not api_key:
+            continue
+        payload = {
+            "model": model,
+            "messages": [{"role": "user", "content": prompt}],
+            "temperature": 0,
+            "max_tokens": 40,
+        }
+        try:
+            request = urllib.request.Request(
+                url,
+                data=json.dumps(payload).encode("utf-8"),
+                headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
+                method="POST",
+            )
+            with urllib.request.urlopen(request, timeout=8) as response:
+                data = json.loads(response.read().decode("utf-8"))
+            text = data.get("choices", [{}])[0].get("message", {}).get("content", "")
+            name = _valid_model_name(text)
+            if name:
+                return name
+        except Exception:
+            continue
+    return None
+
+
+def _web_device_lookup(device_code):
+    try:
+        gsma_url = f"https://www.gsmarena.com/res.php3?sSearch={urllib.parse.quote(device_code)}"
+        request = urllib.request.Request(gsma_url, headers={"User-Agent": "Mozilla/5.0"}, method="GET")
+        with urllib.request.urlopen(request, timeout=7) as response:
+            html = response.read().decode("utf-8", errors="ignore")
+        match = re.search(r'<div class="makers">.*?<li>.*?<span>([^<]+)</span>', html, re.I | re.S)
+        if match:
+            name = _valid_model_name(match.group(1))
+            if name:
+                return name
+    except Exception:
+        pass
 
     try:
-        search_url = f"https://duckduckgo.com/html/?q={urllib.parse.quote(device_code + ' phone model')}"
-        req = urllib.request.Request(search_url, headers={"User-Agent": "Mozilla/5.0 (X11; Linux x86_64)"}, timeout=2)
-        with urllib.request.urlopen(req, timeout=2) as resp:
-            html = resp.read().decode('utf-8', errors='ignore')
-        import re
-        title_match = re.search(r'<title[^>]*>([^<]+)</title>', html, re.IGNORECASE)
-        title = title_match.group(1).strip() if title_match else ""
-        for x in list(title):
-            if ord(x) > 127:
-                title = title.replace(x, '')
-        desc_match = re.search(r'<meta name="description"[^>]*content="([^"]*)"', html, re.IGNORECASE)
-        desc = desc_match.group(1).strip() if desc_match else ""
-        noise = ['[url=', '[/url]', '&amp;', '&#x27;', '&#39;', '&#x22;', '&quot;', 'Reviews', 'specs', 'setup', 'Find out more', 'Read more']
-        for marker in noise:
-            desc = desc.replace(marker, '')
-        for x in list(desc):
-            if ord(x) > 127:
-                desc = desc.replace(x, '')
-        phrases = [p.strip() for p in [title, desc] if p]
-        if 'DuckDuckGo' in phrases:
-            phrases.remove('DuckDuckGo')
-        for model in phrases[:10]:
-            words = re.findall(r'\b[A-Za-z]{3,}\b', model)
-            if len(words) >= 2:
-                return model
+        ddg_url = f"https://html.duckduckgo.com/html/?q={urllib.parse.quote(device_code + ' exact phone model')}"
+        request = urllib.request.Request(ddg_url, headers={"User-Agent": "Mozilla/5.0"}, method="GET")
+        with urllib.request.urlopen(request, timeout=7) as response:
+            html = response.read().decode("utf-8", errors="ignore")
+        match = re.search(r'class="result__a"[^>]*>(.*?)</a>', html, re.I | re.S)
+        if match:
+            title = re.sub(r"<[^>]+>", "", match.group(1))
+            title = re.sub(r"\s+", " ", title).strip()
+            name = _valid_model_name(title.split(" - ")[0])
+            if name:
+                return name
+    except Exception:
+        pass
+
+    try:
+        bing_url = f"https://www.bing.com/search?q={urllib.parse.quote(device_code + ' exact phone model')}"
+        request = urllib.request.Request(bing_url, headers={"User-Agent": "Mozilla/5.0"}, method="GET")
+        with urllib.request.urlopen(request, timeout=7) as response:
+            html = response.read().decode("utf-8", errors="ignore")
+        match = re.search(r'<li class="b_algo".*?<h2[^>]*>(.*?)</h2>', html, re.I | re.S)
+        if match:
+            title = re.sub(r"<[^>]+>", "", match.group(1))
+            title = re.sub(r"\s+", " ", title).strip()
+            model_match = re.search(
+                r"\b(?:Samsung Galaxy|Xiaomi|Redmi|POCO|OPPO|vivo|Realme|Tecno|Infinix|Huawei|Honor|Nokia|Google Pixel|OnePlus|Motorola)\s+[A-Za-z0-9+ ._-]{2,40}",
+                title,
+                re.I,
+            )
+            name = _valid_model_name(model_match.group(0) if model_match else title)
+            if name:
+                return name
     except Exception:
         pass
     return None
@@ -200,11 +347,23 @@ def _lookup_device_model(device_raw):
     elif device_raw == "K":
         device_raw = "Android Telefon"
 
+    device_code = _extract_device_code(device_raw)
     cache = _get_device_models_cache()
-    cached_result = cache.get("models", {}).get(device_raw)
+    cached_result = cache.get("models", {}).get(device_raw) or cache.get("models", {}).get(device_code)
+    if not cached_result:
+        cached_result = next(
+            (
+                name
+                for code, name in cache.get("models", {}).items()
+                if device_raw == code or device_raw.startswith(f"{code} • ")
+            ),
+            None,
+        )
     if cached_result:
         cache["last_used"] = int(time.time())
+        cache["last_source"] = "cache"
         _save_device_models_cache(cache)
+        return cached_result
 
     for code, commercial_name in PHONE_MODELS.items():
         if code in device_raw:
@@ -229,6 +388,21 @@ def _lookup_device_model(device_raw):
         if gen == "7":
             num += "FE"
         return f"Samsung Galaxy {gen_map.get(num[0], f'S{num[0]}')}{num[1:]}"
+    if device_code in _UNRESOLVED_DEVICE_CODES:
+        return device_raw
+    resolved = _lookup_android_device_database(device_code)
+    if not resolved:
+        resolved = _gemini_device_lookup(device_code)
+    if not resolved:
+        resolved = _fallback_ai_device_lookup(device_code)
+    if not resolved:
+        resolved = _web_device_lookup(device_code)
+    if resolved:
+        cache.setdefault("models", {})[device_code] = resolved
+        cache["last_source"] = "auto-resolution"
+        _save_device_models_cache(cache, {device_code: resolved})
+        return resolved
+    _UNRESOLVED_DEVICE_CODES.add(device_code)
     return device_raw
 
 
