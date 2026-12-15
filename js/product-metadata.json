@@ -2365,5 +2365,27 @@
       }
     ],
     "qoldiq": 1
+  },
+  "tovarlar/Penuar/Penuar_14_80000.webp": {
+    "name": "Penuar 14",
+    "category": "Penuar",
+    "price": 80000,
+    "created_at": "2026-12-15T15:51:43",
+    "description": "Uyda ham chiroyli ko'rinishni xohlaydigan qizlar uchun 😍\n✔️ Mato yengil, yumshoq, tanada qulay turadi\n✔️ Gavdaga chiroyli o'tiradi, siqmaydi\n✔️ Uyda, maxsus kunda — har joyda o'zingizni chiroyli his qilasiz",
+    "variants": [
+      {
+        "color": "Oq",
+        "image": "tovarlar/Penuar/Penuar_14_80000_Oq.jpg"
+      },
+      {
+        "color": "Qizil",
+        "image": "tovarlar/Penuar/Penuar_14_80000_Qizil.jpg"
+      },
+      {
+        "color": "Qora",
+        "image": "tovarlar/Penuar/Penuar_14_80000_Qora.jpg"
+      }
+    ],
+    "qoldiq": 1
   }
 }
