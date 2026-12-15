@@ -2405,5 +2405,23 @@
       }
     ],
     "qoldiq": 1
+  },
+  "tovarlar/Penuar/Patli_uzun_halat_120000.webp": {
+    "name": "Patli uzun halat",
+    "category": "Penuar",
+    "price": 120000,
+    "created_at": "2026-12-15T16:03:29",
+    "description": "Uyda ham chiroyli ko'rinishni xohlaydigan qizlar uchun 😍\n✔️ Mato yengil, yumshoq, tanada qulay turadi\n✔️ Gavdaga chiroyli o'tiradi, siqmaydi\n✔️ Uyda, maxsus kunda — har joyda o'zingizni chiroyli his qilasiz",
+    "variants": [
+      {
+        "color": "Oq",
+        "image": "tovarlar/Penuar/Patli_uzun_halat_120000_Oq.jpg"
+      },
+      {
+        "color": "Qora",
+        "image": "tovarlar/Penuar/Patli_uzun_halat_120000_Qora.jpg"
+      }
+    ],
+    "qoldiq": 1
   }
 }
