@@ -2423,5 +2423,27 @@
       }
     ],
     "qoldiq": 1
+  },
+  "tovarlar/Parfyumeriya/Q_l_krem_20000.webp": {
+    "name": "Qôl krem",
+    "category": "Parfyumeriya",
+    "price": 20000,
+    "created_at": "2026-12-15T16:22:32",
+    "description": "JaneAge Qo'l Kremlari keldi! \n\n1 - Pushti qopqoqli \nQo'lni yumshatadi, namlaydi\n\n2 - Yashil qopqoqli \nTerini oziqlantiradi, qurishdan himoya qiladi\n\n3 - Sariq qopqoqli \nYumshoq qiladi, yoqimli hid qoldiradi",
+    "variants": [
+      {
+        "color": "Sariq",
+        "image": "tovarlar/Parfyumeriya/Q_l_krem_20000_Sariq.jpg"
+      },
+      {
+        "color": "Pushti",
+        "image": "tovarlar/Parfyumeriya/Q_l_krem_20000_Pushti.jpg"
+      },
+      {
+        "color": "Yashil",
+        "image": "tovarlar/Parfyumeriya/Q_l_krem_20000_Yashil.jpg"
+      }
+    ],
+    "qoldiq": 1
   }
 }
