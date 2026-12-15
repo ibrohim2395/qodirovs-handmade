@@ -219,8 +219,21 @@ button { -webkit-tap-highlight-color: transparent; }
     overscroll-behavior-x: contain;
 }
 .category-list::-webkit-scrollbar { display: none; }
-.catalog-navigation { min-width: 0; margin: 0; }
+.catalog-navigation { position: relative; min-width: 0; margin: 0; }
 .catalog-navigation .category-list { min-width: 0; margin: 0 -16px 8px; }
+.category-scroll-hint {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    display: none;
+    padding-left: 8px;
+    transform: translateY(-50%);
+    background: linear-gradient(90deg, rgba(255, 249, 246, 0), var(--brand-beige) 35%);
+    color: var(--brand-dark);
+    font-size: 18px;
+    font-weight: 800;
+    pointer-events: none;
+}
 .quiz-launch-button {
     min-height: 34px;
     flex: 0 0 auto;
@@ -771,6 +784,8 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 
 @media (max-width: 639px) {
+    .brand-copy strong { font-size: 15px; white-space: nowrap; }
+    .category-scroll-hint { display: block; }
     .brand-copy small { font-size: 8px; line-height: 1.15; max-width: 170px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .pagination { gap: 4px; }
     .pagination-pages { gap: 3px; }

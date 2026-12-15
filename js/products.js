@@ -2354,7 +2354,7 @@ const PRODUCTS_DATA = [
         "price": 99000,
         "img": "tovarlar/To_plam/Nabor_1_99000_1795969502273431800.webp",
         "created_at": "2026-12-04T14:42:26.432977+00:00",
-        "description": "2 kishilik pastel to'plam. Material — Xitoy palant, yumshoq va silliq.\n\nTo'plamda: penuvar + mers tursik.\n\nSovg'a sifatida feromon atir qo'shib beriladi.",
+        "description": "2 kishilik pastel to'plam. Material — Xitoy palant, yumshoq va silliq.\n\nTo'plamda: penuar + mers tursik.\n\nSovg'a sifatida feromon atir qo'shib beriladi.",
         "images": [],
         "qoldiq": 1
     },
@@ -2365,7 +2365,7 @@ const PRODUCTS_DATA = [
         "price": 99000,
         "img": "tovarlar/To_plam/Nabor_2_99000.webp",
         "created_at": "2026-12-04T14:42:26.779051+00:00",
-        "description": "2 kishilik pastel to'plam. Material — Xitoy palant, yumshoq va silliq.\n\nTo'plamda: penuvar + mers tursik.\n (Yoki bodiy )\nSovg'a sifatida feromon atir qo'shib beriladi.",
+        "description": "2 kishilik pastel to'plam. Material — Xitoy palant, yumshoq va silliq.\n\nTo'plamda: penuar + mers tursik.\n (Yoki bodiy )\nSovg'a sifatida feromon atir qo'shib beriladi.",
         "images": [],
         "qoldiq": 1
     },
@@ -2376,7 +2376,7 @@ const PRODUCTS_DATA = [
         "price": 99000,
         "img": "tovarlar/To_plam/Nabor_3_99000.webp",
         "created_at": "2026-12-04T14:42:27.168011+00:00",
-        "description": "2 kishilik pastel to'plam. Material — Xitoy palant, yumshoq va silliq.\n\nTo'plamda: penuvar + mers tursik.\nYoki bodiy\n\nSovg'a sifatida feromon atir qo'shib beriladi.",
+        "description": "2 kishilik pastel to'plam. Material — Xitoy palant, yumshoq va silliq.\n\nTo'plamda: penuar + mers tursik.\nYoki bodiy\n\nSovg'a sifatida feromon atir qo'shib beriladi.",
         "images": [],
         "qoldiq": 1
     },
@@ -2387,7 +2387,7 @@ const PRODUCTS_DATA = [
         "price": 99000,
         "img": "tovarlar/To_plam/Nabor_4_99000.webp",
         "created_at": "2026-12-04T14:42:27.584082+00:00",
-        "description": "2 kishilik pastel to'plam. Material — Xitoy palant, yumshoq va silliq.\n\nTo'plamda:hb pijama yoki penuvar + mers tursik yoki bodiy\n\n\nSovg'a sifatida feromon atir 1ta qo'shib beriladi.",
+        "description": "2 kishilik pastel to'plam. Material — Xitoy palant, yumshoq va silliq.\n\nTo'plamda: XB pijama (100% paxta) yoki penuar + mers tursik yoki bodiy\n\n\nSovg'a sifatida feromon atir 1ta qo'shib beriladi.",
         "images": [],
         "qoldiq": 1
     },
@@ -2398,7 +2398,7 @@ const PRODUCTS_DATA = [
         "price": 99000,
         "img": "tovarlar/To_plam/Nabor_5_99000.webp",
         "created_at": "2026-12-04T14:42:27.966569+00:00",
-        "description": "2 kishilik pastel to'plam. Material — Xitoy palant, yumshoq va silliq.\n\nTo'plamda: penuvar + mers tursik.\nYoki bodiy \n\nSovg'a sifatida feromon atir qo'shib beriladi.",
+        "description": "2 kishilik pastel to'plam. Material — Xitoy palant, yumshoq va silliq.\n\nTo'plamda: penuar + mers tursik.\nYoki bodiy \n\nSovg'a sifatida feromon atir qo'shib beriladi.",
         "images": [],
         "qoldiq": 1
     },
@@ -2409,7 +2409,7 @@ const PRODUCTS_DATA = [
         "price": 99000,
         "img": "tovarlar/To_plam/Nabor_6_99000.webp",
         "created_at": "2026-12-04T14:42:28.351540+00:00",
-        "description": "2 kishilik pastel to'plam. Material — Xitoy palant, yumshoq va silliq.\n\nTo'plamda: penuvar + mers tursik.\nYoki bodiy \n\nSovg'a sifatida feromon atir 1ta qo'shib beriladi.",
+        "description": "2 kishilik pastel to'plam. Material — Xitoy palant, yumshoq va silliq.\n\nTo'plamda: penuar + mers tursik.\nYoki bodiy \n\nSovg'a sifatida feromon atir 1ta qo'shib beriladi.",
         "images": [],
         "qoldiq": 1
     },
@@ -2420,7 +2420,7 @@ const PRODUCTS_DATA = [
         "price": 99000,
         "img": "tovarlar/To_plam/Nabor_7_99000.webp",
         "created_at": "2026-12-04T14:42:28.757669+00:00",
-        "description": "2 kishilik pastel to'plam. Material — Xitoy palant, yumshoq va silliq.\n\nTo'plamda: hb pijama yoki penuvar + mers tursik yoki bodiy \n\nSovg'a sifatida feromon atir 1ta qo'shib beriladi.",
+        "description": "2 kishilik pastel to'plam. Material — Xitoy palant, yumshoq va silliq.\n\nTo'plamda: XB pijama (100% paxta) yoki penuar + mers tursik yoki bodiy \n\nSovg'a sifatida feromon atir 1ta qo'shib beriladi.",
         "images": [],
         "qoldiq": 1
     },
@@ -2431,7 +2431,7 @@ const PRODUCTS_DATA = [
         "price": 99000,
         "img": "tovarlar/To_plam/Nabor_8_99000.webp",
         "created_at": "2026-12-04T14:42:29.167573+00:00",
-        "description": "2 kishilik pastel to'plam. Material — Xitoy palant, yumshoq va silliq.\n\nTo'plamda:hb pijama yoki penuvar + mers tursik yoki bodiy\n\nSovg'a sifatida feromon atir 1ta qo'shib beriladi.",
+        "description": "2 kishilik pastel to'plam. Material — Xitoy palant, yumshoq va silliq.\n\nTo'plamda: XB pijama (100% paxta) yoki penuar + mers tursik yoki bodiy\n\nSovg'a sifatida feromon atir 1ta qo'shib beriladi.",
         "images": [],
         "qoldiq": 1
     },

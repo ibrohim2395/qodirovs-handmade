@@ -899,6 +899,7 @@
         galleryIndex = (index + galleryImages.length) % galleryImages.length;
         quickViewImage.classList.remove("variant-image-changing");
         void quickViewImage.offsetWidth;
+        quickViewImage.style.display = "";
         quickViewImage.src = imageUrl(galleryImages[galleryIndex]);
         quickViewImage.classList.add("variant-image-changing");
         galleryThumbnails.querySelectorAll("[data-gallery-index]").forEach((button, buttonIndex) => {
@@ -979,6 +980,7 @@
         }
         galleryIndex = 0;
         trackAction("Mahsulotni ko'rdi", product.name);
+        quickViewImage.style.display = "";
         quickViewImage.src = imageUrl(galleryImages[0] || primaryImage);
         quickViewImage.alt = product.name;
         galleryThumbnails.hidden = galleryImages.length <= 1;
@@ -1078,6 +1080,7 @@
         quickViewImage.classList.remove("variant-image-changing");
         void quickViewImage.offsetWidth;
         quickViewImage.classList.add("variant-image-changing");
+        quickViewImage.style.display = "";
         quickViewImage.src = imageUrl(selectedVariant.image);
         galleryIndex = -1;
         galleryThumbnails.querySelectorAll("[data-gallery-index]").forEach(option => {

@@ -27,8 +27,6 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
     <link rel="stylesheet" href="css/style.css">
     <!-- Yandex.Metrika counter -->
     <script type="text/javascript">
@@ -94,6 +92,7 @@
             </div>
             <div class="catalog-navigation">
                 <div id="categories" class="category-list" role="group" aria-label="Mahsulot kategoriyalari"></div>
+                <span class="category-scroll-hint" aria-hidden="true">→</span>
             </div>
             <p class="catalog-hint">Sotilgan mahsulotga o'xshashini so'rash uchun uni oching.</p>
             <div id="products-grid" class="products-grid" aria-live="polite"></div>
@@ -283,7 +282,7 @@
         <div class="quick-view-media">
             <div class="quick-view-gallery">
                 <button id="quick-gallery-prev" class="gallery-arrow gallery-arrow-prev" type="button" aria-label="Oldingi rasm">‹</button>
-                <img id="quick-view-image" class="quick-view-image" src="" alt="">
+                <img id="quick-view-image" class="quick-view-image" src="" alt="" style="display:none">
                 <button id="quick-gallery-next" class="gallery-arrow gallery-arrow-next" type="button" aria-label="Keyingi rasm">›</button>
             </div>
             <div id="quick-view-gallery-thumbnails" class="quick-view-gallery-thumbnails" hidden></div>
@@ -486,7 +485,8 @@
             const iosClose = document.getElementById('pwa-ios-close');
             const iosOk = document.getElementById('pwa-ios-ok');
 
-            if (sessionStorage.getItem('pwa_prompt_dismissed') === 'true') {
+            const dismissedUntil = Number(localStorage.getItem('pwa_prompt_dismissed_until') || 0);
+            if (dismissedUntil > Date.now()) {
                 return;
             }
 
@@ -494,13 +494,14 @@
             const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
 
             function showBanner() {
-                if (sessionStorage.getItem('pwa_prompt_dismissed') === 'true') return;
+                const dismissedUntil = Number(localStorage.getItem('pwa_prompt_dismissed_until') || 0);
+                if (dismissedUntil > Date.now()) return;
                 banner.style.display = 'block';
             }
 
             function hideBanner() {
                 banner.style.display = 'none';
-                sessionStorage.setItem('pwa_prompt_dismissed', 'true');
+                localStorage.setItem('pwa_prompt_dismissed_until', String(Date.now() + 7 * 24 * 60 * 60 * 1000));
             }
 
             window.addEventListener('beforeinstallprompt', (e) => {
