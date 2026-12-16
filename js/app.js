@@ -47,6 +47,14 @@
     const recommendations = document.getElementById("product-recommendations");
     const recommendationsList = document.getElementById("recommendations-list");
     const deliveryReminder = document.getElementById("delivery-reminder");
+    const storiesViewer = document.getElementById("stories-viewer");
+    const storiesTitle = document.getElementById("stories-title");
+    const storiesTrack = document.getElementById("stories-track");
+    const storyGroupLabels = {
+        reviews: "⭐ Otzyvlar",
+        customers: "📦 Mijozlarimiz",
+        sales: "🔥 Aksiyalar"
+    };
     const cart = [];
     const ITEMS_PER_PAGE = 50;
     function isNewProduct(product) {
@@ -1348,6 +1356,42 @@
             console.warn("Xaridorlar fikrlarini yuklab bo'lmadi.", error);
         }
     }
+
+    function openStories(group) {
+        const label = storyGroupLabels[group];
+        if (!label) return;
+        const stories = Array.isArray(window.REVIEW_STORIES)
+            ? window.REVIEW_STORIES.filter(story => story && story.group === group)
+            : [];
+        storiesTitle.textContent = label;
+        storiesTrack.innerHTML = stories.length
+            ? stories.map(story => `
+                <article class="story-slide">
+                    <img src="${escapeHTML(imageUrl(story.image))}" alt="${escapeHTML(label)}"
+                        loading="lazy" decoding="async">
+                </article>
+            `).join("")
+            : '<div class="stories-empty">Hozircha bu bo‘limda story yo‘q.</div>';
+        storiesTrack.scrollTop = 0;
+        storiesViewer.hidden = false;
+        document.body.classList.add("modal-open");
+    }
+
+    function closeStories() {
+        if (storiesViewer.hidden) return;
+        storiesViewer.hidden = true;
+        document.body.classList.remove("modal-open");
+    }
+
+    document.querySelectorAll("[data-story-group]").forEach(button => {
+        button.addEventListener("click", () => openStories(button.dataset.storyGroup));
+    });
+    storiesViewer.querySelectorAll("[data-close-stories]").forEach(button => {
+        button.addEventListener("click", closeStories);
+    });
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape") closeStories();
+    });
 
     renderCategories();
     renderProducts();

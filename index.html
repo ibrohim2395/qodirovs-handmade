@@ -27,7 +27,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css?v=1">
+    <link rel="stylesheet" href="css/style.css?v=2">
     <!-- Yandex.Metrika counter -->
     <script type="text/javascript">
         (function(m,e,t,r,i,k,a){
@@ -78,6 +78,20 @@
     </header>
 
     <main class="page-content">
+        <section class="story-highlights" aria-label="Stories va Highlights">
+            <button class="story-highlight" type="button" data-story-group="reviews" aria-label="Otzyvlar stories">
+                <span class="story-highlight-ring"><span>⭐</span></span>
+                <span>Otzyvlar</span>
+            </button>
+            <button class="story-highlight" type="button" data-story-group="customers" aria-label="Mijozlarimiz stories">
+                <span class="story-highlight-ring"><span>📦</span></span>
+                <span>Mijozlarimiz</span>
+            </button>
+            <button class="story-highlight" type="button" data-story-group="sales" aria-label="Aksiyalar stories">
+                <span class="story-highlight-ring"><span>🔥</span></span>
+                <span>Aksiyalar</span>
+            </button>
+        </section>
         <section class="catalog" aria-label="Mahsulotlar katalogi">
             <div class="catalog-tools">
                 <label class="search-box">
@@ -186,6 +200,16 @@
     </button>
 
     <div id="modal-overlay" class="modal-overlay" hidden></div>
+    <div id="stories-viewer" class="stories-viewer" role="dialog" aria-modal="true" aria-labelledby="stories-title" hidden>
+        <button class="stories-backdrop" type="button" data-close-stories aria-label="Stories oynasini yopish"></button>
+        <section class="stories-dialog">
+            <header class="stories-header">
+                <h2 id="stories-title">⭐ Otzyvlar</h2>
+                <button class="stories-close" type="button" data-close-stories aria-label="Yopish">&times;</button>
+            </header>
+            <div id="stories-track" class="stories-track" tabindex="0" aria-label="Vertikal stories"></div>
+        </section>
+    </div>
 
     <section id="bonus-panel" class="modal-panel quiz-panel" role="dialog" aria-modal="true" aria-labelledby="bonus-title" aria-hidden="true">
         <div class="panel-handle" aria-hidden="true"></div>
@@ -354,7 +378,8 @@
     </div>
 
     <script src="js/products.js?v=2d3ecb8db6c3"></script>
-    <script src="js/app.js?v=9"></script>
+    <script src="js/reviews.js?v=1"></script>
+    <script src="js/app.js?v=10"></script>
     <style>
         .pwa-banner {
             position: fixed;
