@@ -2343,5 +2343,107 @@
     "description": "100% hb yumshoq\nIştoni,şortigi,futbolkasi boladi",
     "qoldiq": 1,
     "created_at": "2026-12-04T14:42:18.125123+00:00"
+  },
+  "tovarlar/Penuar/Penuar_13_80000.webp": {
+    "name": "Penuar 13",
+    "category": "Penuar",
+    "price": 80000,
+    "created_at": "2026-12-15T15:48:55",
+    "description": "Uyda ham chiroyli ko'rinishni xohlaydigan qizlar uchun 😍\n✔️ Mato yengil, yumshoq, tanada qulay turadi\n✔️ Gavdaga chiroyli o'tiradi, siqmaydi\n✔️ Uyda, maxsus kunda — har joyda o'zingizni chiroyli his qilasiz",
+    "variants": [
+      {
+        "color": "Havorang",
+        "image": "tovarlar/Penuar/Penuar_13_80000_Havorang.jpg"
+      },
+      {
+        "color": "Qora",
+        "image": "tovarlar/Penuar/Penuar_13_80000_Qora.jpg"
+      },
+      {
+        "color": "Qizil",
+        "image": "tovarlar/Penuar/Penuar_13_80000_Qizil.jpg"
+      }
+    ],
+    "qoldiq": 1
+  },
+  "tovarlar/Penuar/Penuar_14_80000.webp": {
+    "name": "Penuar 14",
+    "category": "Penuar",
+    "price": 80000,
+    "created_at": "2026-12-15T15:51:43",
+    "description": "Uyda ham chiroyli ko'rinishni xohlaydigan qizlar uchun 😍\n✔️ Mato yengil, yumshoq, tanada qulay turadi\n✔️ Gavdaga chiroyli o'tiradi, siqmaydi\n✔️ Uyda, maxsus kunda — har joyda o'zingizni chiroyli his qilasiz",
+    "variants": [
+      {
+        "color": "Oq",
+        "image": "tovarlar/Penuar/Penuar_14_80000_Oq.jpg"
+      },
+      {
+        "color": "Qizil",
+        "image": "tovarlar/Penuar/Penuar_14_80000_Qizil.jpg"
+      },
+      {
+        "color": "Qora",
+        "image": "tovarlar/Penuar/Penuar_14_80000_Qora.jpg"
+      }
+    ],
+    "qoldiq": 1
+  },
+  "tovarlar/Penuar/Penuar_15_70000.webp": {
+    "name": "Penuar 15",
+    "category": "Penuar",
+    "price": 70000,
+    "created_at": "2026-12-15T16:00:03",
+    "description": "Uyda ham chiroyli ko'rinishni xohlaydigan qizlar uchun 😍\n✔️ Mato yengil, yumshoq, tanada qulay turadi\n✔️ Gavdaga chiroyli o'tiradi, siqmaydi\n✔️ Uyda, maxsus kunda — har joyda o'zingizni chiroyli his qilasiz",
+    "variants": [
+      {
+        "color": "Bardoviy",
+        "image": "tovarlar/Penuar/Penuar_15_70000_Bardoviy.jpg"
+      },
+      {
+        "color": "Qora",
+        "image": "tovarlar/Penuar/Penuar_15_70000_Qora.jpg"
+      }
+    ],
+    "qoldiq": 1
+  },
+  "tovarlar/Penuar/Patli_uzun_halat_120000.webp": {
+    "name": "Patli uzun halat",
+    "category": "Penuar",
+    "price": 120000,
+    "created_at": "2026-12-15T16:03:29",
+    "description": "Uyda ham chiroyli ko'rinishni xohlaydigan qizlar uchun 😍\n✔️ Mato yengil, yumshoq, tanada qulay turadi\n✔️ Gavdaga chiroyli o'tiradi, siqmaydi\n✔️ Uyda, maxsus kunda — har joyda o'zingizni chiroyli his qilasiz",
+    "variants": [
+      {
+        "color": "Oq",
+        "image": "tovarlar/Penuar/Patli_uzun_halat_120000_Oq.jpg"
+      },
+      {
+        "color": "Qora",
+        "image": "tovarlar/Penuar/Patli_uzun_halat_120000_Qora.jpg"
+      }
+    ],
+    "qoldiq": 1
+  },
+  "tovarlar/Parfyumeriya/Q_l_krem_20000.webp": {
+    "name": "Qôl krem",
+    "category": "Parfyumeriya",
+    "price": 20000,
+    "created_at": "2026-12-15T16:22:32",
+    "description": "JaneAge Qo'l Kremlari keldi! \n\n1 - Pushti qopqoqli \nQo'lni yumshatadi, namlaydi\n\n2 - Yashil qopqoqli \nTerini oziqlantiradi, qurishdan himoya qiladi\n\n3 - Sariq qopqoqli \nYumshoq qiladi, yoqimli hid qoldiradi",
+    "variants": [
+      {
+        "color": "Sariq",
+        "image": "tovarlar/Parfyumeriya/Q_l_krem_20000_Sariq.jpg"
+      },
+      {
+        "color": "Pushti",
+        "image": "tovarlar/Parfyumeriya/Q_l_krem_20000_Pushti.jpg"
+      },
+      {
+        "color": "Yashil",
+        "image": "tovarlar/Parfyumeriya/Q_l_krem_20000_Yashil.jpg"
+      }
+    ],
+    "qoldiq": 1
   }
 }
