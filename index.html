@@ -27,7 +27,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?v=1">
     <!-- Yandex.Metrika counter -->
     <script type="text/javascript">
         (function(m,e,t,r,i,k,a){
@@ -90,6 +90,10 @@
                     <option value="price-desc">Qimmatroqdan arzonroqqa</option>
                 </select>
             </div>
+            <button id="sale-banner" class="sale-banner" type="button" aria-label="Bugungi aksiyadagi mahsulotlarni ko'rish">
+                <span>🔥 Bugungi Aksiya (50–60 ming so'm)</span>
+                <span class="sale-countdown">Kun tugashiga <strong id="sale-countdown">00:00:00</strong></span>
+            </button>
             <div class="catalog-navigation">
                 <div id="categories" class="category-list" role="group" aria-label="Mahsulot kategoriyalari"></div>
                 <span class="category-scroll-hint" aria-hidden="true">→</span>
@@ -97,6 +101,12 @@
             <p class="catalog-hint">Sotilgan mahsulotga o'xshashini so'rash uchun uni oching.</p>
             <div id="products-grid" class="products-grid" aria-live="polite"></div>
             <nav id="pagination" class="pagination" aria-label="Katalog sahifalari" hidden></nav>
+        </section>
+
+        <section class="reviews-section" aria-labelledby="reviews-title">
+            <h2 id="reviews-title">⭐ Xaridorlarimiz fikri (Otzyvlar)</h2>
+            <p class="reviews-empty" id="reviews-empty">Hozircha tasdiqlangan xaridor fikrlari yo'q.</p>
+            <div class="reviews-list" id="customer-reviews" aria-label="Xaridorlar fikrlari" tabindex="0"></div>
         </section>
 
         <section class="faq-section" aria-labelledby="faq-title">
@@ -302,6 +312,7 @@
             <div id="quick-view-sizes" class="quick-view-sizes" hidden role="group" aria-label="O'lchamni tanlang"></div>
             <div class="quick-view-actions">
                 <button id="quick-view-add" class="primary-button" type="button">Savatga qo'shish</button>
+                <a id="quick-view-telegram" class="telegram-inquiry-button" href="https://t.me/Sabriya_31" target="_blank" rel="noopener noreferrer">✈️ Telegram'dan so'rash</a>
                 <button id="quick-view-share" class="share-button" type="button">🔗 Ulashish</button>
             </div>
             <section id="product-recommendations" class="product-recommendations" aria-labelledby="recommendations-title" hidden>
@@ -342,8 +353,8 @@
         </div>
     </div>
 
-    <script src="js/products.js?v=2d3ecb8db6c3"></script>
-    <script src="js/app.js?v=8"></script>
+    <script src="js/products.js?v=f6a266004d66"></script>
+    <script src="js/app.js?v=9"></script>
     <style>
         .pwa-banner {
             position: fixed;

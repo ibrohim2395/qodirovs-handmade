@@ -13,6 +13,8 @@
     const categoryList = document.getElementById("categories");
     const searchInput = document.getElementById("search-input");
     const sortSelect = document.getElementById("sort-select");
+    const saleBanner = document.getElementById("sale-banner");
+    const saleCountdown = document.getElementById("sale-countdown");
     const wishlistCount = document.getElementById("wishlist-count");
     const openWishlistButton = document.getElementById("open-wishlist-btn");
     const cartCount = document.getElementById("cart-count");
@@ -36,6 +38,7 @@
     const quickViewColors = document.getElementById("quick-view-colors");
     const quickViewSizes = document.getElementById("quick-view-sizes");
     const quickViewAdd = document.getElementById("quick-view-add");
+    const quickViewTelegram = document.getElementById("quick-view-telegram");
     const quickViewShare = document.getElementById("quick-view-share");
     const galleryThumbnails = document.getElementById("quick-view-gallery-thumbnails");
     const galleryPrev = document.getElementById("quick-gallery-prev");
@@ -53,6 +56,25 @@
         const fourteenDaysMs = 14 * 24 * 60 * 60 * 1000;
         return (Date.now() - createdDate) <= fourteenDaysMs;
     }
+    function isSaleProduct(product) {
+        const price = Number(product.price);
+        const oldPrice = Number(product.oldPrice);
+        return (price >= 50000 && price <= 60000) || oldPrice > price;
+    }
+
+    function updateSaleCountdown() {
+        const tashkentNow = new Date(Date.now() + 5 * 60 * 60 * 1000);
+        const secondsIntoDay = (
+            tashkentNow.getUTCHours() * 3600
+            + tashkentNow.getUTCMinutes() * 60
+            + tashkentNow.getUTCSeconds()
+        );
+        const remaining = 24 * 3600 - secondsIntoDay;
+        const hours = String(Math.floor(remaining / 3600)).padStart(2, "0");
+        const minutes = String(Math.floor((remaining % 3600) / 60)).padStart(2, "0");
+        const seconds = String(remaining % 60).padStart(2, "0");
+        saleCountdown.textContent = `${hours}:${minutes}:${seconds}`;
+    }
     let nextCartKey = 1;
     let activeCategory = CATEGORIES[0] || "Barchasi";
     let activePage = 1;
@@ -64,6 +86,7 @@
     let activePanel = null;
     let lastDeliveryMethod = "";
     let wishlistOnly = false;
+    let saleOnly = false;
     let galleryImages = [];
     let galleryIndex = 0;
     let wishlist = new Set();
@@ -661,11 +684,29 @@
 
     function renderCategories() {
         categoryList.innerHTML = CATEGORIES.map(category => `
-            <button type="button" class="category-chip${activeCategory === category ? " is-active" : ""}"
-                data-category="${escapeHTML(category)}" aria-pressed="${activeCategory === category}">
+            <button type="button" class="category-chip${activeCategory === category && !saleOnly ? " is-active" : ""}"
+                data-category="${escapeHTML(category)}" aria-pressed="${activeCategory === category && !saleOnly}">
                 ${escapeHTML(category)}
             </button>
-        `).join("");
+        `).join("") + `
+            <button type="button" class="category-chip sale-category-chip${saleOnly ? " is-active" : ""}"
+                data-category="__sale__" aria-pressed="${saleOnly}">🔥 Aksiya</button>
+        `;
+    }
+
+    function activateSaleFilter() {
+        activeCategory = CATEGORIES[0] || "Barchasi";
+        saleOnly = true;
+        wishlistOnly = false;
+        searchInput.value = "";
+        openWishlistButton.classList.remove("is-active");
+        openWishlistButton.setAttribute("aria-pressed", "false");
+        activePage = 1;
+        renderCategories();
+        renderProducts();
+        const catalogTop = catalog.getBoundingClientRect().top + window.scrollY;
+        const headerHeight = document.querySelector(".site-header").offsetHeight;
+        window.scrollTo({top: catalogTop - headerHeight, behavior: "smooth"});
     }
 
     function paginationPages(totalPages) {
@@ -718,7 +759,8 @@
             const matchesCategory = activeCategory === CATEGORIES[0] || product.category === activeCategory;
             const matchesSearch = !query || normalizeSearchText(`${product.name} ${product.category}`).includes(query);
             const matchesWishlist = !wishlistOnly || wishlist.has(String(product.id));
-            return matchesCategory && matchesSearch && matchesWishlist;
+            const matchesSale = !saleOnly || isSaleProduct(product);
+            return matchesCategory && matchesSearch && matchesWishlist && matchesSale;
         });
         const sort = sortSelect.value;
         filtered = [...filtered].sort((a, b) => {
@@ -993,6 +1035,8 @@
         quickViewCategory.textContent = product.category;
         quickViewTitle.textContent = product.name;
         quickViewPrice.textContent = formatPrice(product.price);
+        const telegramMessage = `Assalomu alaykum! Saytdagi "${product.name}" (${formatPrice(product.price)}) bo'yicha ma'lumot olmoqchi edim, razmer/ranglari bormi?`;
+        quickViewTelegram.href = `https://t.me/Sabriya_31?text=${encodeURIComponent(telegramMessage)}`;
         const hasDiscount = Number(product.oldPrice) > Number(product.price);
         quickViewOldPrice.hidden = !hasDiscount;
         quickViewOldPrice.textContent = hasDiscount ? formatPrice(product.oldPrice) : "";
@@ -1025,12 +1069,18 @@
     categoryList.addEventListener("click", event => {
         const button = event.target.closest("[data-category]");
         if (!button) return;
+        if (button.dataset.category === "__sale__") {
+            activateSaleFilter();
+            return;
+        }
         activeCategory = button.dataset.category;
+        saleOnly = false;
         activePage = 1;
         wishlistCount.textContent = wishlist.size;
         renderCategories();
         renderProducts();
     });
+    saleBanner.addEventListener("click", activateSaleFilter);
 
     pagination.addEventListener("click", event => {
         const button = event.target.closest("[data-page]");
@@ -1163,8 +1213,10 @@
     });
     openWishlistButton.addEventListener("click", () => {
         wishlistOnly = !wishlistOnly;
+        saleOnly = false;
         openWishlistButton.classList.toggle("is-active", wishlistOnly);
         openWishlistButton.setAttribute("aria-pressed", String(wishlistOnly));
+        renderCategories();
         activePage = 1;
         renderProducts();
     });
@@ -1267,8 +1319,41 @@
         window.location.href = `https://t.me/Sabriya_31?text=${encodeURIComponent(lines.join("\n"))}`;
     });
 
+    async function loadCustomerReviews() {
+        const reviewsList = document.getElementById("customer-reviews");
+        const reviewsEmpty = document.getElementById("reviews-empty");
+        try {
+            const response = await fetch("/reviews.json", {cache: "no-store"});
+            if (!response.ok) throw new Error(`reviews.json HTTP ${response.status}`);
+            const reviews = await response.json();
+            if (!Array.isArray(reviews)) throw new Error("reviews.json ro'yxat emas.");
+            reviewsList.innerHTML = reviews.map(review => `
+                <article class="review-card">
+                    <div class="review-card-header">
+                        <span class="review-avatar-ring">
+                            <img class="review-avatar" src="${escapeHTML(imageUrl(review.image))}"
+                                alt="${escapeHTML(review.name)}" loading="lazy" decoding="async">
+                        </span>
+                        <span class="review-customer">
+                            <strong>${escapeHTML(review.name)}</strong>
+                            <span>${escapeHTML(review.city)}</span>
+                        </span>
+                    </div>
+                    <div class="review-stars" aria-label="5 yulduz">⭐⭐⭐⭐⭐</div>
+                    <p class="review-text">${escapeHTML(review.text)}</p>
+                </article>
+            `).join("");
+            reviewsEmpty.hidden = reviews.length > 0;
+        } catch (error) {
+            console.warn("Xaridorlar fikrlarini yuklab bo'lmadi.", error);
+        }
+    }
+
     renderCategories();
     renderProducts();
+    updateSaleCountdown();
+    window.setInterval(updateSaleCountdown, 1000);
+    loadCustomerReviews();
     updateCart();
     const urlParams = new URLSearchParams(window.location.search);
     const sharedProductId = urlParams.get("id") || urlParams.get("product");

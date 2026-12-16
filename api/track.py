@@ -123,7 +123,7 @@ def decode_phone_model(device_raw):
     # Replace 3G / 4G with Mobil internet badge
     device_raw = re.sub(r"\b(4G|3G|2G|5G)\b", "📱 Mobil internet", device_raw, flags=re.IGNORECASE)
 
-    return device_raw
+    return _valid_model_name(device_raw) or "Android Telefon"
 
 
 DEVICE_MODELS_CACHE_PATH = "device_models_cache.json"
@@ -146,7 +146,13 @@ def _save_device_models_cache(cache, model_updates=None):
         with _DEVICE_CACHE_LOCK:
             latest = _get_device_models_cache()
             if model_updates:
-                latest.setdefault("models", {}).update(model_updates)
+                latest.setdefault("models", {}).update({
+                    code: _valid_model_name(name) or "Android Telefon"
+                    for code, name in model_updates.items()
+                })
+            models = latest.setdefault("models", {})
+            for code, name in models.items():
+                models[code] = _valid_model_name(name) or "Android Telefon"
             latest["last_updated"] = int(time.time())
             latest["last_source"] = cache.get("last_source") or latest.get("last_source") or "cache"
             with open(DEVICE_MODELS_CACHE_PATH, 'w', encoding='utf-8') as f:
@@ -178,9 +184,11 @@ def _valid_model_name(value):
     name = re.sub(r"\s+", " ", str(value or "").strip())
     if not name or len(name) > 80 or name.lower() in {"unknown", "n/a", "none", "null"}:
         return None
-    if re.fullmatch(r"[A-Z0-9._-]+", name):
-        return None
-    if not re.search(r"[A-Za-z]", name):
+    if not re.search(
+        r"(?<![A-Za-z0-9])(?:Samsung|Xiaomi|Redmi|POCO|Apple|iPhone|Huawei|Honor|Tecno|Infinix|Realme|Oppo|Vivo|OnePlus|Google|Nokia|Motorola|Nothing|ZTE|Itel)(?![A-Za-z0-9])",
+        name,
+        re.IGNORECASE,
+    ):
         return None
     return name
 
@@ -360,10 +368,19 @@ def _lookup_device_model(device_raw):
             None,
         )
     if cached_result:
+        if cached_result == "Android Telefon":
+            return cached_result
+        cached_result = _valid_model_name(cached_result)
+        if not cached_result:
+            _save_device_models_cache(cache)
+            return "Android Telefon"
         cache["last_used"] = int(time.time())
         cache["last_source"] = "cache"
         _save_device_models_cache(cache)
         return cached_result
+
+    if not device_code:
+        return _valid_model_name(device_raw) or "Android Telefon"
 
     for code, commercial_name in PHONE_MODELS.items():
         if code in device_raw:
@@ -389,7 +406,7 @@ def _lookup_device_model(device_raw):
             num += "FE"
         return f"Samsung Galaxy {gen_map.get(num[0], f'S{num[0]}')}{num[1:]}"
     if device_code in _UNRESOLVED_DEVICE_CODES:
-        return device_raw
+        return "Android Telefon"
     resolved = _lookup_android_device_database(device_code)
     if not resolved:
         resolved = _gemini_device_lookup(device_code)
@@ -397,13 +414,14 @@ def _lookup_device_model(device_raw):
         resolved = _fallback_ai_device_lookup(device_code)
     if not resolved:
         resolved = _web_device_lookup(device_code)
+    resolved = _valid_model_name(resolved)
     if resolved:
         cache.setdefault("models", {})[device_code] = resolved
         cache["last_source"] = "auto-resolution"
         _save_device_models_cache(cache, {device_code: resolved})
         return resolved
     _UNRESOLVED_DEVICE_CODES.add(device_code)
-    return device_raw
+    return "Android Telefon"
 
 
 def detect_network_provider(ip, client_net=""):
