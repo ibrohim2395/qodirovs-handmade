@@ -1357,30 +1357,141 @@
         }
     }
 
+    let currentStories = [];
+    let currentStoryIndex = 0;
+    let storiesScrollTimeout = null;
+
     function openStories(group) {
         const label = storyGroupLabels[group];
         if (!label) return;
         const stories = Array.isArray(window.REVIEW_STORIES)
             ? window.REVIEW_STORIES.filter(story => story && story.group === group)
             : [];
+        currentStories = stories;
+        currentStoryIndex = 0;
         storiesTitle.textContent = label;
-        storiesTrack.innerHTML = stories.length
-            ? stories.map(story => `
-                <article class="story-slide">
-                    <img src="${escapeHTML(imageUrl(story.image))}" alt="${escapeHTML(label)}"
-                        loading="lazy" decoding="async">
-                </article>
-            `).join("")
-            : '<div class="stories-empty">Hozircha bu bo‘limda story yo‘q.</div>';
-        storiesTrack.scrollTop = 0;
+        renderStoriesTrack(label);
+        showStorySlide(0);
+        updateProgressBar();
         storiesViewer.hidden = false;
         document.body.classList.add("modal-open");
+        startStoryTimer();
+    }
+
+    function renderStoriesTrack(label) {
+        if (currentStories.length === 0) {
+            storiesTrack.innerHTML = '<div class="stories-empty">Hozircha bu bo\'limda story yo\'q.</div>';
+            return;
+        }
+        storiesTrack.innerHTML = currentStories.map((story, index) => `
+            <article class="story-slide${index === 0 ? " is-active" : ""}" data-story-index="${index}">
+                <img src="${escapeHTML(imageUrl(story.image))}" alt="${escapeHTML(label || '')}"
+                    loading="lazy" decoding="async">
+            </article>
+        `).join("");
+    }
+
+    function showStorySlide(index) {
+        if (!currentStories.length) return;
+        currentStoryIndex = Math.max(0, Math.min(index, currentStories.length - 1));
+        const slides = storiesTrack.querySelectorAll(".story-slide");
+        slides.forEach((slide, idx) => {
+            slide.classList.toggle("is-active", idx === currentStoryIndex);
+        });
+        updateProgressBar();
+    }
+
+    function updateProgressBar() {
+        const progressBar = document.getElementById("stories-progress-bar");
+        if (!progressBar) return;
+        if (currentStories.length === 0) {
+            progressBar.hidden = true;
+            return;
+        }
+        progressBar.hidden = false;
+        progressBar.innerHTML = currentStories.map((_, index) => {
+            let stateClass = "";
+            if (index < currentStoryIndex) stateClass = " is-completed";
+            else if (index === currentStoryIndex) stateClass = " is-active";
+            return `
+                <div class="stories-progress-segment">
+                    <div class="stories-progress-fill${stateClass}"></div>
+                </div>
+            `;
+        }).join("");
+    }
+
+    function startStoryTimer() {
+        if (storiesScrollTimeout) {
+            clearTimeout(storiesScrollTimeout);
+            storiesScrollTimeout = null;
+        }
+        if (currentStories.length === 0) return;
+        storiesScrollTimeout = setTimeout(() => {
+            if (currentStoryIndex < currentStories.length - 1) {
+                goToNextStory();
+            } else {
+                closeStories();
+            }
+        }, 5000);
+    }
+
+    function goToNextStory() {
+        if (currentStoryIndex < currentStories.length - 1) {
+            showStorySlide(currentStoryIndex + 1);
+            startStoryTimer();
+        } else {
+            closeStories();
+        }
+    }
+
+    function goToPrevStory() {
+        if (currentStoryIndex > 0) {
+            showStorySlide(currentStoryIndex - 1);
+            startStoryTimer();
+        }
     }
 
     function closeStories() {
         if (storiesViewer.hidden) return;
+        if (storiesScrollTimeout) {
+            clearTimeout(storiesScrollTimeout);
+            storiesScrollTimeout = null;
+        }
         storiesViewer.hidden = true;
         document.body.classList.remove("modal-open");
+    }
+
+    const tapPrev = document.getElementById("stories-tap-prev");
+    const tapNext = document.getElementById("stories-tap-next");
+    if (tapPrev) {
+        tapPrev.addEventListener("click", (e) => {
+            e.stopPropagation();
+            goToPrevStory();
+        });
+    }
+    if (tapNext) {
+        tapNext.addEventListener("click", (e) => {
+            e.stopPropagation();
+            goToNextStory();
+        });
+    }
+
+    const navPrev = document.getElementById("stories-nav-prev");
+    const navNext = document.getElementById("stories-nav-next");
+    if (navPrev) {
+        navPrev.addEventListener("click", (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            goToPrevStory();
+        });
+    }
+    if (navNext) {
+        navNext.addEventListener("click", (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            goToNextStory();
+        });
     }
 
     document.querySelectorAll("[data-story-group]").forEach(button => {
@@ -1390,7 +1501,11 @@
         button.addEventListener("click", closeStories);
     });
     document.addEventListener("keydown", event => {
-        if (event.key === "Escape") closeStories();
+        if (storiesViewer && !storiesViewer.hidden) {
+            if (event.key === "Escape") closeStories();
+            if (event.key === "ArrowLeft") goToPrevStory();
+            if (event.key === "ArrowRight") goToNextStory();
+        }
     });
 
     renderCategories();

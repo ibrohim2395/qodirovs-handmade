@@ -207,7 +207,14 @@
                 <h2 id="stories-title">⭐ Otzyvlar</h2>
                 <button class="stories-close" type="button" data-close-stories aria-label="Yopish">&times;</button>
             </header>
-            <div id="stories-track" class="stories-track" tabindex="0" aria-label="Vertikal stories"></div>
+            <div id="stories-progress-bar" class="stories-progress-bar" hidden></div>
+            <div id="stories-track" class="stories-track" tabindex="0" aria-label="Stories rasmlari"></div>
+            <div class="stories-tap-zones">
+                <div id="stories-tap-prev" class="stories-tap-zone" aria-label="Oldingi story rasmi"></div>
+                <div id="stories-tap-next" class="stories-tap-zone" aria-label="Keyingi story rasmi"></div>
+            </div>
+            <button id="stories-nav-prev" class="stories-nav stories-nav-prev" type="button" aria-label="Oldingi story">&lt;</button>
+            <button id="stories-nav-next" class="stories-nav stories-nav-next" type="button" aria-label="Keyingi story">&gt;</button>
         </section>
     </div>
 
