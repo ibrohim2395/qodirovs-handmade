@@ -1362,6 +1362,10 @@
     let storiesScrollTimeout = null;
 
     function openStories(group) {
+        const storyHighlights = document.querySelector(".story-highlights");
+        if (storyHighlights && storyHighlights.hidden) {
+            return;
+        }
         const label = storyGroupLabels[group];
         if (!label) return;
         const stories = Array.isArray(window.REVIEW_STORIES)
@@ -1512,7 +1516,9 @@
     renderProducts();
     updateSaleCountdown();
     window.setInterval(updateSaleCountdown, 1000);
-    loadCustomerReviews();
+    if (!document.getElementById("reviews-section").hidden) {
+        loadCustomerReviews();
+    }
     updateCart();
     const urlParams = new URLSearchParams(window.location.search);
     const sharedProductId = urlParams.get("id") || urlParams.get("product");
