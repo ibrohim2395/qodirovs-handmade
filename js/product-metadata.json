@@ -2483,5 +2483,17 @@
       "38/85"
     ],
     "qoldiq": 1
+  },
+  "tovarlar/Ich_kiyim/Komplekt_4_35000.webp": {
+    "name": "Komplekt 4",
+    "category": "Ich kiyim",
+    "price": 35000,
+    "created_at": "2026-12-19T16:41:40",
+    "description": "Nafis komplektlar keldi! \n\nYumshoq, qulay va tanada juda chiroyli turadi.\nHar kungi kiyish uchun ham, maxsus kunlar uchun ham mos ✨\n\n✅ Yumshoq mato — terini qichitmaydi\n✅ Chiroyli shakl beradi\n✅ Sifati premium, uzoq xizmat qiladi\n✅ Bir nechta rangidan bor",
+    "sizes": [
+      "36/80",
+      "38/85"
+    ],
+    "qoldiq": 1
   }
 }
