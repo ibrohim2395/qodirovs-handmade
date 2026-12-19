@@ -18,10 +18,14 @@
     <link rel="icon" type="image/png" href="/img/icon-192.png">
     <link rel="apple-touch-icon" href="/img/icon-192.png">
     <link rel="canonical" href="https://qodirovs-handmade.vercel.app/" />
+    <script>
+        if (window.location.hostname.includes("github.io")) {
+            window.location.replace("https://qodirovs-handmade.vercel.app" + window.location.search + window.location.hash);
+        }
+    </script>
+    <title>Qodirov's Handmade | Nafosat va go'zallik</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://www.clarity.ms" crossorigin>
-    <link rel="preload" href="img/logo.webp" as="image" fetchpriority="high">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css?v=2">
     <!-- Yandex.Metrika counter -->
@@ -42,7 +46,7 @@
     <header class="site-header">
         <nav class="nav-wrap" aria-label="Asosiy navigatsiya">
             <a class="brand" href="#" aria-label="Qodirov's Handmade bosh sahifa">
-                <img src="img/logo.webp" alt="" class="brand-logo" width="62" height="62" fetchpriority="high" decoding="async" onerror="this.hidden=true">
+                <img src="img/logo.webp" alt="" class="brand-logo" decoding="async" onerror="this.hidden=true">
 
                 <span class="brand-copy">
                     <strong>Qodirov's Handmade</strong>
@@ -380,9 +384,9 @@
         </div>
     </div>
 
-    <script src="js/products.js?v=2d3ecb8db6c3" defer></script>
-    <script src="js/reviews.js?v=1" defer></script>
-    <script src="js/app.js?v=10" defer></script>
+    <script src="js/products.js?v=9b6ea4afe228"></script>
+    <script src="js/reviews.js?v=1"></script>
+    <script src="js/app.js?v=10"></script>
     <style>
         .pwa-banner {
             position: fixed;
