@@ -623,6 +623,22 @@ const PRODUCTS_DATA = [
     {
         "id": 40,
         "category": "Ich kiyim",
+        "name": "Komplekt 3",
+        "price": 35000,
+        "img": "tovarlar/Ich_kiyim/Komplekt_3_35000.webp",
+        "created_at": "2026-12-19T16:36:11",
+        "description": "Nafis komplektlar keldi! \n\nYumshoq, qulay va tanada juda chiroyli turadi.\nHar kungi kiyish uchun ham, maxsus kunlar uchun ham mos ✨\n\n✅ Yumshoq mato — terini qichitmaydi\n✅ Chiroyli shakl beradi\n✅ Sifati premium, uzoq xizmat qiladi\n✅ Bir nechta rangidan bor",
+        "sizes": [
+            "34/75",
+            "36/80",
+            "38/85"
+        ],
+        "images": [],
+        "qoldiq": 1
+    },
+    {
+        "id": 41,
+        "category": "Ich kiyim",
         "name": "Tursik 1",
         "price": 15000,
         "img": "tovarlar/Ich_kiyim/Tursik_1__15000.webp",
@@ -648,7 +664,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 41,
+        "id": 42,
         "category": "Ich kiyim",
         "name": "Tursik 2",
         "price": 15000,
@@ -675,7 +691,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 42,
+        "id": 43,
         "category": "Ich kiyim",
         "name": "Tursik 3",
         "price": 15000,
@@ -719,7 +735,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 43,
+        "id": 44,
         "category": "Ko'ylaklar",
         "name": "Balshmerka 2 - ko'ylak lozim",
         "price": 189000,
@@ -730,7 +746,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 44,
+        "id": 45,
         "category": "Ko'ylaklar",
         "name": "Balshmerka dvoyka 1",
         "price": 199000,
@@ -744,7 +760,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 45,
+        "id": 46,
         "category": "Ko'ylaklar",
         "name": "Hudiy va yubka",
         "price": 199000,
@@ -774,7 +790,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 46,
+        "id": 47,
         "category": "Ko'ylaklar",
         "name": "Kashmir dvoyka",
         "price": 159000,
@@ -785,7 +801,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 47,
+        "id": 48,
         "category": "Ko'ylaklar",
         "name": "Kashmir dvoyka 2",
         "price": 149000,
@@ -820,7 +836,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 48,
+        "id": 49,
         "category": "Ko'ylaklar",
         "name": "Keng ko'ylak",
         "price": 99000,
@@ -840,7 +856,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 49,
+        "id": 50,
         "category": "Ko'ylaklar",
         "name": "Naturalka 1",
         "price": 99000,
@@ -851,7 +867,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 50,
+        "id": 51,
         "category": "Ko'ylaklar",
         "name": "Naturalka 2 - ko'ylak lozim",
         "price": 129000,
@@ -862,7 +878,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 51,
+        "id": 52,
         "category": "Ko'ylaklar",
         "name": "Nmcha qishkiy",
         "price": 100000,
@@ -887,7 +903,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 52,
+        "id": 53,
         "category": "Ko'ylaklar",
         "name": "Qishki ko'ylak",
         "price": 100000,
@@ -898,7 +914,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 53,
+        "id": 54,
         "category": "Ko'ylaklar",
         "name": "Velikan vishibkali ko'ylak",
         "price": 135000,
@@ -928,7 +944,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 54,
+        "id": 55,
         "category": "Parfyumeriya",
         "name": "3 in 1 PALETKA Bitta paletkada to liq makiyaj",
         "price": 40000,
@@ -939,7 +955,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 55,
+        "id": 56,
         "category": "Parfyumeriya",
         "name": "Amber s Secret",
         "price": 60000,
@@ -969,7 +985,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 56,
+        "id": 57,
         "category": "Parfyumeriya",
         "name": "Dear Body",
         "price": 75000,
@@ -1021,7 +1037,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 57,
+        "id": 58,
         "category": "Parfyumeriya",
         "name": "Dezdarant",
         "price": 30000,
@@ -1032,7 +1048,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 58,
+        "id": 59,
         "category": "Parfyumeriya",
         "name": "Feramon atir 10ml",
         "price": 10000,
@@ -1043,7 +1059,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 59,
+        "id": 60,
         "category": "Parfyumeriya",
         "name": "Feramonli atir",
         "price": 50000,
@@ -1054,7 +1070,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 60,
+        "id": 61,
         "category": "Parfyumeriya",
         "name": "GABRINI Brow Fixing Gel Soap Effect",
         "price": 15000,
@@ -1065,7 +1081,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 61,
+        "id": 62,
         "category": "Parfyumeriya",
         "name": "Guruch nabor",
         "price": 30000,
@@ -1076,7 +1092,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 62,
+        "id": 63,
         "category": "Parfyumeriya",
         "name": "Huram gilinasi",
         "price": 30000,
@@ -1087,7 +1103,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 63,
+        "id": 64,
         "category": "Parfyumeriya",
         "name": "Kapsula 1 kok 60 dona",
         "price": 30000,
@@ -1098,7 +1114,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 64,
+        "id": 65,
         "category": "Parfyumeriya",
         "name": "Kapsula 2 - pushti 60 dona",
         "price": 30000,
@@ -1109,7 +1125,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 65,
+        "id": 66,
         "category": "Parfyumeriya",
         "name": "Kitobli ten - rtancha",
         "price": 40000,
@@ -1120,7 +1136,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 66,
+        "id": 67,
         "category": "Parfyumeriya",
         "name": "Kitobli tenlar",
         "price": 35000,
@@ -1133,7 +1149,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 67,
+        "id": 68,
         "category": "Parfyumeriya",
         "name": "Lamsa lasion",
         "price": 30000,
@@ -1144,7 +1160,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 68,
+        "id": 69,
         "category": "Parfyumeriya",
         "name": "M Tanalka",
         "price": 20000,
@@ -1155,7 +1171,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 69,
+        "id": 70,
         "category": "Parfyumeriya",
         "name": "Makyaj sprey",
         "price": 60000,
@@ -1166,7 +1182,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 70,
+        "id": 71,
         "category": "Parfyumeriya",
         "name": "Makyaj sprey 2",
         "price": 60000,
@@ -1177,7 +1193,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 71,
+        "id": 72,
         "category": "Parfyumeriya",
         "name": "Niqob",
         "price": 50000,
@@ -1188,7 +1204,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 72,
+        "id": 73,
         "category": "Parfyumeriya",
         "name": "Peeling geli 1",
         "price": 32000,
@@ -1199,7 +1215,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 73,
+        "id": 74,
         "category": "Parfyumeriya",
         "name": "Peeling geli 2",
         "price": 32000,
@@ -1210,7 +1226,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 74,
+        "id": 75,
         "category": "Parfyumeriya",
         "name": "Peeling geli 3",
         "price": 32000,
@@ -1221,7 +1237,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 75,
+        "id": 76,
         "category": "Parfyumeriya",
         "name": "Pink gel dushi",
         "price": 35000,
@@ -1232,7 +1248,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 76,
+        "id": 77,
         "category": "Parfyumeriya",
         "name": "Pink skrab",
         "price": 35000,
@@ -1243,7 +1259,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 77,
+        "id": 78,
         "category": "Parfyumeriya",
         "name": "Pink smuzi krem",
         "price": 35000,
@@ -1254,7 +1270,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 78,
+        "id": 79,
         "category": "Parfyumeriya",
         "name": "Pink sprey shimmer",
         "price": 35000,
@@ -1265,7 +1281,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 79,
+        "id": 80,
         "category": "Parfyumeriya",
         "name": "Qosh teni",
         "price": 15000,
@@ -1295,7 +1311,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 80,
+        "id": 81,
         "category": "Parfyumeriya",
         "name": "Qosh va koz geli",
         "price": 20000,
@@ -1306,7 +1322,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 81,
+        "id": 82,
         "category": "Parfyumeriya",
         "name": "Qôl krem",
         "price": 20000,
@@ -1336,7 +1352,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 82,
+        "id": 83,
         "category": "Parfyumeriya",
         "name": "SPF - 50",
         "price": 50000,
@@ -1347,7 +1363,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 83,
+        "id": 84,
         "category": "Parfyumeriya",
         "name": "Tush 1 - Bejviy rangli",
         "price": 15000,
@@ -1358,7 +1374,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 84,
+        "id": 85,
         "category": "Parfyumeriya",
         "name": "Tush 2 - Sky - Pushti",
         "price": 15000,
@@ -1369,7 +1385,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 85,
+        "id": 86,
         "category": "Parfyumeriya",
         "name": "Tush 3 - kulrang",
         "price": 20000,
@@ -1380,7 +1396,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 86,
+        "id": 87,
         "category": "Parfyumeriya",
         "name": "Tush 4 - Tilarang",
         "price": 20000,
@@ -1391,7 +1407,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 87,
+        "id": 88,
         "category": "Parfyumeriya",
         "name": "Yara feramonli atir",
         "price": 50000,
@@ -1416,7 +1432,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 88,
+        "id": 89,
         "category": "Parfyumeriya",
         "name": "YUM YUM OLIVE DORRIS",
         "price": 100000,
@@ -1429,7 +1445,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 89,
+        "id": 90,
         "category": "Parfyumeriya",
         "name": "ZARA BLOOM ORCHID",
         "price": 100000,
@@ -1440,7 +1456,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 90,
+        "id": 91,
         "category": "Pastel",
         "name": "Pastel 1 - Bambuk",
         "price": 69000,
@@ -1454,7 +1470,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 91,
+        "id": 92,
         "category": "Pastel",
         "name": "Pastel 2 - Bambuk",
         "price": 69000,
@@ -1468,7 +1484,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 92,
+        "id": 93,
         "category": "Pastel",
         "name": "Pastel 3 - Bambuk",
         "price": 69000,
@@ -1482,7 +1498,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 93,
+        "id": 94,
         "category": "Pastel",
         "name": "Pastel 4 - Bambuk",
         "price": 69000,
@@ -1497,7 +1513,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 94,
+        "id": 95,
         "category": "Pastel",
         "name": "Pastel 5 - Bambuk",
         "price": 69000,
@@ -1511,7 +1527,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 95,
+        "id": 96,
         "category": "Pastel",
         "name": "Pastel 6 - Bambuk",
         "price": 69000,
@@ -1526,7 +1542,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 96,
+        "id": 97,
         "category": "Pastel",
         "name": "Pastel 7 - Bambuk",
         "price": 69000,
@@ -1541,7 +1557,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 97,
+        "id": 98,
         "category": "Pastel",
         "name": "Pastel 8 - Bambuk",
         "price": 69000,
@@ -1556,7 +1572,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 98,
+        "id": 99,
         "category": "Pastel",
         "name": "Pastel 9 - Bambuk",
         "price": 69000,
@@ -1571,7 +1587,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 99,
+        "id": 100,
         "category": "Pastel",
         "name": "Pastel 10 - Jatka",
         "price": 249000,
@@ -1585,7 +1601,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 100,
+        "id": 101,
         "category": "Pastel",
         "name": "Pastel 11 - Jatka",
         "price": 249000,
@@ -1599,7 +1615,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 101,
+        "id": 102,
         "category": "Pastel",
         "name": "Pastel 12 - Jatka",
         "price": 239000,
@@ -1613,7 +1629,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 102,
+        "id": 103,
         "category": "Pastel",
         "name": "Pastel 13 - Jatka",
         "price": 249000,
@@ -1627,7 +1643,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 103,
+        "id": 104,
         "category": "Pastel",
         "name": "Pastel 14 - Jatka",
         "price": 249000,
@@ -1641,7 +1657,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 104,
+        "id": 105,
         "category": "Pastel",
         "name": "Pastel 15 - Jatka",
         "price": 249000,
@@ -1658,7 +1674,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 105,
+        "id": 106,
         "category": "Pastel",
         "name": "Pastel 16 - Jatka",
         "price": 249000,
@@ -1674,7 +1690,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 106,
+        "id": 107,
         "category": "Pastel",
         "name": "Pastel 17 - Jatka",
         "price": 249000,
@@ -1690,7 +1706,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 107,
+        "id": 108,
         "category": "Pastel",
         "name": "Pastel 18 - Jatka",
         "price": 249000,
@@ -1707,7 +1723,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 108,
+        "id": 109,
         "category": "Pastel",
         "name": "Yostiq - Aloe Vera Yashil",
         "price": 160000,
@@ -1717,7 +1733,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 109,
+        "id": 110,
         "category": "Pastel",
         "name": "Yostiq - Deep Sleep Kok",
         "price": 140000,
@@ -1727,7 +1743,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 110,
+        "id": 111,
         "category": "Pastel",
         "name": "Yostiq - Fashion Pillow Tovus patli",
         "price": 140000,
@@ -1737,7 +1753,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 111,
+        "id": 112,
         "category": "Penuar",
         "name": "Body 1",
         "price": 50000,
@@ -1748,7 +1764,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 112,
+        "id": 113,
         "category": "Penuar",
         "name": "Body 2",
         "price": 50000,
@@ -1759,7 +1775,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 113,
+        "id": 114,
         "category": "Penuar",
         "name": "Body 3",
         "price": 50000,
@@ -1772,7 +1788,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 114,
+        "id": 115,
         "category": "Penuar",
         "name": "Body 4",
         "price": 50000,
@@ -1783,7 +1799,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 115,
+        "id": 116,
         "category": "Penuar",
         "name": "Body 5",
         "price": 70000,
@@ -1794,7 +1810,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 116,
+        "id": 117,
         "category": "Penuar",
         "name": "Body 6",
         "price": 60000,
@@ -1805,7 +1821,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 117,
+        "id": 118,
         "category": "Penuar",
         "name": "Body 7",
         "price": 80000,
@@ -1816,7 +1832,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 118,
+        "id": 119,
         "category": "Penuar",
         "name": "Body 8",
         "price": 70000,
@@ -1827,7 +1843,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 119,
+        "id": 120,
         "category": "Penuar",
         "name": "Body 9",
         "price": 80000,
@@ -1838,7 +1854,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 120,
+        "id": 121,
         "category": "Penuar",
         "name": "Body 10",
         "price": 60000,
@@ -1849,7 +1865,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 121,
+        "id": 122,
         "category": "Penuar",
         "name": "Body 11",
         "price": 60000,
@@ -1860,7 +1876,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 122,
+        "id": 123,
         "category": "Penuar",
         "name": "Body 12",
         "price": 60000,
@@ -1871,7 +1887,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 123,
+        "id": 124,
         "category": "Penuar",
         "name": "Body 13",
         "price": 60000,
@@ -1882,7 +1898,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 124,
+        "id": 125,
         "category": "Penuar",
         "name": "Body 14",
         "price": 60000,
@@ -1893,18 +1909,18 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 125,
+        "id": 126,
         "category": "Penuar",
         "name": "Body 15",
         "price": 60000,
         "img": "tovarlar/Penuar/Body_15__60000.webp",
-        "created_at": "2026-12-19T16:21:59+00:00",
+        "created_at": "2026-12-19T16:36:26+00:00",
         "description": "✔️ Mato cho'ziluvchan, gavdaga chiroyli o'tiradi\n✔️ Yengil, qulay, siqmaydi\n✔️ Rasmda qanday bo'lsa — jonli ham shunaqa",
         "images": [],
         "qoldiq": 1
     },
     {
-        "id": 126,
+        "id": 127,
         "category": "Penuar",
         "name": "Body 16",
         "price": 60000,
@@ -1915,7 +1931,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 127,
+        "id": 128,
         "category": "Penuar",
         "name": "Body 17",
         "price": 80000,
@@ -1926,7 +1942,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 128,
+        "id": 129,
         "category": "Penuar",
         "name": "Body 18",
         "price": 60000,
@@ -1937,7 +1953,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 129,
+        "id": 130,
         "category": "Penuar",
         "name": "Body 19",
         "price": 80000,
@@ -1948,7 +1964,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 130,
+        "id": 131,
         "category": "Penuar",
         "name": "Body 20",
         "price": 80000,
@@ -1959,7 +1975,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 131,
+        "id": 132,
         "category": "Penuar",
         "name": "Body 21",
         "price": 60000,
@@ -1970,7 +1986,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 132,
+        "id": 133,
         "category": "Penuar",
         "name": "Patli uzun halat",
         "price": 120000,
@@ -1995,7 +2011,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 133,
+        "id": 134,
         "category": "Penuar",
         "name": "Penuar 1",
         "price": 80000,
@@ -2009,7 +2025,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 134,
+        "id": 135,
         "category": "Penuar",
         "name": "Penuar 2",
         "price": 80000,
@@ -2022,7 +2038,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 135,
+        "id": 136,
         "category": "Penuar",
         "name": "Penuar 3",
         "price": 80000,
@@ -2033,7 +2049,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 136,
+        "id": 137,
         "category": "Penuar",
         "name": "Penuar 4",
         "price": 60000,
@@ -2053,7 +2069,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 137,
+        "id": 138,
         "category": "Penuar",
         "name": "Penuar 5",
         "price": 60000,
@@ -2073,7 +2089,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 138,
+        "id": 139,
         "category": "Penuar",
         "name": "Penuar 6 - oldi zanjirli",
         "price": 60000,
@@ -2093,7 +2109,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 139,
+        "id": 140,
         "category": "Penuar",
         "name": "Penuar 7 - mayda gulli",
         "price": 80000,
@@ -2104,7 +2120,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 140,
+        "id": 141,
         "category": "Penuar",
         "name": "Penuar 8 - orqasi zanjirli",
         "price": 99000,
@@ -2115,7 +2131,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 141,
+        "id": 142,
         "category": "Penuar",
         "name": "Penuar 9",
         "price": 60000,
@@ -2135,7 +2151,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 142,
+        "id": 143,
         "category": "Penuar",
         "name": "Penuar 12",
         "price": 80000,
@@ -2160,7 +2176,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 143,
+        "id": 144,
         "category": "Penuar",
         "name": "Penuar 13",
         "price": 80000,
@@ -2190,7 +2206,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 144,
+        "id": 145,
         "category": "Penuar",
         "name": "Penuar 14",
         "price": 80000,
@@ -2220,7 +2236,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 145,
+        "id": 146,
         "category": "Penuar",
         "name": "Penuar 15",
         "price": 70000,
@@ -2245,7 +2261,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 146,
+        "id": 147,
         "category": "Penuar",
         "name": "Pinuar 10",
         "price": 80000,
@@ -2258,7 +2274,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 147,
+        "id": 148,
         "category": "Penuar",
         "name": "Pinuar 11",
         "price": 99000,
@@ -2269,7 +2285,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 148,
+        "id": 149,
         "category": "Pijamalar",
         "name": "Love 3 tali pijama",
         "price": 99000,
@@ -2280,7 +2296,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 149,
+        "id": 150,
         "category": "Pijamalar",
         "name": "Momiq bantili",
         "price": 99000,
@@ -2320,7 +2336,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 150,
+        "id": 151,
         "category": "Pijamalar",
         "name": "Momiq pijama 1",
         "price": 99000,
@@ -2331,7 +2347,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 151,
+        "id": 152,
         "category": "Pijamalar",
         "name": "Pijama 1 - 3 tali",
         "price": 99000,
@@ -2361,7 +2377,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 152,
+        "id": 153,
         "category": "Pijamalar",
         "name": "Pijama 3 - Balshimerka",
         "price": 120000,
@@ -2391,7 +2407,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 153,
+        "id": 154,
         "category": "Pijamalar",
         "name": "Pijama yengi uzun 1",
         "price": 99000,
@@ -2402,7 +2418,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 154,
+        "id": 155,
         "category": "Pijamalar",
         "name": "Velvet pijama Premium Collection",
         "price": 99000,
@@ -2432,7 +2448,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 155,
+        "id": 156,
         "category": "Pijamalar",
         "name": "Yengi kalta pijama",
         "price": 60000,
@@ -2467,7 +2483,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 156,
+        "id": 157,
         "category": "Pijamalar",
         "name": "Yengi kalta pijama 2",
         "price": 99000,
@@ -2497,7 +2513,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 157,
+        "id": 158,
         "category": "Pijamalar",
         "name": "Yengi uzun pijama",
         "price": 99000,
@@ -2508,7 +2524,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 158,
+        "id": 159,
         "category": "Pijamalar",
         "name": "Yengi uzun pijama 2",
         "price": 99000,
@@ -2519,7 +2535,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 159,
+        "id": 160,
         "category": "To'plamlar",
         "name": "Nabor 1",
         "price": 99000,
@@ -2530,7 +2546,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 160,
+        "id": 161,
         "category": "To'plamlar",
         "name": "Nabor 2",
         "price": 99000,
@@ -2541,7 +2557,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 161,
+        "id": 162,
         "category": "To'plamlar",
         "name": "Nabor 3",
         "price": 99000,
@@ -2552,7 +2568,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 162,
+        "id": 163,
         "category": "To'plamlar",
         "name": "Nabor 4",
         "price": 99000,
@@ -2563,7 +2579,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 163,
+        "id": 164,
         "category": "To'plamlar",
         "name": "Nabor 5",
         "price": 99000,
@@ -2574,7 +2590,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 164,
+        "id": 165,
         "category": "To'plamlar",
         "name": "Nabor 6",
         "price": 99000,
@@ -2585,7 +2601,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 165,
+        "id": 166,
         "category": "To'plamlar",
         "name": "Nabor 7",
         "price": 99000,
@@ -2596,7 +2612,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 166,
+        "id": 167,
         "category": "To'plamlar",
         "name": "Nabor 8",
         "price": 99000,
@@ -2607,7 +2623,7 @@ const PRODUCTS_DATA = [
         "qoldiq": 1
     },
     {
-        "id": 167,
+        "id": 168,
         "category": "To'plamlar",
         "name": "Nabor 9",
         "price": 99000,
