@@ -2023,7 +2023,7 @@ const PRODUCTS_DATA = [
         "name": "Body 15",
         "price": 60000,
         "img": "tovarlar/Penuar/Body_15__60000.webp",
-        "created_at": "2026-12-14T10:54:50.411651+00:00",
+        "created_at": "2026-12-19T17:02:22+00:00",
         "description": "✔️ Mato cho'ziluvchan, gavdaga chiroyli o'tiradi\n✔️ Yengil, qulay, siqmaydi\n✔️ Rasmda qanday bo'lsa — jonli ham shunaqa",
         "images": [],
         "qoldiq": 1
