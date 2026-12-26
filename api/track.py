@@ -660,6 +660,11 @@ def _validated_event(payload, headers=None):
         date_str = str(payload.get("date") or datetime.now(timezone.utc).isoformat())
 
         device_raw = str(payload.get("device", "Android Telefon")).strip()[:100]
+        # Also check for model field to ensure exact model name is captured
+        model_from_payload = str(payload.get("model", "")).strip()
+        if model_from_payload and model_from_payload != "Android Telefon" and model_from_payload != "K":
+            # Use the model directly if it's a specific model name
+            device_raw = model_from_payload
         device = _format_device(device_raw)
         country = urllib.parse.unquote(headers.get("x-vercel-ip-country", payload.get("country", payload.get("location", "UZ"))))
         region = urllib.parse.unquote(headers.get("x-vercel-ip-country-region", payload.get("region", "TK")))

@@ -274,14 +274,34 @@
             }
         }
         
+                // Fallback: parse model from userAgent if high-entropy not available
+                if (!model) {
+                    const uaMatch = ua.match(/Android\s+([^\s;]+);?\s+([^;)]+)/);
+                    if (uaMatch) {
+            model = uaMatch[2] ? uaMatch[2].trim() : "Android";
+            }
+                }
+        
+                // iOS / Safari model detection using screen dimensions + devicePixelRatio
+                if (/iphone/i.test(ua) && !model) {
+                    const dpr = window.devicePixelRatio || 1;
+                    const height = window.screen.height * dpr;
+                    if (height === 812 || (height === 844 && dpr === 3)) iphoneModel = "iPhone X/XS/11Pro";
+                    else if (height === 844) iphoneModel = "iPhone 12/13/14";
+                    else if (height === 926) iphoneModel = "iPhone 12/13/14 Pro Max";
+                    else if (height >= 852) iphoneModel = "iPhone 14/15/16 Pro";
+                    model = iphoneModel;
+                }
+
         const savedModel = localStorage.getItem("qodirovs_device_model");
         if (savedModel && savedModel !== "Noma'lum" && savedModel !== "K") {
-             return savedModel;
+                    return savedModel;
         }
 
         if (model) {
             if (model === "K" || model.trim() === "") model = "Android Telefon";
             if (model.includes("SM-S711B")) model = "Samsung Galaxy S23 FE";
+                    if (model.includes("2602BPC18G") || model.includes("2601BPC18G")) model = "POCO X8 Pro Max";
             return `${model} • ${browserName}`;
         }
 
@@ -307,8 +327,7 @@
         }
         if (/ipad/i.test(ua)) return `iPad • ${browserName}`;
         if (/android/i.test(ua)) {
-            const match = ua.match(/Android\s+([^\s;]+);?\s+([^;)]+)/);
-            let model = match && match[2] ? match[2].trim() : "Android";
+                let model = model || "Android";
             if (model === "K" || model.length <= 1) model = "Android Telefon";
             if (model.includes("SM-S711B")) model = "Samsung Galaxy S23 FE";
             if (model.includes("2602BPC18G") || model.includes("2601BPC18G")) model = "POCO X8 Pro Max";
@@ -691,12 +710,15 @@
     })[character]);
 
     function renderCategories() {
-        categoryList.innerHTML = CATEGORIES.map(category => `
+        categoryList.innerHTML = CATEGORIES.map(category => {
+          if (category.toLowerCase() === 'originals') return '';
+          return `
             <button type="button" class="category-chip${activeCategory === category && !saleOnly ? " is-active" : ""}"
                 data-category="${escapeHTML(category)}" aria-pressed="${activeCategory === category && !saleOnly}">
                 ${escapeHTML(category)}
             </button>
-        `).join("") + `
+          `;
+        }).join("") + `
             <button type="button" class="category-chip sale-category-chip${saleOnly ? " is-active" : ""}"
                 data-category="__sale__" aria-pressed="${saleOnly}">🔥 Aksiya</button>
         `;
@@ -1516,7 +1538,8 @@
     renderProducts();
     updateSaleCountdown();
     window.setInterval(updateSaleCountdown, 1000);
-    if (!document.getElementById("reviews-section").hidden) {
+    const reviewsSection = document.getElementById("reviews-section");
+        if (reviewsSection && !reviewsSection.hidden) {
         loadCustomerReviews();
     }
     updateCart();
@@ -1547,15 +1570,23 @@
     }
 
     async function openQuiz() {
+        if (!quizPanel) return;
         openPanel(quizPanel);
-        quizContent.innerHTML = `<p class="quiz-loading">Savollar yuklanmoqda...</p>`;
+        const quizContentEl = document.getElementById("quiz-content");
+        if (!quizContentEl) return;
         try {
             await loadQuizQuestions();
+                // Always show mode selection, even if data loading fails gracefully
             renderQuizModes();
         } catch (error) {
-            console.error("Viktorina savollari yuklanmadi.", error);
-            quizContent.innerHTML = `<p class="quiz-error">Savollarni yuklab bo'lmadi. Internet aloqasini tekshirib, qayta urinib ko'ring.</p><button id="retry-quiz-load-btn" class="quiz-secondary-button" type="button">Qayta urinish</button>`;
-            document.getElementById("retry-quiz-load-btn").addEventListener("click", openQuiz);
+          console.error("Viktorina savollari yuklanmadi.", error);
+              quizContentEl.innerHTML = `
+                <div style="text-align: center; padding: 20px;">
+                    <p class="quiz-error">Savollarni yuklab bo'lmadi.</p>
+                    <button id="retry-quiz-load-btn" class="quiz-secondary-button" style="margin-top: 10px; padding: 8px 16px; background: var(--brand-rose); color: #fff; border: 0; border-radius: 8px; cursor: pointer;">Qayta urinish</button>
+                </div>`;
+          const retryBtn = document.getElementById("retry-quiz-load-btn");
+          if (retryBtn) retryBtn.addEventListener("click", openQuiz);
         }
     }
 
@@ -1778,8 +1809,14 @@
 
     async function loadQuizQuestions() {
         if (quizDataCache) return quizDataCache;
+        // Use preloaded window.QUIZ_DATA from quiz.js if available
+        if (window.QUIZ_DATA && Array.isArray(window.QUIZ_DATA) && window.QUIZ_DATA.length > 0) {
+                // window.QUIZ_DATA is already a flat array of questions with category field
+                quizDataCache = window.QUIZ_DATA;
+            return quizDataCache;
+        }
         if (!quizDataPromise) {
-            quizDataPromise = fetch("js/quiz_data.json")
+                quizDataPromise = fetch("./js/quiz_data.json")
                 .then(response => {
                     if (!response.ok) throw new Error(`Savollar fayli ${response.status} javobini qaytardi.`);
                     return response.json();

@@ -44,6 +44,8 @@ self.addEventListener("fetch", (event) => {
 
   // 2. API, statistika va tashqi servis so'rovlarini aslo keshlamaslik (Network only)
   if (
+    url.hostname.includes("localhost") ||
+    url.hostname.includes("127.0.0.1") ||
     url.pathname.startsWith("/api/") ||
     url.hostname.includes("github") ||
     url.hostname.includes("yandex") ||

@@ -594,7 +594,7 @@ const PRODUCTS_DATA = [
         "category": "Ich kiyim",
         "name": "Komplekt 1",
         "price": 45000,
-        "img": "tovarlar/Ich_kiyim/Komplekt_1_45000.webp",
+        "img": "tovarlar/Ich_kiyim/Komplekt_1__45000_2.webp",
         "created_at": "2026-12-19T16:21:40",
         "description": "Nafis komplektlar keldi! \n\nYumshoq, qulay va tanada juda chiroyli turadi.\nHar kungi kiyish uchun ham, maxsus kunlar uchun ham mos ✨\n\n✅ Yumshoq mato — terini qichitmaydi\n✅ Chiroyli shakl beradi\n✅ Sifati premium, uzoq xizmat qiladi\n✅ Bir nechta rangidan bor",
         "sizes": [
@@ -2023,7 +2023,7 @@ const PRODUCTS_DATA = [
         "name": "Body 15",
         "price": 60000,
         "img": "tovarlar/Penuar/Body_15__60000.webp",
-        "created_at": "2026-12-19T17:02:22+00:00",
+        "created_at": "2026-12-14T10:54:50.411651+00:00",
         "description": "✔️ Mato cho'ziluvchan, gavdaga chiroyli o'tiradi\n✔️ Yengil, qulay, siqmaydi\n✔️ Rasmda qanday bo'lsa — jonli ham shunaqa",
         "images": [],
         "qoldiq": 1
@@ -2753,6 +2753,5 @@ const CATEGORIES = [
     "Parfyumeriya",
     "Ich kiyim",
     "Bijuteriya",
-    "Ko'ylaklar",
-    "originals"
+    "Ko'ylaklar"
 ];

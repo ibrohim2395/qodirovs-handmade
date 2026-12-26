@@ -2446,17 +2446,6 @@
     ],
     "qoldiq": 1
   },
-  "tovarlar/Ich_kiyim/Komplekt_1_45000.webp": {
-    "name": "Komplekt 1",
-    "category": "Ich kiyim",
-    "price": 45000,
-    "created_at": "2026-12-19T16:21:40",
-    "description": "Nafis komplektlar keldi! \n\nYumshoq, qulay va tanada juda chiroyli turadi.\nHar kungi kiyish uchun ham, maxsus kunlar uchun ham mos ✨\n\n✅ Yumshoq mato — terini qichitmaydi\n✅ Chiroyli shakl beradi\n✅ Sifati premium, uzoq xizmat qiladi\n✅ Bir nechta rangidan bor",
-    "sizes": [
-      "38/85 36/80"
-    ],
-    "qoldiq": 1
-  },
   "tovarlar/Ich_kiyim/Komplekt_2_35000.webp": {
     "name": "Komplekt 2",
     "category": "Ich kiyim",
@@ -2569,6 +2558,17 @@
     "description": "Nafis komplektlar keldi! \n\nYumshoq, qulay va tanada juda chiroyli turadi.\nHar kungi kiyish uchun ham, maxsus kunlar uchun ham mos ✨\n\n✅ Yumshoq mato — terini qichitmaydi\n✅ Chiroyli shakl beradi\n✅ Sifati premium, uzoq xizmat qiladi\n✅ Bir nechta rangidan bor",
     "sizes": [
       "40/90"
+    ],
+    "qoldiq": 1
+  },
+  "tovarlar/Ich_kiyim/Komplekt_1__45000_2.webp": {
+    "name": "Komplekt 1",
+    "category": "Ich kiyim",
+    "price": 45000,
+    "created_at": "2026-12-19T16:21:40",
+    "description": "Nafis komplektlar keldi! \n\nYumshoq, qulay va tanada juda chiroyli turadi.\nHar kungi kiyish uchun ham, maxsus kunlar uchun ham mos ✨\n\n✅ Yumshoq mato — terini qichitmaydi\n✅ Chiroyli shakl beradi\n✅ Sifati premium, uzoq xizmat qiladi\n✅ Bir nechta rangidan bor",
+    "sizes": [
+      "38/85 36/80"
     ],
     "qoldiq": 1
   }

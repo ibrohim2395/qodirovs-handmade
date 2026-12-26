@@ -384,9 +384,10 @@
         </div>
     </div>
 
-    <script src="js/products.js?v=305fc7cb9deb"></script>
+    <script src="js/products.js?v=5891e8646bfa"></script>
     <script src="js/reviews.js?v=1"></script>
-    <script src="js/app.js?v=10"></script>
+    <script src="js/quiz.js?v=2"></script>
+        <script src="js/app.js?v=11"></script>
     <style>
         .pwa-banner {
             position: fixed;
@@ -509,17 +510,18 @@
     </style>
 
     <script>
-        (function() {
-            if ('serviceWorker' in navigator) {
-                window.addEventListener('load', () => {
-                    navigator.serviceWorker.register('/sw.js').catch(err => {
-                        console.log('SW registration error:', err);
-                    });
+        if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') {
+            navigator.serviceWorker?.getRegistrations().then(rs => rs.forEach(r => r.unregister()));
+        } else if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js').catch(err => {
+                    console.log('SW registration error:', err);
                 });
-            }
+            });
+        }
 
-            const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-            if (isStandalone) return;
+        const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+                if (isStandalone) return;
 
             const banner = document.getElementById('pwa-install-banner');
             const installBtn = document.getElementById('pwa-install-btn');
@@ -530,7 +532,7 @@
 
             const dismissedUntil = Number(localStorage.getItem('pwa_prompt_dismissed_until') || 0);
             if (dismissedUntil > Date.now()) {
-                return;
+                            // Early exit - no need to show PWA banner
             }
 
             let deferredPrompt = null;
