@@ -1,5 +1,5 @@
 // Qodirov's Handmade - Minimal PWA Service Worker
-const CACHE_NAME = "qodirovs-cache-v1";
+const CACHE_NAME = "qodirovs-cache-v3";
 const STATIC_ASSETS = [
   "/",
   "/index.html",

@@ -251,9 +251,19 @@
         return "";
     };
 
-    const getDeviceType = async () => {
+    // Get device info with high-entropy model from Client Hints
+    const cleanModelName = (model) => {
+        if (!model) return model;
+        // Remove Build/... suffix (e.g., "Redmi 13C Build/AP3A.240905.015.A2" -> "Redmi 13C")
+        let cleaned = model.replace(/\s+Build\/[^\s]+/, '').trim();
+        // Remove trailing parenthetical info (e.g., "Redmi 13C (some info)" -> "Redmi 13C")
+        cleaned = cleaned.replace(/\s+\([^)]+\)$/, '').trim();
+        return cleaned;
+    };
+
+    const getDeviceInfoAsync = async () => {
         const ua = navigator.userAgent;
-        
+
         let browserName = "Browser";
         if (/firefox/i.test(ua)) browserName = "Firefox";
         else if (/edg/i.test(ua)) browserName = "Edge";
@@ -262,47 +272,60 @@
         else if (/telegram/i.test(ua)) browserName = "Telegram";
 
         // High Entropy Client Hints (if available) - await for model
-        let model = null;
+        let rawModel = null;
         if (navigator.userAgentData && typeof navigator.userAgentData.getHighEntropyValues === 'function') {
             try {
-                const uaHints = await navigator.userAgentData.getHighEntropyValues(["model", "platform", "platformVersion"]);
+                const uaHints = await navigator.userAgentData.getHighEntropyValues(['model', 'platformVersion']);
                 if (uaHints.model && uaHints.model !== "K" && uaHints.model.trim() !== "") {
-                    model = uaHints.model;
+                    rawModel = uaHints.model;
+                    // Save to localStorage for future requests
+                    localStorage.setItem("qodirovs_device_model", rawModel);
                 }
             } catch (e) {
                 console.warn("getHighEntropyValues failed:", e);
             }
         }
-        
-                // Fallback: parse model from userAgent if high-entropy not available
-                if (!model) {
-                    const uaMatch = ua.match(/Android\s+([^\s;]+);?\s+([^;)]+)/);
-                    if (uaMatch) {
-            model = uaMatch[2] ? uaMatch[2].trim() : "Android";
-            }
-                }
-        
-                // iOS / Safari model detection using screen dimensions + devicePixelRatio
-                if (/iphone/i.test(ua) && !model) {
-                    const dpr = window.devicePixelRatio || 1;
-                    const height = window.screen.height * dpr;
-                    if (height === 812 || (height === 844 && dpr === 3)) iphoneModel = "iPhone X/XS/11Pro";
-                    else if (height === 844) iphoneModel = "iPhone 12/13/14";
-                    else if (height === 926) iphoneModel = "iPhone 12/13/14 Pro Max";
-                    else if (height >= 852) iphoneModel = "iPhone 14/15/16 Pro";
-                    model = iphoneModel;
-                }
 
-        const savedModel = localStorage.getItem("qodirovs_device_model");
-        if (savedModel && savedModel !== "Noma'lum" && savedModel !== "K") {
-                    return savedModel;
+        // Fallback: parse model from userAgent if high-entropy not available
+        if (!rawModel) {
+            const uaMatch = ua.match(/Android\s+([^\s;]+);?\s+([^;)]+)/);
+            if (uaMatch) {
+                rawModel = uaMatch[2] ? uaMatch[2].trim() : "Android";
+            }
         }
 
-        if (model) {
-            if (model === "K" || model.trim() === "") model = "Android Telefon";
-            if (model.includes("SM-S711B")) model = "Samsung Galaxy S23 FE";
-                    if (model.includes("2602BPC18G") || model.includes("2601BPC18G")) model = "POCO X8 Pro Max";
-            return `${model} • ${browserName}`;
+        // iOS / Safari model detection using screen dimensions + devicePixelRatio
+        if (/iphone/i.test(ua) && !rawModel) {
+            const dpr = window.devicePixelRatio || 1;
+            const height = window.screen.height * dpr;
+            if (height === 812 || (height === 844 && dpr === 3)) rawModel = "iPhone X/XS/11Pro";
+            else if (height === 844) rawModel = "iPhone 12/13/14";
+            else if (height === 926) rawModel = "iPhone 12/13/14 Pro Max";
+            else if (height >= 852) rawModel = "iPhone 14/15/16 Pro";
+        }
+
+        // Clean model name (remove Build/... suffix, etc.)
+        if (rawModel) {
+            rawModel = cleanModelName(rawModel);
+            if (rawModel === "K" || rawModel.trim() === "") rawModel = "Android Telefon";
+            if (rawModel.includes("SM-S711B")) rawModel = "Samsung Galaxy S23 FE";
+            if (rawModel.includes("2602BPC18G") || rawModel.includes("2601BPC18G")) rawModel = "POCO X8 Pro Max";
+            if (rawModel.includes("23124RA7EO")) rawModel = "Xiaomi Redmi Note 13 4G";
+            if (rawModel.includes("SM-A546B")) rawModel = "Samsung Galaxy A54 5G";
+            if (rawModel.includes("SM-A556B")) rawModel = "Samsung Galaxy A55 5G";
+            if (rawModel.includes("SM-A357BDS")) rawModel = "Samsung Galaxy A35 5G";
+            if (rawModel.includes("SM-A336B")) rawModel = "Samsung Galaxy A33 5G";
+            if (rawModel.includes("SM-A156B")) rawModel = "Samsung Galaxy A15";
+            if (rawModel.includes("SM-A165F")) rawModel = "Samsung Galaxy A16";
+            if (rawModel.includes("SM-A057F")) rawModel = "Samsung Galaxy A05s";
+            if (rawModel.includes("SM-A175F")) rawModel = "Samsung Galaxy A17";
+            if (rawModel.includes("SM-A135F")) rawModel = "Samsung Galaxy A13";
+            if (rawModel.includes("520dpi")) rawModel = "Android Telefon";
+        }
+
+        if (rawModel) {
+            const formattedModel = `${rawModel} • ${browserName}`;
+            return { device: formattedModel, model: rawModel };
         }
 
         if (/windows/i.test(ua)) {
@@ -315,7 +338,7 @@
                     winVer = "Windows 11";
                 }
             }
-            return `${winVer} • ${browserName}`;
+            return { device: `${winVer} • ${browserName}`, model: winVer };
         }
         if (/iphone/i.test(ua)) {
             let iphoneModel = "iPhone";
@@ -323,19 +346,18 @@
             else if (window.screen.height === 844) iphoneModel = "iPhone 12/13/14";
             else if (window.screen.height === 926) iphoneModel = "iPhone 12/13/14 Pro Max";
             else if (window.screen.height >= 852) iphoneModel = "iPhone 14/15/16 Pro";
-            return `${iphoneModel} • ${browserName}`;
+            return { device: `${iphoneModel} • ${browserName}`, model: iphoneModel };
         }
-        if (/ipad/i.test(ua)) return `iPad • ${browserName}`;
-        if (/android/i.test(ua)) {
-                let model = model || "Android";
-            if (model === "K" || model.length <= 1) model = "Android Telefon";
-            if (model.includes("SM-S711B")) model = "Samsung Galaxy S23 FE";
-            if (model.includes("2602BPC18G") || model.includes("2601BPC18G")) model = "POCO X8 Pro Max";
-            return `${model} • ${browserName}`;
-        }
-        if (/macintosh|mac os x/i.test(ua)) return `Mac • ${browserName}`;
-        if (/linux/i.test(ua)) return `Linux • ${browserName}`;
-        return `Android Telefon • ${browserName}`;
+        if (/ipad/i.test(ua)) return { device: `iPad • ${browserName}`, model: "iPad" };
+        if (/android/i.test(ua)) return { device: `Android Telefon • ${browserName}`, model: "Android Telefon" };
+        if (/macintosh|mac os x/i.test(ua)) return { device: `Mac • ${browserName}`, model: "Mac" };
+        if (/linux/i.test(ua)) return { device: `Linux • ${browserName}`, model: "Linux" };
+        return { device: `Android Telefon • ${browserName}`, model: "Android Telefon" };
+    };
+
+    const getDeviceType = async () => {
+        const deviceInfo = await getDeviceInfoAsync();
+        return deviceInfo;
     };
 
     const visitorId = getVisitorId();
@@ -433,7 +455,7 @@
             return;
         }
 
-        const deviceType = await getDeviceType();
+        const deviceInfo = await getDeviceType();
 
         const eventData = {
             type: 'live_log',
@@ -441,13 +463,14 @@
             visitCount: getVisitCount(),
             screen: getScreenSize(),
             net: getNetworkType(),
-            device: deviceType,
+            device: deviceInfo.device,
+            model: deviceInfo.model,
             action: action,
             detail: detail,
             source: getSource(),
             path: window.location.pathname + window.location.search
         };
-        
+
         sendStatsEvent(eventData);
     }
 

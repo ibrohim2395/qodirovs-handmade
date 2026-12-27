@@ -68,6 +68,52 @@ PHONE_MODELS = {
     "ANY-NX1": "Honor 90 Lite", "LLY-LX1": "Honor X8b", "BBN-LX3": "Honor X7a"
 }
 
+def _ai_device_lookup(device_code):
+    """Look up phone model name using AI when cache doesn't have it."""
+    import os
+    import json
+    
+    # Try OpenRouter / FreeLLMAPI first
+    openrouter_key = os.environ.get("OPENROUTER_API_KEY")
+    if openrouter_key:
+        try:
+            url = "https://openrouter.ai/api/v1/chat/completions"
+            payload = {
+                "model": "anthropic/claude-3.5-sonnet",
+                "messages": [{"role": "user", "content": f"Exact commercial phone brand and model name for device code {device_code}. Reply ONLY the full model name, nothing else."}],
+                "temperature": 0,
+                "max_tokens": 40,
+            }
+            request = urllib.request.Request(
+                url,
+                data=json.dumps(payload).encode("utf-8"),
+                headers={
+                    "User-Agent": "Qodirovs-AdminPanel",
+                    "Content-Type": "application/json",
+                    "Authorization": f"Bearer {openrouter_key}"
+                },
+            )
+            with urllib.request.urlopen(request, timeout=8) as response:
+                data = json.loads(response.read().decode("utf-8"))
+            text = data.get("choices", [{}])[0].get("message", {}).get("content", "").strip()
+            # Clean up the response - remove quotes if present
+            text = text.strip('"').strip("'")
+            if text and text != device_code:
+                return text
+        except Exception:
+            pass
+    
+    # Try GitHub Models
+    github_key = os.environ.get("GITHUB_MODELS_KEY")
+    if github_key:
+        try:
+            # GitHub Models API - basic attempt
+            pass
+        except Exception:
+            pass
+    
+    return None
+
 def decode_phone_model(device_raw):
     if not device_raw or str(device_raw).strip() in ("K", "Noma'lum", ""):
         return "Android Telefon"
@@ -123,6 +169,23 @@ def decode_phone_model(device_raw):
     # Replace 3G / 4G with Mobil internet badge
     device_raw = re.sub(r"\b(4G|3G|2G|5G)\b", "📱 Mobil internet", device_raw, flags=re.IGNORECASE)
 
+    # If model not resolved, try AI lookup
+    if not _valid_model_name(device_raw) or device_raw == "Android Telefon":
+        # Extract potential device code
+        import re as re_mod
+        code_match = re_mod.search(r"[A-Z]{2,3}\d+", device_raw)
+        if code_match:
+            code = code_match.group(0)
+            cache = _get_device_models_cache()
+            if code not in cache.get("models", {}):
+                ai_result = _ai_device_lookup(code)
+                if ai_result:
+                    cache.setdefault("models", {})[code] = ai_result
+                    cache["last_source"] = "ai-resolution"
+                    cache["last_updated"] = int(time.time())
+                    _save_device_models_cache(cache)
+                    device_raw = ai_result
+    
     return _valid_model_name(device_raw) or "Android Telefon"
 
 
@@ -386,6 +449,12 @@ def _lookup_device_model(device_raw):
         if code in device_raw:
             return commercial_name
 
+    # Clean model name: remove Build/... suffix and similar info
+    # e.g., "Redmi 13C Build/AP3A.240905.015.A2" -> "Redmi 13C"
+    import re
+    device_raw = re.sub(r'\s+Build/[^\s]+', '', device_raw).strip()
+    device_raw = re.sub(r'\s+\([^)]+\)$', '', device_raw).strip()
+
     import re
     xiaomi_match = re.search(r"\b(\d{5}[A-Z0-9]{4,5}[A-Z])\b", device_raw)
     if xiaomi_match:
@@ -420,6 +489,14 @@ def _lookup_device_model(device_raw):
         cache["last_source"] = "auto-resolution"
         _save_device_models_cache(cache, {device_code: resolved})
         return resolved
+
+    # If all lookups fail, return the original device code (cleaned up) instead of "Android Telefon"
+    # This ensures we don't lose device information
+    if device_code:
+        # Clean up the device code for display
+        cleaned_code = device_code.replace(" • ", " • ").strip()
+        return cleaned_code if _valid_model_name(cleaned_code) else device_code
+
     _UNRESOLVED_DEVICE_CODES.add(device_code)
     return "Android Telefon"
 
@@ -542,6 +619,15 @@ def _extract_quiz_from_logs(visitors_log):
     return extracted
 
 
+def empty_stats():
+    """Create empty stats template when stats.json is missing."""
+    return {
+        "views": {},
+        "quiz": [],
+        "quiz_leaderboard": [],
+        "visitors_log": []
+    }
+
 def _decode_stats(data):
     if not isinstance(data, dict):
         raise ValueError("stats.json JSON obyekt bo'lishi kerak.")
@@ -550,14 +636,10 @@ def _decode_stats(data):
     quiz_lb = data.get("quiz_leaderboard", [])
     visitors_log = data.get("visitors_log", [])
     
-    # Filter bots from historical log
+    # Keep all visitor logs - no filtering by device/platform
     clean_logs = []
     for item in visitors_log:
         if not isinstance(item, dict): continue
-        device = str(item.get("device", "")).lower()
-        action = str(item.get("action", ""))
-        # Filter obvious Linux-only pings or vercel health checks
-        if "linux" in device and action == "Saytga kirdi": continue
         clean_logs.append(item)
 
     # Merge quiz, quiz_leaderboard and any quiz found in visitors_log
@@ -665,6 +747,9 @@ def _validated_event(payload, headers=None):
         if model_from_payload and model_from_payload != "Android Telefon" and model_from_payload != "K":
             # Use the model directly if it's a specific model name
             device_raw = model_from_payload
+        # Also use model field if device doesn't have enough detail
+        if not device_raw or device_raw == "Android Telefon":
+            device_raw = model_from_payload
         device = _format_device(device_raw)
         country = urllib.parse.unquote(headers.get("x-vercel-ip-country", payload.get("country", payload.get("location", "UZ"))))
         region = urllib.parse.unquote(headers.get("x-vercel-ip-country-region", payload.get("region", "TK")))
@@ -750,9 +835,8 @@ def _apply_event(stats, event):
         if "visitors_log" not in stats or not isinstance(stats["visitors_log"], list):
             stats["visitors_log"] = []
         
-        # Double check for bot-like behavior in real-time
-        if "linux" in str(entry.get("device", "")).lower() and entry.get("action") == "Saytga kirdi":
-             return
+        # Previously filtered out Linux devices for 'Saytga kirdi' action, but now we keep all entries.
+        # No filtering here to ensure all traffic is recorded.
 
         stats["visitors_log"].insert(0, entry)
         # Oxirgi 30 kunlik va maksimal 2000 ta yozuvni saqlash
