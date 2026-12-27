@@ -2045,6 +2045,48 @@
         renderQuestion();
     }
 
+    // Stats loading state management
+    const statsLoadingEl = document.getElementById("stats-loading");
+    const statsErrorEl = document.getElementById("stats-error");
+    const statsContentEl = document.getElementById("stats-content");
+    const retryStatsBtn = document.getElementById("retry-stats-btn");
+
+    if (statsLoadingEl || statsErrorEl || statsContentEl || retryStatsBtn) {
+        function showLoading() {
+            if (statsLoadingEl) statsLoadingEl.style.display = "block";
+            if (statsErrorEl) statsErrorEl.style.display = "none";
+            if (statsContentEl) statsContentEl.style.display = "none";
+        }
+
+        function showError() {
+            if (statsLoadingEl) statsLoadingEl.style.display = "none";
+            if (statsErrorEl) statsErrorEl.style.display = "block";
+        }
+
+        function showContent() {
+            if (statsLoadingEl) statsLoadingEl.style.display = "none";
+            if (statsErrorEl) statsErrorEl.style.display = "none";
+            if (statsContentEl) statsContentEl.style.display = "block";
+        }
+
+        function hideAll() {
+            if (statsLoadingEl) statsLoadingEl.style.display = "none";
+            if (statsErrorEl) statsErrorEl.style.display = "none";
+            if (statsContentEl) statsContentEl.style.display = "none";
+        }
+
+        if (retryStatsBtn) {
+            retryStatsBtn.addEventListener("click", () => {
+                hideAll();
+                showLoading();
+                syncRemoteViews();
+            });
+        }
+
+        // Initialize: show loading state initially
+        showLoading();
+    }
+
     window.startQuizGame = startQuizGame;
     window.renderQuizModes = renderQuizModes;
 })();

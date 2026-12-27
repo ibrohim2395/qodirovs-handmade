@@ -407,7 +407,7 @@ def _web_device_lookup(device_code):
 
 
 def _lookup_device_model(device_raw):
-    """Lookup phone model using cache and search for unknown codes."""
+    """Lookup phone model using 4-step waterfall: cache -> regex/keywords -> AI fallbacks -> browser/OS detection."""
     if not device_raw or str(device_raw).strip() in ("K", "Noma'lum", ""):
         return "Android Telefon"
     device_raw = str(device_raw).strip()
@@ -420,8 +420,11 @@ def _lookup_device_model(device_raw):
 
     device_code = _extract_device_code(device_raw)
     cache = _get_device_models_cache()
+
+    # Step 1: Cache lookup
     cached_result = cache.get("models", {}).get(device_raw) or cache.get("models", {}).get(device_code)
     if not cached_result:
+        # Try matching by code prefix
         cached_result = next(
             (
                 name
@@ -435,70 +438,257 @@ def _lookup_device_model(device_raw):
             return cached_result
         cached_result = _valid_model_name(cached_result)
         if not cached_result:
+            # Cache miss - clear and try next step
             _save_device_models_cache(cache)
-            return "Android Telefon"
-        cache["last_used"] = int(time.time())
-        cache["last_source"] = "cache"
-        _save_device_models_cache(cache)
-        return cached_result
+        else:
+            cache["last_used"] = int(time.time())
+            cache["last_source"] = "cache"
+            _save_device_models_cache(cache)
+            return cached_result
 
-    if not device_code:
-        return _valid_model_name(device_raw) or "Android Telefon"
-
-    for code, commercial_name in PHONE_MODELS.items():
-        if code in device_raw:
-            return commercial_name
-
-    # Clean model name: remove Build/... suffix and similar info
-    # e.g., "Redmi 13C Build/AP3A.240905.015.A2" -> "Redmi 13C"
+    # Step 2: Keyword/Regex lookup (Build suffixes, known patterns)
+    # Remove Build/... suffix and similar info
     import re
-    device_raw = re.sub(r'\s+Build/[^\s]+', '', device_raw).strip()
-    device_raw = re.sub(r'\s+\([^)]+\)$', '', device_raw).strip()
-
-    import re
-    xiaomi_match = re.search(r"\b(\d{5}[A-Z0-9]{4,5}[A-Z])\b", device_raw)
-    if xiaomi_match:
-        code = xiaomi_match.group(1)
-        if "PC" in code:
-            return f"POCO ({code})"
-        elif "RN" in code:
-            return f"Redmi Note ({code})"
-        elif "PN" in code:
-            return f"Xiaomi ({code})"
-
-    samsung_s_match = re.search(r"SM-S(9\d{2}|7\d{2})([A-Z]?)", device_raw)
-    if samsung_s_match:
-        num = samsung_s_match.group(1)
-        gen = num[0]
-        gen_map = {"1": "S21", "2": "S22", "3": "S23", "4": "S24", "5": "S25"}
-        if gen == "7":
-            num += "FE"
-        return f"Samsung Galaxy {gen_map.get(num[0], f'S{num[0]}')}{num[1:]}"
-    if device_code in _UNRESOLVED_DEVICE_CODES:
-        return "Android Telefon"
-    resolved = _lookup_android_device_database(device_code)
-    if not resolved:
-        resolved = _gemini_device_lookup(device_code)
-    if not resolved:
-        resolved = _fallback_ai_device_lookup(device_code)
-    if not resolved:
-        resolved = _web_device_lookup(device_code)
-    resolved = _valid_model_name(resolved)
-    if resolved:
-        cache.setdefault("models", {})[device_code] = resolved
-        cache["last_source"] = "auto-resolution"
-        _save_device_models_cache(cache, {device_code: resolved})
-        return resolved
-
-    # If all lookups fail, return the original device code (cleaned up) instead of "Android Telefon"
-    # This ensures we don't lose device information
+    cleaned = re.sub(r'\s+Build/[^\s]+', '', device_raw).strip()
+    cleaned = re.sub(r'\s+\([^)]+\)$', '', cleaned).strip()
+    
+    # Check for known codes in the raw text
     if device_code:
-        # Clean up the device code for display
-        cleaned_code = device_code.replace(" • ", " • ").strip()
-        return cleaned_code if _valid_model_name(cleaned_code) else device_code
+        # Xiaomi/POCO code pattern
+        xiaomi_match = re.search(r"\b(\d{5}[A-Z0-9]{4,5}[A-Z])\b", cleaned)
+        if xiaomi_match:
+            code = xiaomi_match.group(1)
+            if "PC" in code:
+                model_name = f"POCO ({code})"
+            elif "RN" in code:
+                model_name = f"Redmi Note ({code})"
+            elif "PN" in code:
+                model_name = f"Xiaomi ({code})"
+            else:
+                model_name = None
+            if model_name:
+                model_name = _valid_model_name(model_name)
+                if model_name:
+                    cache.setdefault("models", {})[device_code] = model_name
+                    cache["last_source"] = "keyword"
+                    _save_device_models_cache(cache, {device_code: model_name})
+                    return model_name
 
-    _UNRESOLVED_DEVICE_CODES.add(device_code)
+        # Samsung SM-S pattern
+        samsung_s_match = re.search(r"SM-S(9\d{2}|7\d{2})([A-Z]?)", cleaned)
+        if samsung_s_match:
+            num = samsung_s_match.group(1)
+            gen = num[0]
+            gen_map = {"1": "S21", "2": "S22", "3": "S23", "4": "S24", "5": "S25"}
+            if gen == "7":
+                num += "FE"
+            model_name = f"Samsung Galaxy {gen_map.get(num[0], f'S{num[0]}')}{num[1:]}"
+            model_name = _valid_model_name(model_name)
+            if model_name:
+                cache.setdefault("models", {})[device_code] = model_name
+                cache["last_source"] = "keyword"
+                _save_device_models_cache(cache, {device_code: model_name})
+                return model_name
+
+    # Check PHONE_MODELS dict for partial matches
+    for code, commercial_name in PHONE_MODELS.items():
+        if code in cleaned or code in device_raw:
+            model_name = _valid_model_name(commercial_name)
+            if model_name:
+                cache.setdefault("models", {})[device_code] = model_name
+                cache["last_source"] = "keyword"
+                _save_device_models_cache(cache, {device_code: model_name})
+                return model_name
+
+    # Step 3: Multi-source AI lookup (Pollinations AI + DuckDuckGo + HuggingFace/OpenRouter)
+    import urllib.request
+    import urllib.error
+    import json
+    import os
+    
+    device_code_clean = device_code or ""
+    ai_results = []
+    
+    # AI Step 3a: Pollinations AI
+    try:
+        pollinations_key = os.environ.get("POLLINATIONS_API_KEY") or ""
+        if pollinations_key:
+            pollinations_url = "https://api.pollinations.ai/v1/models"
+            req = urllib.request.Request(pollinations_url, headers={"User-Agent": "Qodirovs/1.0"})
+            with urllib.request.urlopen(req, timeout=2.5) as response:
+                ai_results.append(("pollinations", response.read().decode("utf-8", errors="ignore")[:200]))
+        else:
+            ai_results.append(("pollinations", "no_key"))
+    except Exception as e:
+        ai_results.append(("pollinations", f"error: {str(e)[:50]}"))
+    
+    # AI Step 3b: DuckDuckGo Instant Answer
+    try:
+        ddg_url = f"https://api.duckduckgo.com/?q={urllib.parse.quote(device_code_clean + ' phone model')}&format=json&no_redirect=1"
+        req = urllib.request.Request(ddg_url, headers={"User-Agent": "Qodirovs/1.0"})
+        with urllib.request.urlopen(req, timeout=2.5) as response:
+            ddg_data = json.loads(response.read().decode("utf-8"))
+            if ddg_data.get("Abstract"):
+                ai_results.append(("duckduckgo", ddg_data["Abstract"]))
+            elif ddg_data.get("Answer"):
+                ai_results.append(("duckduckgo", ddg_data["Answer"]))
+            else:
+                ai_results.append(("duckduckgo", "no_answer"))
+    except Exception as e:
+        ai_results.append(("duckduckgo", f"error: {str(e)[:50]}"))
+    
+    # AI Step 3c: HuggingFace/OpenRouter fallback
+    try:
+        hf_key = os.environ.get("HUGGINGFACE_API_KEY") or os.environ.get("OPENROUTER_API_KEY") or ""
+        if hf_key:
+            hf_url = "https://api-inference.huggingface.co/models/microsoft/phi-2"
+            headers = {"User-Agent": "Qodirovs/1.0"}
+            if hf_key:
+                headers["Authorization"] = f"Bearer {hf_key}"
+            payload = {"inputs": f"What is the phone model for device code {device_code_clean}? Answer with only the model name."}
+            req = urllib.request.Request(
+                hf_url,
+                data=json.dumps(payload).encode("utf-8"),
+                headers=headers
+            )
+            with urllib.request.urlopen(req, timeout=2.5) as response:
+                ai_results.append(("huggingface", response.read().decode("utf-8", errors="ignore")[:200]))
+        else:
+            ai_results.append(("huggingface", "no_key"))
+    except Exception as e:
+        ai_results.append(("huggingface", f"error: {str(e)[:50]}"))
+    
+    # Process AI results - pick first successful one
+    for source, result in ai_results:
+        if source == "pollinations" and "error" not in str(result).lower() and len(result) > 10:
+            model_name = _extract_model_from_ai_result(result)
+            if model_name:
+                model_name = _valid_model_name(model_name)
+                if model_name:
+                    cache.setdefault("models", {})[device_code] = model_name
+                    cache["last_source"] = "ai_pollinations"
+                    _save_device_models_cache(cache, {device_code: model_name})
+                    return model_name
+        elif source == "duckduckgo" and result not in ("error", "no_answer"):
+            model_name = _extract_model_from_ai_result(result)
+            if model_name:
+                model_name = _valid_model_name(model_name)
+                if model_name:
+                    cache.setdefault("models", {})[device_code] = model_name
+                    cache["last_source"] = "ai_duckduckgo"
+                    _save_device_models_cache(cache, {device_code: model_name})
+                    return model_name
+        elif source == "huggingface" and "error" not in str(result).lower() and len(result) > 10:
+            model_name = _extract_model_from_ai_result(result)
+            if model_name:
+                model_name = _valid_model_name(model_name)
+                if model_name:
+                    cache.setdefault("models", {})[device_code] = model_name
+                    cache["last_source"] = "ai_huggingface"
+                    _save_device_models_cache(cache, {device_code: model_name})
+                    return model_name
+    
+    # Step 4 (Fallback): Browser/OS detection based on device code patterns
+    browser_os_pattern = _determine_browser_os(device_code_clean)
+    if browser_os_pattern:
+        model_name = _valid_model_name(browser_os_pattern)
+        if model_name:
+            cache.setdefault("models", {})[device_code] = model_name
+            cache["last_source"] = "fallback_browser"
+            _save_device_models_cache(cache, {device_code: model_name})
+            return model_name
+
+    # Final fallback: Generic Android
     return "Android Telefon"
+
+
+def _extract_model_from_ai_result(ai_text):
+    """Extract phone model name from AI response text."""
+    import re
+    # Remove quotes and extra whitespace
+    text = ai_text.strip().strip('"').strip("'")
+    
+    # Common patterns for model names
+    patterns = [
+        r"\b(Samsung Galaxy [A-Za-z0-9+ ._-]{2,40})\b",
+        r"\b(Xiaomi [A-Za-z0-9+ ._-]{2,40})\b",
+        r"\b(Redmi [A-Za-z0-9+ ._-]{2,40})\b",
+        r"\b(POCO [A-Za-z0-9+ ._-]{2,40})\b",
+        r"\b(OPPO [A-Za-z0-9+ ._-]{2,40})\b",
+        r"\b(vivo [A-Za-z0-9+ ._-]{2,40})\b",
+        r"\b(Realme [A-Za-z0-9+ ._-]{2,40})\b",
+        r"\b(Honor [A-Za-z0-9+ ._-]{2,40})\b",
+        r"\b(Huawei [A-Za-z0-9+ ._-]{2,40})\b",
+        r"\b(Google Pixel [A-Za-z0-9+ ._-]{2,40})\b",
+        r"\b(OnePlus [A-Za-z0-9+ ._-]{2,40})\b",
+        r"\b(Motorola [A-Za-z0-9+ ._-]{2,40})\b",
+        r"\b(iPhone [A-Za-z0-9+ ._-]{2,40})\b",
+    ]
+    
+    for pattern in patterns:
+        match = re.search(pattern, text, re.I)
+        if match:
+            return match.group(1)
+    
+    # If no specific pattern matches, try to return the text itself (cleaned)
+    if text and len(text) > 3:
+        return text
+    return None
+
+
+def _determine_browser_os(device_code):
+    """Determine browser and OS from device code patterns for fallback detection."""
+    import re
+    
+    if not device_code:
+        return None
+    
+    # Detect browser type
+    browser = None
+    if re.search(r"Telegram Browser|TB", device_code, re.I):
+        browser = "Telegram Browser"
+    elif re.search(r"Instagram Browser|IG", device_code, re.I):
+        browser = "Instagram Browser"
+    elif re.search(r"Chrome|CriOS", device_code, re.I):
+        browser = "Chrome"
+    elif re.search(r"Samsung Internet", device_code, re.I):
+        browser = "Samsung Internet"
+    else:
+        browser = "Unknown Browser"
+    
+    # Detect OS version
+    os_match = re.search(r"Android [\d.]+", device_code)
+    os_version = os_match.group(0) if os_match else None
+    
+    # Detect resolution
+    res_match = re.search(r"\d+x\d+", device_code)
+    resolution = res_match.group(0) if res_match else None
+    
+    # Build the description
+    parts = []
+    if browser:
+        parts.append(browser)
+    if os_version:
+        parts.append(f"Android {os_version}")
+    if resolution:
+        parts.append(f"• {resolution}")
+    
+    if parts:
+        return " • ".join(parts)
+    return None
+
+# Keep the _format_device function unchanged
+def _format_device(device_raw):
+    if not device_raw or str(device_raw).strip() in ("K", "Noma'lum", ""):
+        return "Android Telefon"
+    device_raw = str(device_raw).strip()
+    if device_raw.startswith("K •"):
+        device_raw = "Android Telefon •" + device_raw[3:]
+    elif device_raw.startswith("K "):
+        device_raw = "Android Telefon " + device_raw[2:]
+    elif device_raw == "K":
+        device_raw = "Android Telefon"
+    return device_raw
 
 
 def detect_network_provider(ip, client_net=""):
